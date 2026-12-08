@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>えいけん4きゅう v1.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
+.app{max-width:480px;margin:0 auto;padding:.6rem .8rem 3rem;position:relative}
+header{text-align:center;margin-bottom:.6rem;position:relative}
+.ttl{font-size:24px;font-weight:900;color:#ff6b35;letter-spacing:.06em}
+.ver{font-size:11px;color:#999;font-weight:700}
+.gear{position:absolute;right:0;top:2px;width:48px;height:48px;border:none;background:transparent;font-size:24px;cursor:pointer;opacity:.55}
+.backb{position:absolute;left:0;top:2px;width:48px;height:48px;border:none;background:transparent;font-size:24px;cursor:pointer;display:none}
+.scr{display:none}.scr.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:14px;margin-bottom:12px}
+button{font-family:inherit}
+.big{min-height:56px;border:none;border-radius:18px;font-size:19px;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+/* home */
+.status{display:flex;gap:10px}
+.status .card{flex:1;text-align:center;padding:10px 6px;margin-bottom:12px}
+.stv{font-size:26px;font-weight:900;color:#ff6b35}
+.stl{font-size:12px;color:#888;font-weight:700}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 6px}
+.sq{aspect-ratio:1;border-radius:14px;background:#f1f3f8;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
+.sq.done{background:#ffe3a3}
+.sq.now{background:#ffd166;box-shadow:0 0 0 3px #ff9f1c inset;animation:bob 1.2s infinite}
+.sq.goal{background:#e5d4ff}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.maptxt{text-align:center;font-size:14px;font-weight:700;color:#7a5cff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{padding:12px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mode .ic{font-size:32px}
+.mode:nth-child(5){grid-column:1/3;min-height:72px;flex-direction:row;gap:10px}
+.m1{background:linear-gradient(135deg,#ff9a8b,#ff6a88)}
+.m2{background:linear-gradient(135deg,#67b8ff,#4f7dff)}
+.m3{background:linear-gradient(135deg,#7ed957,#38b26b)}
+.m4{background:linear-gradient(135deg,#ffc94d,#ff9f1c)}
+.m5{background:linear-gradient(135deg,#b68cff,#7a5cff)}
+.zbtn{width:100%;margin-top:12px;background:linear-gradient(135deg,#ff8fd8,#c86bfa)}
+/* play */
+.bar{height:12px;background:#eee;border-radius:8px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#38b26b);border-radius:8px;transition:width .3s}
+.qhead{text-align:center;font-size:15px;color:#888;font-weight:800;margin-bottom:8px}
+.qmain{text-align:center;padding:18px 10px}
+.qemo{font-size:72px;line-height:1.1}
+.qen{font-size:36px;font-weight:900;color:#333;letter-spacing:.02em;word-break:break-word}
+.qja{font-size:26px;font-weight:800;color:#333}
+.qsent{font-size:22px;font-weight:800;line-height:1.5;color:#333}
+.qsent .blank{display:inline-block;min-width:60px;border-bottom:3px solid #ff9f1c;color:#ff6b35;margin:0 2px}
+.qsub{font-size:14px;color:#888;margin-top:6px;font-weight:700}
+.spk{width:56px;height:56px;border-radius:50%;border:none;background:#eef3ff;font-size:26px;cursor:pointer;margin-top:8px}
+.spk.huge{width:120px;height:120px;font-size:56px;background:linear-gradient(135deg,#d9e6ff,#efe4ff);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chs.one{grid-template-columns:1fr}
+.ch{min-height:64px;background:#fff;color:#333;border:3px solid #e6e9f2;box-shadow:0 4px 0 #e6e9f2;font-size:19px;padding:8px;line-height:1.25}
+.ch .e{display:block;font-size:40px}
+.ch .s{display:block;font-size:14px;color:#777;font-weight:700}
+.ch.ok{border-color:#38b26b;background:#e9fbe9;box-shadow:0 4px 0 #38b26b}
+.ch.ng{border-color:#ff8a8a;background:#fff0f0;box-shadow:0 4px 0 #ff8a8a}
+.ch:disabled{cursor:default}
+.bubble{background:#fff7d6;border-radius:18px;padding:12px 14px;font-size:20px;font-weight:800;text-align:left;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bubble .who{font-size:30px}
+.bubble .spk{margin:0 0 0 auto;width:48px;height:48px;font-size:22px;flex:none}
+.slots{min-height:64px;border:3px dashed #c9d2e8;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;background:#fbfcff}
+.slots.okb{border-color:#38b26b;border-style:solid;background:#e9fbe9}
+.slots.ngb{border-color:#ff8a8a;border-style:solid;background:#fff0f0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wb{min-height:52px;min-width:52px;padding:6px 14px;border-radius:14px;border:none;background:#4f7dff;color:#fff;font-size:20px;font-weight:800;box-shadow:0 4px 0 #3557c7;cursor:pointer}
+.wb.in{background:#ff9f1c;box-shadow:0 4px 0 #d07c08}
+.wb.used{visibility:hidden}
+.punct{font-size:24px;font-weight:900;color:#888}
+.flip{perspective:900px;cursor:pointer;margin-bottom:12px}
+.flipin{position:relative;height:260px;transition:transform .45s;transform-style:preserve-3d}
+.flip.back .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.face.b{transform:rotateY(180deg);background:#fffaf0}
+.tap{font-size:13px;color:#aaa;font-weight:700}
+.fb{border-radius:18px;padding:12px;text-align:center;margin-top:12px;animation:fade .2s}
+.fb.ok{background:#e9fbe9;color:#1f7a46}
+.fb.ng{background:#fff4e5;color:#a0522d}
+.fb .t{font-size:22px;font-weight:900}
+.fb .d{font-size:15px;font-weight:700;margin-top:4px;line-height:1.5}
+.next{width:100%;margin-top:12px;background:linear-gradient(135deg,#ff9f1c,#ff6b35)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* result */
+.res{text-align:center}
+.res .big1{font-size:64px}
+.res h2{font-size:26px;color:#ff6b35;margin:6px 0}
+.stars{font-size:40px;letter-spacing:4px}
+.newf{background:linear-gradient(135deg,#fff1b8,#ffd6f0);border-radius:20px;padding:16px;margin:12px 0;animation:pop .5s}
+.newf .e{font-size:80px;display:block}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* zukan */
+.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.zc{background:#fff;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.zc .e{font-size:44px}
+.zc .n{font-size:13px;font-weight:800;color:#555}
+.zc.lock .e{filter:grayscale(1) brightness(0);opacity:.15}
+/* parent */
+.pt{font-size:18px;font-weight:900;color:#555;margin-bottom:8px}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
+.pbar{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin-top:4px}
+.pbar i{display:block;height:100%;background:#4f7dff}
+.gate input{width:100%;font-size:28px;text-align:center;padding:10px;border:3px solid #e6e9f2;border-radius:14px;margin:10px 0;font-family:inherit}
+.reset{width:100%;background:#ff6b6b;margin-top:6px}
+.note{font-size:12px;color:#999;line-height:1.6}
+/* confetti */
+.cf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:99;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
+    <div class="ttl">えいけん4きゅう</div>
+    <div class="ver" id="ver">v1.0</div>
+    <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
+  </header>
+
+  <!-- ホーム -->
+  <section class="scr on" id="home">
+    <div class="status">
+      <div class="card"><div class="stv" id="streakV">0</div><div class="stl">🔥 日れんぞく</div></div>
+      <div class="card"><div class="stv" id="ticketV">🎫</div><div class="stl" id="ticketL">おやすみチケット</div></div>
+    </div>
+    <div class="card">
+      <div class="maptxt">🗺️ ぼうけんマップ</div>
+      <div class="map" id="map"></div>
+      <div class="maptxt" id="mapTxt"></div>
+    </div>
+    <div class="modes">
+      <button class="big mode m1" data-mode="card"><span class="ic">🃏</span>たんごカード</button>
+      <button class="big mode m2" data-mode="quiz"><span class="ic">❓</span>4たくクイズ</button>
+      <button class="big mode m3" data-mode="order"><span class="ic">🧩</span>ならべかえ</button>
+      <button class="big mode m4" data-mode="talk"><span class="ic">💬</span>かいわ</button>
+      <button class="big mode m5" data-mode="listen"><span class="ic">🎧</span>リスニング</button>
+    </div>
+    <button class="big zbtn" id="zukanBtn">📖 なかまずかん</button>
+  </section>
+
+  <!-- 問題 -->
+  <section class="scr" id="play">
+    <div class="qhead" id="qhead"></div>
+    <div class="bar"><i id="barI"></i></div>
+    <div id="qarea"></div>
+    <div id="fbarea"></div>
+  </section>
+
+  <!-- けっか -->
+  <section class="scr res" id="result">
+    <div class="card">
+      <div class="big1">🎉</div>
+      <h2 id="resTitle">クリア！</h2>
+      <div class="stars" id="resStars"></div>
+      <div class="qsub" id="resSub"></div>
+      <div id="resFriend"></div>
+      <div class="maptxt" id="resMap" style="margin-top:8px"></div>
+    </div>
+    <div class="row2">
+      <button class="big m3" id="againBtn">🔁 もう1回？</button>
+      <button class="big m2" id="homeBtn">🏠 ホーム</button>
+    </div>
+  </section>
+
+  <!-- ずかん -->
+  <section class="scr" id="zukan">
+    <div class="card" style="text-align:center"><div class="pt">📖 なかまずかん</div><div class="qsub" id="zTxt"></div></div>
+    <div class="zg" id="zGrid"></div>
+  </section>
+
+  <!-- おうちの人 -->
+  <section class="scr" id="parent">
+    <div class="card gate" id="gate">
+      <div class="pt">おうちの人へ</div>
+      <div class="note">大人の方だけ入れます。つぎの計算の答えを入れてください。</div>
+      <div class="qja" id="gateQ" style="text-align:center;margin-top:10px"></div>
+      <input id="gateIn" type="number" inputmode="numeric" autocomplete="off">
+      <button class="big m2" id="gateBtn" style="width:100%">OK</button>
+    </div>
+    <div id="pbody" style="display:none"></div>
+  </section>
+</div>
+
+<script>
+/* =====================================================================
+   問題データ（ここを教材の内容に差しかえます）
+   - type:"word"   たんご   { type, en, ja, emoji }
+   - type:"choice" 4たく    { type, q:"( )が空らん", choices:[4つ], answer:正解の番号(0から), ja }
+   - type:"order"  ならべかえ { type, ja, words:[正しい順], answer:"正しい英文" }
+   - type:"talk"   かいわ   { type, lines:["A: ..."], choices:[4つ], answer:番号, ja }
+   - type:"listen" リスニング { type, say:"読み上げる英文", q:"しつもん", choices:[["絵文字","ことば"],...], answer:番号 }
+   たんご は「たんごカード」「4たくクイズ」「リスニング」の3つで使われます。
+   ===================================================================== */
+const DATA = [
+  // ---- たんご ----
+  { type:"word", en:"apple", ja:"りんご", emoji:"🍎" },
+  { type:"word", en:"banana", ja:"バナナ", emoji:"🍌" },
+  { type:"word", en:"bread", ja:"パン", emoji:"🍞" },
+  { type:"word", en:"milk", ja:"ぎゅうにゅう", emoji:"🥛" },
+  { type:"word", en:"egg", ja:"たまご", emoji:"🥚" },
+  { type:"word", en:"cake", ja:"ケーキ", emoji:"🍰" },
+  { type:"word", en:"dog", ja:"犬", emoji:"🐶" },
+  { type:"word", en:"cat", ja:"ねこ", emoji:"🐱" },
+  { type:"word", en:"bird", ja:"鳥", emoji:"🐦" },
+  { type:"word", en:"fish", ja:"魚", emoji:"🐟" },
+  { type:"word", en:"horse", ja:"馬", emoji:"🐴" },
+  { type:"word", en:"book", ja:"本", emoji:"📕" },
+  { type:"word", en:"library", ja:"としょかん", emoji:"📚" },
+  { type:"word", en:"school", ja:"学校", emoji:"🏫" },
+  { type:"word", en:"hospital", ja:"びょういん", emoji:"🏥" },
+  { type:"word", en:"park", ja:"公園", emoji:"🏞️" },
+  { type:"word", en:"station", ja:"駅", emoji:"🚉" },
+  { type:"word", en:"house", ja:"家", emoji:"🏠" },
+  { type:"word", en:"train", ja:"電車", emoji:"🚃" },
+  { type:"word", en:"bus", ja:"バス", emoji:"🚌" },
+  { type:"word", en:"bike", ja:"自転車", emoji:"🚲" },
+  { type:"word", en:"airplane", ja:"ひこうき", emoji:"✈️" },
+  { type:"word", en:"rain", ja:"雨", emoji:"☔" },
+  { type:"word", en:"snow", ja:"雪", emoji:"⛄" },
+  { type:"word", en:"summer", ja:"夏", emoji:"🌻" },
+  { type:"word", en:"winter", ja:"冬", emoji:"❄️" },
+  { type:"word", en:"birthday", ja:"たんじょうび", emoji:"🎂" },
+  { type:"word", en:"music", ja:"音楽", emoji:"🎵" },
+  { type:"word", en:"piano", ja:"ピアノ", emoji:"🎹" },
+  { type:"word", en:"guitar", ja:"ギター", emoji:"🎸" },
+  { type:"word", en:"soccer", ja:"サッカー", emoji:"⚽" },
+  { type:"word", en:"baseball", ja:"野球", emoji:"⚾" },
+  { type:"word", en:"tennis", ja:"テニス", emoji:"🎾" },
+  { type:"word", en:"swim", ja:"泳ぐ", emoji:"🏊" },
+  { type:"word", en:"run", ja:"走る", emoji:"🏃" },
+  { type:"word", en:"sing", ja:"歌う", emoji:"🎤" },
+  { type:"word", en:"cook", ja:"りょうりする", emoji:"🍳" },
+  { type:"word", en:"sleep", ja:"ねむる", emoji:"😴" },
+  { type:"word", en:"write", ja:"書く", emoji:"✏️" },
+  { type:"word", en:"camera", ja:"カメラ", emoji:"📷" },
+  { type:"word", en:"letter", ja:"手紙", emoji:"✉️" },
+  { type:"word", en:"doctor", ja:"医者", emoji:"🧑‍⚕️" },
+  { type:"word", en:"teacher", ja:"先生", emoji:"🧑‍🏫" },
+  { type:"word", en:"morning", ja:"朝", emoji:"🌅" },
+  { type:"word", en:"night", ja:"夜", emoji:"🌙" },
+  { type:"word", en:"clock", ja:"時計", emoji:"🕰️" },
+  { type:"word", en:"Sunday", ja:"日曜日", emoji:"📅" },
+  { type:"word", en:"Saturday", ja:"土曜日", emoji:"📅" },
+  { type:"word", en:"tomorrow", ja:"あした", emoji:"🗓️" },
+  { type:"word", en:"yesterday", ja:"きのう", emoji:"🗓️" },
+
+  // ---- 4たく（語い・熟語・文法）----
+  { type:"choice", q:"I ( ) to school every day.", choices:["go","goes","going","went"], answer:0, ja:"わたしは毎日学校に行きます。" },
+  { type:"choice", q:"My sister ( ) tennis on Sundays.", choices:["play","plays","playing","to play"], answer:1, ja:"わたしの姉は日曜日にテニスをします。" },
+  { type:"choice", q:"Ken ( ) TV last night.", choices:["watch","watches","watched","watching"], answer:2, ja:"ケンはきのうの夜テレビを見ました。" },
+  { type:"choice", q:"They are ( ) in the park now.", choices:["run","runs","ran","running"], answer:3, ja:"かれらは今、公園で走っています。" },
+  { type:"choice", q:"I get ( ) at six every morning.", choices:["on","up","in","to"], answer:1, ja:"わたしは毎朝6時に起きます。" },
+  { type:"choice", q:"Please wait ( ) me here.", choices:["at","on","for","of"], answer:2, ja:"ここでわたしを待っていてください。" },
+  { type:"choice", q:"I like ( ) books.", choices:["read","reading","reads","to reading"], answer:1, ja:"わたしは本を読むのがすきです。" },
+  { type:"choice", q:"Mike is good ( ) cooking.", choices:["at","in","on","to"], answer:0, ja:"マイクはりょうりがとくいです。" },
+  { type:"choice", q:"Can I take a ( ) here?", choices:["book","picture","letter","song"], answer:1, ja:"ここで写真をとってもいいですか。" },
+  { type:"choice", q:"It's cold today. Let's stay ( ) home.", choices:["in","at","on","to"], answer:1, ja:"今日は寒いね。家にいよう。" },
+  { type:"choice", q:"I listen ( ) music every night.", choices:["at","to","for","with"], answer:1, ja:"わたしは毎ばん音楽を聞きます。" },
+  { type:"choice", q:"My father ( ) going to visit Kyoto next week.", choices:["is","are","am","be"], answer:0, ja:"父は来週、京都に行く予定です。" },
+  { type:"choice", q:"Yumi has a ( ) of friends.", choices:["lot","many","much","some"], answer:0, ja:"ユミには友だちがたくさんいます。" },
+  { type:"choice", q:"Which season do you like the ( )?", choices:["good","better","best","well"], answer:2, ja:"あなたはどのきせつがいちばんすきですか。" },
+  { type:"choice", q:"Tom ( ) to the library yesterday.", choices:["go","goes","went","going"], answer:2, ja:"トムはきのう、としょかんに行きました。" },
+  { type:"choice", q:"This bag is ( ) than that one.", choices:["big","bigger","biggest","more big"], answer:1, ja:"このかばんはあれより大きいです。" },
+  { type:"choice", q:"I'm looking ( ) my pencil.", choices:["at","for","to","on"], answer:1, ja:"わたしはえんぴつをさがしています。" },
+  { type:"choice", q:"Do you have ( ) brothers?", choices:["any","a","much","one"], answer:0, ja:"あなたには兄弟がいますか。" },
+  { type:"choice", q:"I was ( ) at nine last night.", choices:["sleep","sleeping","sleeps","slept"], answer:1, ja:"わたしはきのうの夜9時にねていました。" },
+  { type:"choice", q:"You ( ) clean your room.", choices:["must","are","do","has"], answer:0, ja:"あなたは部屋をそうじしなければいけません。" },
+
+  // ---- ならべかえ ----
+  { type:"order", ja:"あなたは何さいですか。", words:["How","old","are","you"], answer:"How old are you?" },
+  { type:"order", ja:"わたしは毎朝7時に起きます。", words:["I","get","up","at","seven","every","morning"], answer:"I get up at seven every morning." },
+  { type:"order", ja:"駅はどこですか。", words:["Where","is","the","station"], answer:"Where is the station?" },
+  { type:"order", ja:"わたしはテニスをするのがすきです。", words:["I","like","playing","tennis"], answer:"I like playing tennis." },
+  { type:"order", ja:"あなたはピアノがひけますか。", words:["Can","you","play","the","piano"], answer:"Can you play the piano?" },
+  { type:"order", ja:"今日は何曜日ですか。", words:["What","day","is","it","today"], answer:"What day is it today?" },
+  { type:"order", ja:"わたしの母は先生です。", words:["My","mother","is","a","teacher"], answer:"My mother is a teacher." },
+  { type:"order", ja:"あしたは雨がふるでしょう。", words:["It","will","rain","tomorrow"], answer:"It will rain tomorrow." },
+  { type:"order", ja:"いっしょに公園へ行きましょう。", words:["Let's","go","to","the","park","together"], answer:"Let's go to the park together." },
+  { type:"order", ja:"わたしはきのう、おじさんの家に行きました。", words:["I","visited","my","uncle","yesterday"], answer:"I visited my uncle yesterday." },
+  { type:"order", ja:"かれは今、本を読んでいます。", words:["He","is","reading","a","book","now"], answer:"He is reading a book now." },
+  { type:"order", ja:"これはだれのかばんですか。", words:["Whose","bag","is","this"], answer:"Whose bag is this?" },
+  { type:"order", ja:"わたしはこの夏、北海道に行くつもりです。", words:["I","am","going","to","visit","Hokkaido","this","summer"], answer:"I am going to visit Hokkaido this summer." },
+  { type:"order", ja:"あなたは何時にねますか。", words:["What","time","do","you","go","to","bed"], answer:"What time do you go to bed?" },
+  { type:"order", ja:"ケンはわたしよりせが高いです。", words:["Ken","is","taller","than","me"], answer:"Ken is taller than me." },
+  { type:"order", ja:"写真をとってもいいですか。", words:["May","I","take","a","picture"], answer:"May I take a picture?" },
+  { type:"order", ja:"わたしはえい語を勉強しなければなりません。", words:["I","have","to","study","English"], answer:"I have to study English." },
+  { type:"order", ja:"まどをあけてくれますか。", words:["Can","you","open","the","window"], answer:"Can you open the window?" },
+
+  // ---- かいわ ----
+  { type:"talk", lines:["A: Where is my bag?"], choices:["It's on the desk.","I'm fine.","Yes, I do.","At seven."], answer:0, ja:"A: わたしのかばんはどこ？ B: つくえの上だよ。" },
+  { type:"talk", lines:["A: How are you today?"], choices:["It's sunny.","I'm fine, thank you.","I'm ten.","See you."], answer:1, ja:"A: 今日のちょうしはどう？ B: げん気だよ、ありがとう。" },
+  { type:"talk", lines:["A: What time is it?"], choices:["It's Monday.","It's mine.","It's three o'clock.","It's hot."], answer:2, ja:"A: 何時？ B: 3時だよ。" },
+  { type:"talk", lines:["A: Do you like dogs?"], choices:["Yes, it is.","No, I'm not.","I'm a dog.","Yes, I do."], answer:3, ja:"A: 犬はすき？ B: うん、すきだよ。" },
+  { type:"talk", lines:["A: Whose pen is this?"], choices:["It's Tom's.","It's blue.","It's on the desk.","Yes, it is."], answer:0, ja:"A: これはだれのペン？ B: トムのだよ。" },
+  { type:"talk", lines:["A: Let's play soccer after school."], choices:["You're welcome.","Sounds good.","Nice to meet you.","Good night."], answer:1, ja:"A: 学校のあとでサッカーしよう。 B: いいね。" },
+  { type:"talk", lines:["A: Thank you for the present."], choices:["Me too.","Good night.","You're welcome.","Here you are."], answer:2, ja:"A: プレゼントありがとう。 B: どういたしまして。" },
+  { type:"talk", lines:["A: How did you go to the zoo?"], choices:["With my sister.","Last Sunday.","It was fun.","By bus."], answer:3, ja:"A: どうぶつ園へはどうやって行ったの？ B: バスで行ったよ。" },
+  { type:"talk", lines:["A: What are you doing?"], choices:["I'm making a cake.","I'm twelve.","Yes, I am.","At home."], answer:0, ja:"A: 何をしているの？ B: ケーキを作っているよ。" },
+  { type:"talk", lines:["A: Can I use your eraser?"], choices:["No, I don't.","Sure. Here you are.","It's mine.","I'm OK."], answer:1, ja:"A: 消しゴムをかしてくれる？ B: いいよ、はいどうぞ。" },
+  { type:"talk", lines:["A: How was your trip?"], choices:["By train.","For three days.","It was great.","Next week."], answer:2, ja:"A: 旅行はどうだった？ B: とても楽しかったよ。" },
+  { type:"talk", lines:["A: When is your birthday?"], choices:["It's Sunday.","I'm eleven.","At my house.","It's May 5th."], answer:3, ja:"A: たんじょうびはいつ？ B: 5月5日だよ。" },
+  { type:"talk", lines:["A: Who is that boy?"], choices:["He's my brother.","He's fine.","Yes, he is.","At nine."], answer:0, ja:"A: あの男の子はだれ？ B: わたしの兄（弟）だよ。" },
+  { type:"talk", lines:["A: I have a cold."], choices:["That's right.","That's too bad.","Good job.","Me too, thanks."], answer:1, ja:"A: かぜをひいているんだ。 B: それはたいへんだね。" },
+  { type:"talk", lines:["A: Would you like some tea?"], choices:["No, I'm not.","Here it is.","Yes, please.","I'm thirsty, too."], answer:2, ja:"A: お茶はいかが？ B: はい、おねがいします。" },
+  { type:"talk", lines:["A: How many books do you have?"], choices:["Very much.","Every day.","Two dollars.","About twenty."], answer:3, ja:"A: 本を何さつもっているの？ B: 20さつくらいだよ。" },
+
+  // ---- リスニング（文）----
+  { type:"listen", say:"I play soccer on Sundays.", q:"何のスポーツ？", choices:[["⚽","サッカー"],["⚾","野球"],["🎾","テニス"],["🏊","水えい"]], answer:0 },
+  { type:"listen", say:"I have two cats.", q:"何をかっている？", choices:[["🐶","犬"],["🐱","ねこ"],["🐦","鳥"],["🐟","魚"]], answer:1 },
+  { type:"listen", say:"It's rainy today.", q:"今日の天気は？", choices:[["☀️","はれ"],["☁️","くもり"],["☔","雨"],["⛄","雪"]], answer:2 },
+  { type:"listen", say:"I go to school by bike.", q:"何で学校に行く？", choices:[["🚌","バス"],["🚃","電車"],["🚶","歩いて"],["🚲","自転車"]], answer:3 },
+  { type:"listen", say:"My mother is a doctor.", q:"お母さんの お仕事は？", choices:[["🧑‍⚕️","医者"],["🧑‍🏫","先生"],["🧑‍🍳","コック"],["👮","けいさつかん"]], answer:0 },
+  { type:"listen", say:"I want to eat some cake.", q:"何を食べたい？", choices:[["🍎","りんご"],["🍰","ケーキ"],["🍞","パン"],["🍌","バナナ"]], answer:1 },
+  { type:"listen", say:"I get up at seven.", q:"何時に起きる？", choices:[["5️⃣","5時"],["6️⃣","6時"],["7️⃣","7時"],["8️⃣","8時"]], answer:2 },
+  { type:"listen", say:"Let's go to the library.", q:"どこへ行く？", choices:[["🏞️","公園"],["🏥","びょういん"],["🚉","駅"],["📚","としょかん"]], answer:3 },
+];
+
+/* ---------- なかま ---------- */
+const NAKAMA = [
+  ["🐶","ワンタ"],["🐱","ニャーコ"],["🐰","ピョン"],["🐼","パンパン"],["🦊","コンタ"],
+  ["🐸","ケロ"],["🐧","ペンタ"],["🦁","ガオ"],["🐨","コアラン"],["🐯","シマタ"],
+  ["🐵","モンタ"],["🐻","クマゴロウ"],["🦉","ホーホー"],["🐢","カメキチ"],["🐬","イルル"],
+  ["🦄","ユニ"],["🦋","ヒラリ"],["🐙","タコスケ"],["🦖","ザウル"],["🐲","リュウタ"],
+];
+const STEPS_PER_FRIEND = 10;
+const Q_PER_ROUND = 5;
+const MODE_NAME = { card:"たんごカード", quiz:"4たくクイズ", order:"ならべかえ", talk:"かいわ", listen:"リスニング" };
+
+/* ---------- 保存 ---------- */
+const SKEY = "eiken4_v1";
+function freshState(){ return { items:{}, modes:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0 }; }
+let S;
+try { S = Object.assign(freshState(), JSON.parse(localStorage.getItem(SKEY) || "{}")); } catch(e){ S = freshState(); }
+function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- 日づけ ---------- */
+function dayNum(d=new Date()){ return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function weekOf(n){ return Math.floor((n + 3) / 7); } // 月曜はじまり
+function ticketAvail(t=dayNum()){ return S.ticketWeek !== weekOf(t); }
+function shownStreak(){
+  if (S.last == null) return 0;
+  const d = dayNum() - S.last;
+  if (d <= 1) return S.streak;
+  if (d === 2 && ticketAvail()) return S.streak;
+  return 0;
+}
+function updateStreak(){
+  const t = dayNum(); let usedTicket = false;
+  if (S.last == null) S.streak = 1;
+  else {
+    const d = t - S.last;
+    if (d === 1) S.streak++;
+    else if (d === 2 && ticketAvail(t)) { S.streak++; S.ticketWeek = weekOf(t); usedTicket = true; }
+    else if (d > 1) S.streak = 1;
+  }
+  S.last = t;
+  if (!S.dates.includes(t)) S.dates.push(t);
+  return usedTicket;
+}
+
+/* ---------- ユーティリティ ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const WORDS = DATA.filter(d => d.type === "word");
+function keyOf(d){
+  switch(d.type){
+    case "word": return "w:" + d.en;
+    case "choice": return "c:" + d.q;
+    case "order": return "o:" + d.answer;
+    case "talk": return "t:" + d.lines.join("/");
+    case "listen": return "l:" + d.say;
+  }
+}
+function labelOf(d){
+  switch(d.type){
+    case "word": return d.en + "（" + d.ja + "）";
+    case "choice": return d.q.replace("( )", "( " + d.choices[d.answer] + " )");
+    case "order": return d.answer;
+    case "talk": return d.lines.join(" ") + " → " + d.choices[d.answer];
+    case "listen": return d.say;
+  }
+}
+const LABEL = {}; DATA.forEach(d => LABEL[keyOf(d)] = labelOf(d));
+
+/* ---------- 音 ---------- */
+let AC = null;
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+function tone(f, start, dur, type="sine", vol=.18){
+  const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  ok(){ tone(784,0,.15,"triangle"); tone(1047,.1,.25,"triangle"); },
+  ng(){ tone(392,0,.18,"sine",.12); tone(330,.15,.25,"sine",.1); },
+  tap(){ tone(660,0,.06,"square",.05); },
+  fanfare(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.3,"triangle",.16)); tone(1047,.55,.6,"triangle",.14); },
+};
+
+/* ---------- 読み上げ ---------- */
+let enVoice = null;
+function pickVoice(){
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  enVoice = vs.find(v => v.lang === "en-US" && /Samantha|Google|Natural/i.test(v.name)) || vs.find(v => v.lang === "en-US") || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/^[AB]:\s*/, ""));
+  u.lang = "en-US"; u.rate = 0.8; if (enVoice) u.voice = enVoice;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 紙ふぶき ---------- */
+function confetti(n=36){
+  const cols = ["#ff6b6b","#ffd166","#06d6a0","#4f7dff","#c86bfa","#ff9f1c"];
+  for (let i=0;i<n;i++){
+    const p = document.createElement("div"); p.className = "cf";
+    p.style.left = Math.random()*100 + "vw"; p.style.background = cols[i % cols.length];
+    p.style.animationDuration = (1.2 + Math.random()*1.3) + "s"; p.style.animationDelay = Math.random()*.3 + "s";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 3000);
+  }
+}
+
+/* ---------- 画面 ---------- */
+function show(id){
+  document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id));
+  $("backBtn").style.display = id === "home" ? "none" : "block";
+  $("gearBtn").style.display = id === "home" ? "block" : "none";
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  window.scrollTo(0,0);
+}
+function friendCount(){ return Math.min(NAKAMA.length, Math.floor(S.steps / STEPS_PER_FRIEND)); }
+
+function renderHome(){
+  $("streakV").textContent = shownStreak();
+  const ta = ticketAvail();
+  $("ticketV").textContent = ta ? "🎫" : "✔️";
+  $("ticketL").textContent = ta ? "おやすみチケット あり" : "今週はつかったよ";
+  const pos = S.steps % STEPS_PER_FRIEND, nextF = NAKAMA[friendCount()];
+  let h = "";
+  for (let i=0;i<STEPS_PER_FRIEND;i++){
+    const goal = i === STEPS_PER_FRIEND - 1;
+    let cls = "sq", ic = "";
+    if (i < pos) { cls += " done"; ic = "⭐"; }
+    if (i === pos) { cls += " now"; ic = "🧒"; }
+    if (goal && i !== pos) { cls += " goal"; ic = "🎁"; }
+    h += `<div class="${cls}">${ic}</div>`;
+  }
+  $("map").innerHTML = h;
+  const left = STEPS_PER_FRIEND - pos;
+  $("mapTxt").textContent = nextF ? `あと ${left} マスで あたらしい なかまが くるよ！` : "なかまが ぜんいん そろったよ！すごい！";
+}
+
+/* ---------- 出す問題をえらぶ（かんたんな間隔反復）---------- */
+function score(key){
+  const st = S.items[key], t = dayNum();
+  let s;
+  if (!st) s = 50;                                   // まだ出ていない
+  else if (st.due <= t) s = 100 + st.w*5 - st.box*10; // ふく習の日が来た（まちがえたものが先）
+  else s = 10 - st.box*2;                             // まだふく習の日じゃない
+  return s + Math.random()*30;
+}
+function pick(cands, n){
+  return cands.map(c => [score(c.key), c]).sort((a,b) => b[0]-a[0]).slice(0,n).map(x => x[1]);
+}
+function wordQ(w, kind){ return { key:keyOf(w), kind, d:w }; }
+function buildRound(mode){
+  let cands = [];
+  if (mode === "card") cands = WORDS.map(w => wordQ(w, "card"));
+  if (mode === "quiz") cands = WORDS.map(w => wordQ(w, Math.random() < .5 ? "en2ja" : "ja2en"))
+                                 .concat(DATA.filter(d => d.type === "choice").map(d => ({ key:keyOf(d), kind:"choice", d })));
+  if (mode === "order") cands = DATA.filter(d => d.type === "order").map(d => ({ key:keyOf(d), kind:"order", d }));
+  if (mode === "talk") cands = DATA.filter(d => d.type === "talk").map(d => ({ key:keyOf(d), kind:"talk", d }));
+  if (mode === "listen") cands = WORDS.map(w => wordQ(w, "lword"))
+                                 .concat(DATA.filter(d => d.type === "listen").map(d => ({ key:keyOf(d), kind:"lsent", d })));
+  return shuffle(pick(cands, Q_PER_ROUND));
+}
+function record(key, mode, ok){
+  const t = dayNum(), INT = [0,1,2,4,7,14];
+  const st = S.items[key] || (S.items[key] = { c:0, w:0, box:0, due:t });
+  if (ok){ st.c++; st.box = Math.min(st.box + 1, 5); st.due = t + INT[st.box]; }
+  else   { st.w++; st.box = 0; st.due = t + 1; } // つぎの日にもう一度
+  const m = S.modes[mode] || (S.modes[mode] = { c:0, w:0 });
+  ok ? m.c++ : m.w++;
+  S.total++;
+  save();
+}
+
+/* ---------- 1回ぶん（ラウンド）---------- */
+let R = null;
+function startRound(mode){
+  ac();
+  const queue = buildRound(mode);
+  if (!queue.length) return;
+  R = { mode, queue, i:0, ok:0, first:Q_PER_ROUND, again:new Set(), answered:false };
+  show("play");
+  renderQ();
+}
+function renderQ(){
+  const q = R.queue[R.i];
+  R.answered = false;
+  $("qhead").textContent = `${MODE_NAME[R.mode]}　${R.i + 1} / ${R.queue.length}`;
+  $("barI").style.width = (R.i / R.queue.length * 100) + "%";
+  $("fbarea").innerHTML = "";
+  const A = $("qarea");
+  const d = q.d;
+
+  if (q.kind === "card"){
+    A.innerHTML = `
+      <div class="flip" id="flip"><div class="flipin">
+        <div class="face"><div class="qemo">${esc(d.emoji)}</div><div class="qen">${esc(d.en)}</div><div class="tap">タップでうらがえす</div></div>
+        <div class="face b"><div class="qemo">${esc(d.emoji)}</div><div class="qja">${esc(d.ja)}</div><div class="qsub">${esc(d.en)}</div></div>
+      </div></div>
+      <div style="text-align:center"><button class="spk" id="spk">🔊</button></div>
+      <div class="row2" id="cardBtns" style="visibility:hidden;margin-top:10px">
+        <button class="big m3" id="cOk">⭕ おぼえた</button>
+        <button class="big m4" id="cNg">🔺 まだ</button>
+      </div>`;
+    $("flip").onclick = () => { sfx.tap(); $("flip").classList.toggle("back"); $("cardBtns").style.visibility = "visible"; };
+    $("spk").onclick = () => say(d.en);
+    $("cOk").onclick = () => answer(true, null, "おぼえたね！", "");
+    $("cNg").onclick = () => answer(false, null, "だいじょうぶ！", "あとで もう1回 出すね。");
+    say(d.en);
+    return;
+  }
+
+  if (q.kind === "en2ja" || q.kind === "ja2en" || q.kind === "lword"){
+    const opts = shuffle([d].concat(shuffle(WORDS.filter(w => w !== d && w.ja !== d.ja && w.en !== d.en)).slice(0,3)));
+    const correct = opts.indexOf(d);
+    let head, btn;
+    if (q.kind === "en2ja"){
+      head = `<div class="qen">${esc(d.en)}</div><button class="spk" id="spk">🔊</button><div class="qsub">いみは どれ？</div>`;
+      btn = w => `<span class="e">${esc(w.emoji)}</span>${esc(w.ja)}`;
+    } else if (q.kind === "ja2en"){
+      head = `<div class="qemo">${esc(d.emoji)}</div><div class="qja">${esc(d.ja)}</div><div class="qsub">えい語で どれ？</div>`;
+      btn = w => esc(w.en);
+    } else {
+      head = `<button class="spk huge" id="spk">🔊</button><div class="qsub">きこえた ことばは どれ？</div>`;
+      btn = w => `<span class="e">${esc(w.emoji)}</span><span class="s">${esc(w.ja)}</span>`;
+    }
+    A.innerHTML = `<div class="card qmain">${head}</div><div class="chs">${opts.map((w,i)=>`<button class="big ch" data-i="${i}">${btn(w)}</button>`).join("")}</div>`;
+    if ($("spk")) $("spk").onclick = () => say(d.en);
+    if (q.kind !== "ja2en") say(d.en);
+    bindChoices(correct, i => i === correct,
+      () => ["せいかい！", `${d.en} ＝ ${d.ja}`, d.en],
+      () => ["おしい！", `こたえは「${d.en}」＝「${d.ja}」だよ。あとで もう1回 出すね。`, d.en]);
+    return;
+  }
+
+  if (q.kind === "choice"){
+    const order = shuffle(d.choices.map((c,i)=>i));
+    const correct = order.indexOf(d.answer);
+    const sent = esc(d.q).replace("( )", '<span class="blank">　</span>');
+    const full = d.q.replace("( )", d.choices[d.answer]);
+    A.innerHTML = `<div class="card qmain"><div class="qsent">${sent}</div><div class="qsub">${esc(d.ja)}</div></div>
+      <div class="chs">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${esc(d.choices[oi])}</button>`).join("")}</div>`;
+    bindChoices(correct, i => i === correct,
+      () => ["せいかい！", full, full],
+      () => ["おしい！", `こたえは「${d.choices[d.answer]}」だよ。<br>${esc(full)}<br>あとで もう1回 出すね。`, full]);
+    return;
+  }
+
+  if (q.kind === "talk"){
+    const order = shuffle(d.choices.map((c,i)=>i));
+    const correct = order.indexOf(d.answer);
+    A.innerHTML = `<div class="card">${d.lines.map((l,k)=>`<div class="bubble"><span class="who">${k%2?"🧑":"👧"}</span><span>${esc(l.replace(/^[AB]:\s*/,""))}</span><button class="spk" data-say="${k}">🔊</button></div>`).join("")}
+      <div class="qsub" style="text-align:center">🧑 なんて こたえる？</div></div>
+      <div class="chs one">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${esc(d.choices[oi])}</button>`).join("")}</div>`;
+    A.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(d.lines[+b.dataset.say]));
+    say(d.lines[d.lines.length - 1]);
+    bindChoices(correct, i => i === correct,
+      () => ["せいかい！", esc(d.ja), d.choices[d.answer]],
+      () => ["おしい！", `こたえは「${esc(d.choices[d.answer])}」だよ。<br>${esc(d.ja)}<br>あとで もう1回 出すね。`, d.choices[d.answer]]);
+    return;
+  }
+
+  if (q.kind === "lsent"){
+    const order = shuffle(d.choices.map((c,i)=>i));
+    const correct = order.indexOf(d.answer);
+    A.innerHTML = `<div class="card qmain"><button class="spk huge" id="spk">🔊</button><div class="qja" style="font-size:22px;margin-top:8px">${esc(d.q)}</div></div>
+      <div class="chs">${order.map((oi,i)=>`<button class="big ch" data-i="${i}"><span class="e">${esc(d.choices[oi][0])}</span><span class="s">${esc(d.choices[oi][1])}</span></button>`).join("")}</div>`;
+    $("spk").onclick = () => say(d.say);
+    say(d.say);
+    bindChoices(correct, i => i === correct,
+      () => ["せいかい！", esc(d.say), d.say],
+      () => ["おしい！", `こたえは「${esc(d.choices[d.answer][1])}」だよ。<br>${esc(d.say)}<br>あとで もう1回 出すね。`, d.say]);
+    return;
+  }
+
+  if (q.kind === "order"){
+    const end = /[.?!]$/.test(d.answer) ? d.answer.slice(-1) : "";
+    const target = d.answer.replace(/[.?!]$/, "");
+    let pool = d.words.map((w,i)=>({ w, i }));
+    for (let k=0;k<5;k++){ pool = shuffle(pool); if (pool.map(p=>p.w).join(" ") !== target) break; }
+    const chosen = [];
+    A.innerHTML = `<div class="card qmain"><div class="qja" style="font-size:21px">${esc(d.ja)}</div><div class="qsub">えい語に ならべよう</div>
+      <div class="slots" id="slots"></div></div><div class="pool" id="pool"></div>
+      <div style="text-align:center;margin-top:12px"><button class="big m4" id="undo" style="padding:0 18px;min-height:48px;font-size:16px">↩️ ひとつもどす</button></div>`;
+    const draw = () => {
+      $("slots").innerHTML = chosen.map((p,k)=>`<button class="wb in" data-k="${k}">${esc(p.w)}</button>`).join("") + (end ? `<span class="punct">${esc(end)}</span>` : "");
+      $("pool").innerHTML = pool.map((p,k)=>`<button class="wb${chosen.includes(p)?" used":""}" data-k="${k}">${esc(p.w)}</button>`).join("");
+      $("slots").querySelectorAll(".wb").forEach(b => b.onclick = () => { if (R.answered) return; sfx.tap(); chosen.splice(+b.dataset.k, 1); draw(); });
+      $("pool").querySelectorAll(".wb").forEach(b => b.onclick = () => {
+        if (R.answered) return; const p = pool[+b.dataset.k]; if (chosen.includes(p)) return;
+        sfx.tap(); chosen.push(p); draw();
+        if (chosen.length === pool.length){
+          const ok = chosen.map(c=>c.w).join(" ") === target;
+          $("slots").classList.add(ok ? "okb" : "ngb");
+          ok ? answer(true, null, "せいかい！", esc(d.answer), d.answer)
+             : answer(false, null, "おしい！", `こたえは<br><b>${esc(d.answer)}</b><br>だよ。あとで もう1回 出すね。`, d.answer);
+        }
+      });
+    };
+    $("undo").onclick = () => { if (R.answered || !chosen.length) return; chosen.pop(); draw(); };
+    draw();
+    return;
+  }
+}
+function bindChoices(correct, isOk, okFb, ngFb){
+  const bs = $("qarea").querySelectorAll(".ch");
+  bs.forEach(b => b.onclick = () => {
+    if (R.answered) return;
+    const i = +b.dataset.i, ok = isOk(i);
+    bs.forEach(x => x.disabled = true);
+    bs[correct].classList.add("ok");
+    if (!ok) b.classList.add("ng");
+    const [t, dsc, speak] = ok ? okFb() : ngFb();
+    answer(ok, null, t, dsc, speak);
+  });
+}
+function answer(ok, _unused, title, desc, speak){
+  if (R.answered) return;
+  R.answered = true;
+  const q = R.queue[R.i];
+  record(q.key, R.mode, ok);
+  if (ok){ sfx.ok(); confetti(24); R.ok++; }
+  else {
+    sfx.ng();
+    if (!R.again.has(q.key)){ // 数問あとに もう一度
+      R.again.add(q.key);
+      R.queue.splice(Math.min(R.i + 3, R.queue.length), 0, q);
+    }
+  }
+  if (speak) setTimeout(() => say(speak), 350);
+  const cheers = ["やったね！","すごい！","かんぺき！","その ちょうし！","天才！"];
+  $("fbarea").innerHTML = `<div class="fb ${ok?"ok":"ng"}"><div class="t">${ok?"⭕ "+title+" "+cheers[Math.floor(Math.random()*cheers.length)]:"🌱 "+title}</div><div class="d">${desc||""}</div></div>
+    <button class="big next" id="nextBtn">${R.i + 1 < R.queue.length ? "つぎへ ▶" : "けっかを見る 🎉"}</button>`;
+  $("nextBtn").onclick = () => { R.i++; R.i < R.queue.length ? renderQ() : finishRound(); };
+  $("nextBtn").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function finishRound(){
+  const before = friendCount();
+  S.steps++;
+  const usedTicket = updateStreak();
+  save();
+  const after = friendCount();
+  const total = R.queue.length, rate = R.ok / total;
+  $("resTitle").textContent = `${Q_PER_ROUND}もん クリア！`;
+  $("resStars").textContent = rate >= .9 ? "⭐⭐⭐" : rate >= .6 ? "⭐⭐☆" : "⭐☆☆";
+  $("resSub").textContent = `${total}もん中 ${R.ok}もん せいかい　🔥 ${S.streak}日れんぞく` + (usedTicket ? "（おやすみチケットで つながったよ）" : "");
+  if (after > before){
+    const f = NAKAMA[after - 1];
+    $("resFriend").innerHTML = `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が なかまに なった！</b></div>`;
+  } else $("resFriend").innerHTML = "";
+  const left = STEPS_PER_FRIEND - (S.steps % STEPS_PER_FRIEND);
+  $("resMap").textContent = after >= NAKAMA.length ? "なかまが ぜんいん そろったよ！" : `🧒 1マス すすんだ！ あと ${left} マスで なかまが くるよ`;
+  show("result");
+  sfx.fanfare(); confetti(60);
+}
+
+/* ---------- ずかん ---------- */
+function renderZukan(){
+  const n = friendCount();
+  $("zTxt").textContent = `${n} / ${NAKAMA.length} ひき あつまったよ`;
+  $("zGrid").innerHTML = NAKAMA.map((f,i)=> i < n
+    ? `<div class="zc"><div class="e">${f[0]}</div><div class="n">${esc(f[1])}</div></div>`
+    : `<div class="zc lock"><div class="e">${f[0]}</div><div class="n">？？？</div></div>`).join("");
+}
+
+/* ---------- おうちの人 ---------- */
+let gateAns = 0;
+function openParent(){
+  const a = 11 + Math.floor(Math.random()*39), b = 11 + Math.floor(Math.random()*39);
+  gateAns = a + b;
+  $("gateQ").textContent = `${a} ＋ ${b} ＝ ？`;
+  $("gateIn").value = "";
+  $("gate").style.display = "block"; $("pbody").style.display = "none";
+  show("parent");
+}
+function renderParent(){
+  const modes = Object.keys(MODE_NAME).map(m => {
+    const s = S.modes[m] || { c:0, w:0 }, n = s.c + s.w, p = n ? Math.round(s.c / n * 100) : 0;
+    return `<div class="pr" style="display:block"><div style="display:flex;justify-content:space-between"><span>${MODE_NAME[m]}</span><b>${n ? p + "%" : "—"}<span class="note">（${n}問）</span></b></div><div class="pbar"><i style="width:${p}%"></i></div></div>`;
+  }).join("");
+  const weak = Object.entries(S.items).filter(([k,v]) => v.w > 0 && LABEL[k])
+    .sort((a,b) => (b[1].w - b[1].c*.5) - (a[1].w - a[1].c*.5)).slice(0,10);
+  const weakH = weak.length ? weak.map(([k,v],i)=>`<div class="pr"><span>${i+1}. ${esc(LABEL[k])}</span><span class="note" style="white-space:nowrap;margin-left:6px">×${v.w} ⭕${v.c}</span></div>`).join("")
+    : `<div class="note">まだ まちがえた問題は ありません。</div>`;
+  $("pbody").innerHTML = `
+    <div class="card"><div class="pt">📊 学習のようす</div>
+      <div class="pr"><span>学習した日数</span><b>${S.dates.length} 日</b></div>
+      <div class="pr"><span>いまの れんぞく日数</span><b>${shownStreak()} 日</b></div>
+      <div class="pr"><span>とき終わった回数（マス）</span><b>${S.steps} 回</b></div>
+      <div class="pr"><span>答えた問題の数</span><b>${S.total} 問</b></div>
+      <div class="pr"><span>なかま</span><b>${friendCount()} / ${NAKAMA.length}</b></div>
+    </div>
+    <div class="card"><div class="pt">✅ モードべつ せいかいの わりあい</div>${modes}</div>
+    <div class="card"><div class="pt">🌱 苦手な問題 トップ10</div>${weakH}</div>
+    <div class="card"><div class="pt">🗑️ データ</div>
+      <div class="note">この きかいの ブラウザに 保存しています。リセットすると もとに もどせません。</div>
+      <button class="big reset" id="resetBtn">学習データを リセット</button></div>`;
+  $("resetBtn").onclick = () => {
+    if (confirm("学習データを すべて消します。よろしいですか？")){ S = freshState(); save(); renderParent(); }
+  };
+}
+
+/* ---------- イベント ---------- */
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => startRound(b.dataset.mode));
+$("againBtn").onclick = () => startRound(R.mode);
+$("homeBtn").onclick = () => { renderHome(); show("home"); };
+$("backBtn").onclick = () => { renderHome(); show("home"); };
+$("zukanBtn").onclick = () => { renderZukan(); show("zukan"); };
+$("gearBtn").onclick = openParent;
+$("gateBtn").onclick = () => {
+  if (+$("gateIn").value === gateAns){ $("gate").style.display = "none"; $("pbody").style.display = "block"; renderParent(); }
+  else { $("gateIn").value = ""; $("gateIn").placeholder = "ちがいます"; }
+};
+$("gateIn").addEventListener("keydown", e => { if (e.key === "Enter") $("gateBtn").click(); });
+
+renderHome();
+</script>
+</body>
+</html>
