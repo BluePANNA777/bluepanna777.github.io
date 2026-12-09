@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v1.0</title>
+<title>えいけん4きゅう v2.0</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -24,6 +24,12 @@ button{font-family:inherit}
 .status .card{flex:1;text-align:center;padding:10px 6px;margin-bottom:12px}
 .stv{font-size:26px;font-weight:900;color:#ff6b35}
 .stl{font-size:12px;color:#888;font-weight:700}
+.lvbox{padding:10px 10px 12px}
+.lvt{font-size:13px;font-weight:800;color:#888;margin-bottom:6px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{min-height:48px;padding:4px 12px;border-radius:24px;border:3px solid #e6e9f2;background:#fff;color:#666;font-size:15px;font-weight:800;cursor:pointer;line-height:1.1}
+.chip small{display:block;font-size:11px;color:#aaa;font-weight:700}
+.chip.on{border-color:#ff9f1c;background:#fff4e0;color:#d06a00}
 .map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 6px}
 .sq{aspect-ratio:1;border-radius:14px;background:#f1f3f8;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
 .sq.done{background:#ffe3a3}
@@ -34,34 +40,45 @@ button{font-family:inherit}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mode{padding:12px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .mode .ic{font-size:32px}
-.mode:nth-child(5){grid-column:1/3;min-height:72px;flex-direction:row;gap:10px}
 .m1{background:linear-gradient(135deg,#ff9a8b,#ff6a88)}
 .m2{background:linear-gradient(135deg,#67b8ff,#4f7dff)}
 .m3{background:linear-gradient(135deg,#7ed957,#38b26b)}
 .m4{background:linear-gradient(135deg,#ffc94d,#ff9f1c)}
 .m5{background:linear-gradient(135deg,#b68cff,#7a5cff)}
-.zbtn{width:100%;margin-top:12px;background:linear-gradient(135deg,#ff8fd8,#c86bfa)}
+.m6{background:linear-gradient(135deg,#4dd0c8,#1f9e9a)}
+.m7{background:linear-gradient(135deg,#ff8a65,#e8505b)}
+.wide{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.zbtn{background:linear-gradient(135deg,#ff8fd8,#c86bfa)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:700;z-index:100;max-width:90vw;text-align:center;animation:fade .2s}
 /* play */
 .bar{height:12px;background:#eee;border-radius:8px;overflow:hidden;margin:4px 0 12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#38b26b);border-radius:8px;transition:width .3s}
 .qhead{text-align:center;font-size:15px;color:#888;font-weight:800;margin-bottom:8px}
 .qmain{text-align:center;padding:18px 10px}
 .qemo{font-size:72px;line-height:1.1}
-.qen{font-size:36px;font-weight:900;color:#333;letter-spacing:.02em;word-break:break-word}
-.qja{font-size:26px;font-weight:800;color:#333}
+.qen{font-size:34px;font-weight:900;color:#333;letter-spacing:.02em;word-break:break-word;line-height:1.2}
+.qja{font-size:24px;font-weight:800;color:#333;line-height:1.35;word-break:break-word}
+.qja.sm{font-size:19px}
 .qsent{font-size:22px;font-weight:800;line-height:1.5;color:#333}
 .qsent .blank{display:inline-block;min-width:60px;border-bottom:3px solid #ff9f1c;color:#ff6b35;margin:0 2px}
 .qsub{font-size:14px;color:#888;margin-top:6px;font-weight:700}
+.pos{display:inline-block;padding:6px 14px;border-radius:14px;background:#eef3ff;color:#4f7dff;font-size:16px;font-weight:800;margin-bottom:6px}
+.lvb{display:inline-block;padding:2px 10px;border-radius:10px;background:#fff4e0;color:#d06a00;font-size:12px;font-weight:800}
 .spk{width:56px;height:56px;border-radius:50%;border:none;background:#eef3ff;font-size:26px;cursor:pointer;margin-top:8px}
 .spk.huge{width:120px;height:120px;font-size:56px;background:linear-gradient(135deg,#d9e6ff,#efe4ff);box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chs.one{grid-template-columns:1fr}
-.ch{min-height:64px;background:#fff;color:#333;border:3px solid #e6e9f2;box-shadow:0 4px 0 #e6e9f2;font-size:19px;padding:8px;line-height:1.25}
+.ch{min-height:64px;background:#fff;color:#333;border:3px solid #e6e9f2;box-shadow:0 4px 0 #e6e9f2;font-size:19px;padding:8px;line-height:1.25;word-break:break-word}
+.ch.small{font-size:16px}
 .ch .e{display:block;font-size:40px}
 .ch .s{display:block;font-size:14px;color:#777;font-weight:700}
+.ch .no{color:#aaa;font-size:14px;margin-right:4px}
 .ch.ok{border-color:#38b26b;background:#e9fbe9;box-shadow:0 4px 0 #38b26b}
 .ch.ng{border-color:#ff8a8a;background:#fff0f0;box-shadow:0 4px 0 #ff8a8a}
 .ch:disabled{cursor:default}
+.hint{min-height:48px;margin-top:10px;padding:0 16px;border-radius:24px;border:none;background:#fff4e0;color:#d06a00;font-size:15px;font-weight:800;cursor:pointer}
+.hintx{display:none;margin-top:8px;font-size:15px;color:#666;font-weight:700}
+.hintx.on{display:block}
 .bubble{background:#fff7d6;border-radius:18px;padding:12px 14px;font-size:20px;font-weight:800;text-align:left;display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .bubble .who{font-size:30px}
 .bubble .spk{margin:0 0 0 auto;width:48px;height:48px;font-size:22px;flex:none}
@@ -74,18 +91,29 @@ button{font-family:inherit}
 .wb.used{visibility:hidden}
 .punct{font-size:24px;font-weight:900;color:#888}
 .flip{perspective:900px;cursor:pointer;margin-bottom:12px}
-.flipin{position:relative;height:260px;transition:transform .45s;transform-style:preserve-3d}
+.flipin{position:relative;height:300px;transition:transform .45s;transform-style:preserve-3d}
 .flip.back .flipin{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
 .face.b{transform:rotateY(180deg);background:#fffaf0}
+.ex{font-size:16px;color:#555;font-weight:700;line-height:1.5;margin-top:4px}
+.ex b{color:#333}
 .tap{font-size:13px;color:#aaa;font-weight:700}
 .fb{border-radius:18px;padding:12px;text-align:center;margin-top:12px;animation:fade .2s}
 .fb.ok{background:#e9fbe9;color:#1f7a46}
 .fb.ng{background:#fff4e5;color:#a0522d}
 .fb .t{font-size:22px;font-weight:900}
-.fb .d{font-size:15px;font-weight:700;margin-top:4px;line-height:1.5}
+.fb .d{font-size:15px;font-weight:700;margin-top:4px;line-height:1.6}
+.fb .tip{display:inline-block;margin-top:6px;background:#fff;border-radius:12px;padding:6px 10px;color:#555;font-size:14px}
+.fb .spk{width:48px;height:48px;font-size:20px;background:#fff}
 .next{width:100%;margin-top:12px;background:linear-gradient(135deg,#ff9f1c,#ff6b35)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* grammar menu */
+.gl{display:grid;gap:10px}
+.gb{min-height:64px;text-align:left;padding:10px 14px;background:#fff;color:#333;border:3px solid #e6e9f2;box-shadow:0 4px 0 #e6e9f2;display:flex;align-items:center;gap:10px}
+.gb .gi{font-size:28px}
+.gb .gt{flex:1;font-size:17px;line-height:1.25}
+.gb .gt small{display:block;font-size:12px;color:#999;font-weight:700}
+.gb .gp{font-size:12px;color:#38b26b;font-weight:800;white-space:nowrap}
 /* result */
 .res{text-align:center}
 .res .big1{font-size:64px}
@@ -118,7 +146,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v1.0</div>
+    <div class="ver" id="ver">v2.0</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -133,14 +161,26 @@ button{font-family:inherit}
       <div class="map" id="map"></div>
       <div class="maptxt" id="mapTxt"></div>
     </div>
+    <div class="card lvbox">
+      <div class="lvt">📚 たんごカード・4たくクイズ・リスニングで出す ことば</div>
+      <div class="chips" id="lvChips"></div>
+    </div>
     <div class="modes">
       <button class="big mode m1" data-mode="card"><span class="ic">🃏</span>たんごカード</button>
       <button class="big mode m2" data-mode="quiz"><span class="ic">❓</span>4たくクイズ</button>
+      <button class="big mode m6" data-mode="grammar"><span class="ic">📐</span>ぶんぽう</button>
       <button class="big mode m3" data-mode="order"><span class="ic">🧩</span>ならべかえ</button>
       <button class="big mode m4" data-mode="talk"><span class="ic">💬</span>かいわ</button>
       <button class="big mode m5" data-mode="listen"><span class="ic">🎧</span>リスニング</button>
     </div>
-    <button class="big zbtn" id="zukanBtn">📖 なかまずかん</button>
+    <button class="big wide m7" id="weakBtn">🌱 にがて れんしゅう <span id="weakN"></span></button>
+    <button class="big wide zbtn" id="zukanBtn">📖 なかまずかん</button>
+  </section>
+
+  <!-- ぶんぽう メニュー -->
+  <section class="scr" id="gmenu">
+    <div class="card" style="text-align:center"><div class="pt">📐 ぶんぽう れんしゅう</div><div class="qsub">本番の 大問1みたいな 4たくだよ。れんしゅうする ものを えらんでね。</div></div>
+    <div class="gl" id="gList"></div>
   </section>
 
   <!-- 問題 -->
@@ -188,67 +228,1384 @@ button{font-family:inherit}
 
 <script>
 /* =====================================================================
-   問題データ（ここを教材の内容に差しかえます）
-   - type:"word"   たんご   { type, en, ja, emoji }
+   単語・熟語データ（eiken4/data/words.csv, idioms.csv から自動で作ります）
+   CSV を書きかえたら、python3 eiken4/tools/build_data.py を実行してください。
+   ===================================================================== */
+// @@VOCAB_START（tools/build_data.py が自動で作ります。ここは手で書きかえないでください）
+// たんご: [英語, いみ, 品詞, 級, 例文, 例文のいみ, 絵文字]
+const WORD_ROWS = [
+["the","その、あの（日本語ではやくさないことが多い）","げんていし","5","Look at the cat.","そのねこを見て。",""],
+["a","ひとつの、ある（日本語ではやくさないことが多い）","げんていし","5","I have a dog.","わたしはいぬを1ぴきかっています。",""],
+["to","〜へ、〜に、〜すること","ぜんちし","5","I go to school by bus.","わたしはバスで学校へ行きます。",""],
+["is","〜です、〜である（beどうし）","どうし","5","She is my sister.","かのじょはわたしの姉です。",""],
+["I","わたし","だいめいし","5","I like sushi.","わたしはすしが大すきです。",""],
+["in","〜の中に、〜で","ぜんちし","5","The book is in my bag.","本はわたしのかばんの中にあります。",""],
+["no","いいえ、〜ない","ふくし","5","No, I don't like natto.","いいえ、わたしはなっとうがすきではありません。",""],
+["you","あなた、あなたたち","だいめいし","5","You are my best friend.","あなたはわたしのいちばんの友だちです。",""],
+["and","〜と、そして","せつぞくし","5","I like apples and oranges.","わたしはりんごとオレンジがすきです。",""],
+["it","それ","だいめいし","5","It is a big shark.","それは大きいさめです。",""],
+["on","〜の上に、〜に","ぜんちし","5","The pen is on the desk.","ペンはつくえの上にあります。",""],
+["of","〜の","ぜんちし","5","This is a picture of my family.","これはわたしのかぞくのしゃしんです。",""],
+["at","〜で、〜に（場所・時）","ぜんちし","5","I get up at six.","わたしは6時に起きます。",""],
+["for","〜のために、〜の間","ぜんちし","5","This present is for you.","このプレゼントはあなたのためです。",""],
+["that","あれ、あの、〜ということ","だいめいし","5","That is my bike.","あれはわたしのじてんしゃです。",""],
+["are","〜です、〜である（beどうし）","どうし","5","They are my friends.","かれらはわたしの友だちです。",""],
+["this","これ、この","だいめいし","5","This is my new bag.","これはわたしの新しいかばんです。",""],
+["have","持っている、（食事を）とる","どうし","5","I have two brothers.","わたしには兄とおとうとがいます。",""],
+["he","かれ、あの男の子","だいめいし","5","He is a soccer player.","かれはサッカーせんしゅです。",""],
+["my","わたしの","げんていし","5","My name is Shion.","わたしのなまえはしおんです。",""],
+["your","あなたの","げんていし","5","Is this your pencil?","これはあなたのえんぴつですか。",""],
+["with","〜といっしょに、〜で","ぜんちし","5","I play tennis with my friend.","わたしは友だちとテニスをします。",""],
+["do","する","どうし","5","I do my homework after dinner.","わたしはばんごはんのあとにしゅくだいをします。",""],
+["what","何、どんな","だいめいし","5","What is this?","これは何ですか。",""],
+["like","〜がすき、〜のような","どうし","5","I like cheese.","わたしはチーズがすきです。",""],
+["can","〜できる","じょどうし","5","I can swim.","わたしはおよげます。",""],
+["by","〜で（しゅだん）、〜のそばに","ぜんちし","5","I go to school by train.","わたしは電車で学校へ行きます。",""],
+["she","かのじょ、あの女の子","だいめいし","5","She is my teacher.","かのじょはわたしの先生です。",""],
+["we","わたしたち","だいめいし","5","We are in the same class.","わたしたちはおなじクラスです。",""],
+["his","かれの","げんていし","5","His dog is very cute.","かれのいぬはとてもかわいいです。",""],
+["or","または、それとも","せつぞくし","5","Do you like tea or coffee?","おちゃとコーヒーと、どちらがすきですか。",""],
+["me","わたしを、わたしに","だいめいし","5","Please help me.","わたしを手つだってください。",""],
+["from","〜から","ぜんちし","5","I am from Japan.","わたしは日本から来ました。",""],
+["how","どのように、どんなふうに","ふくし","5","How are you?","げんきですか。",""],
+["one","1、ひとつ","すうし","5","I have one sister.","わたしには姉が1人います。","1️⃣"],
+["her","かのじょの、かのじょを","だいめいし","5","This is her bag.","これはかのじょのかばんです。",""],
+["go","行く","どうし","5","I go to school at eight.","わたしは8時に学校へ行きます。",""],
+["an","ひとつの（母音の前で使う）","げんていし","5","I eat an apple every day.","わたしは毎日りんごを1こ食べます。",""],
+["not","〜ない","ふくし","5","I do not like dogs.","わたしはいぬがすきではありません。",""],
+["when","いつ、〜するとき","ふくし","5","When is your birthday?","あなたのたんじょうびはいつですか。",""],
+["so","だから、とても","せつぞくし","5","It is cold, so I wear a coat.","さむいので、わたしはコートを着ます。",""],
+["there","そこに、あそこに","ふくし","5","There is a cat under the table.","テーブルの下にねこがいます。",""],
+["has","持っている（haveの三にんしょう）","どうし","5","He has a new bike.","かれは新しいじてんしゃを持っています。",""],
+["all","すべての、みんな","げんていし","5","All the students are here.","せいと全員がここにいます。",""],
+["about","〜について、およそ","ぜんちし","5","Tell me about your school.","あなたの学校について教えて。",""],
+["but","しかし、でも","せつぞくし","5","I like cats, but I don't have one.","わたしはねこがすきですが、かっていません。",""],
+["want","ほしい、〜したい","どうし","5","I want a new bike.","わたしは新しいじてんしゃがほしいです。",""],
+["be","〜である、いる","どうし","5","I want to be a doctor.","わたしはおいしゃさんになりたいです。",""],
+["they","かれら、それら","だいめいし","5","They are good friends.","かれらはなかのよい友だちです。",""],
+["good","よい、じょうずな","けいようし","5","This cake is very good.","このケーキはとてもおいしいです。",""],
+["now","今","ふくし","5","I am busy now.","わたしは今いそがしいです。",""],
+["time","時、時間、〜回","めいし","5","What time is it?","今なん時ですか。",""],
+["make","作る","どうし","5","I make a cake for my mom.","わたしはお母さんにケーキを作ります。",""],
+["where","どこ","ふくし","5","Where is my bag?","わたしのかばんはどこですか。",""],
+["some","いくつかの、いくらかの","げんていし","5","I want some water.","わたしは水がほしいです。",""],
+["yes","はい","ふくし","5","Yes, I like sharks.","はい、わたしはさめがすきです。",""],
+["who","だれ","だいめいし","5","Who is that man?","あの男の人はだれですか。",""],
+["school","学校","めいし","5","I go to school every day.","わたしは毎日学校へ行きます。","🏫"],
+["new","新しい","けいようし","5","I have a new bag.","わたしは新しいかばんを持っています。",""],
+["see","見る、会う","どうし","5","I see a big bird.","わたしは大きい鳥が見えます。",""],
+["does","する（doの三にんしょう）","どうし","5","Does he like soccer?","かれはサッカーがすきですか。",""],
+["day","日、1日","めいし","5","Today is a sunny day.","きょうははれた日です。",""],
+["up","上へ、起きて","ふくし","5","Please stand up.","立ってください。",""],
+["just","ちょうど、ほんの","ふくし","5","Just a minute, please.","ちょっとまってください。",""],
+["which","どちら、どれ","だいめいし","5","Which color do you like?","どの色がすきですか。",""],
+["year","年","めいし","5","I am nine years old.","わたしは9さいです。",""],
+["after","〜のあとで","ぜんちし","5","I play soccer after school.","わたしはほうかごにサッカーをします。",""],
+["very","とても","ふくし","5","This book is very interesting.","この本はとてもおもしろいです。",""],
+["come","来る","どうし","5","Please come to my house.","わたしの家に来てください。",""],
+["much","たくさんの、とても","ふくし","5","Thank you very much.","どうもありがとうございます。",""],
+["play","あそぶ、（スポーツを）する","どうし","5","I play soccer with my friends.","わたしは友だちとサッカーをします。",""],
+["work","はたらく、仕事","どうし","5","My father works in an office.","わたしの父は会社ではたらいています。",""],
+["here","ここに、ここで","ふくし","5","Come here, please.","ここへ来てください。",""],
+["question","しつもん、問題","めいし","5","May I ask a question?","しつもんしてもいいですか。",""],
+["too","〜もまた、〜すぎる","ふくし","5","I like tuna, too.","わたしもまぐろがすきです。",""],
+["old","年をとった、古い","けいようし","5","My grandfather is old.","わたしのおじいちゃんは年をとっています。",""],
+["right","みぎ、正しい","けいようし","5","Turn right at the corner.","かどをみぎにまがってください。",""],
+["many","たくさんの","げんていし","5","There are many books in the library.","としょかんにはたくさんの本があります。",""],
+["take","とる、持っていく","どうし","5","Please take this bag.","このかばんを持っていってください。",""],
+["home","家、うちへ","めいし","5","I go home at five.","わたしは5時に家に帰ります。",""],
+["look","見る","どうし","5","Look at this picture.","このえを見て。",""],
+["today","きょう","ふくし","5","It is sunny today.","きょうははれです。",""],
+["please","どうぞ、おねがいします","ふくし","5","Please sit down.","どうぞすわってください。",""],
+["know","知っている","どうし","5","I know his name.","わたしはかれのなまえを知っています。",""],
+["every","まい〜、すべての","げんていし","5","I read a book every night.","わたしはまいばん本を読みます。",""],
+["them","かれらを、それらを","だいめいし","5","I like them very much.","わたしはそれらが大すきです。",""],
+["mr","〜さん（男の人）","めいし","5","Mr. Tanaka is my teacher.","田中さんはわたしの先生です。",""],
+["man","男の人","めいし","5","That man is my uncle.","あの男の人はわたしのおじです。","👨"],
+["game","ゲーム、しあい","めいし","5","Let's play a game.","ゲームをしましょう。","🎮"],
+["let","〜させる","どうし","5","Let me see your picture.","あなたのえを見せて。",""],
+["our","わたしたちの","げんていし","5","Our school is big.","わたしたちの学校は大きいです。",""],
+["girl","女の子","めいし","5","The girl is my sister.","その女の子はわたしの姉です。","👧"],
+["two","2","すうし","5","I have two cats.","わたしはねこを2ひきかっています。","2️⃣"],
+["well","じょうずに、元気で","ふくし","5","She sings very well.","かのじょはとてもじょうずに歌います。",""],
+["book","本","めいし","5","I read a book in the library.","わたしはとしょかんで本を読みます。","📕"],
+["over","〜の上に、〜をこえて","ぜんちし","5","The picture is over the desk.","えはつくえの上にあります。",""],
+["house","家","めいし","5","My house is near the park.","わたしの家は公園の近くにあります。","🏠"],
+["him","かれを、かれに","だいめいし","5","I know him.","わたしはかれを知っています。",""],
+["then","そのとき、それから","ふくし","5","I ate lunch, and then I studied.","わたしはひるごはんを食べて、それからべんきょうしました。",""],
+["sure","もちろん、たしかな","けいようし","5","Sure, I can help you.","もちろん、手つだうよ。",""],
+["only","〜だけ","ふくし","5","I have only one pen.","わたしはペンを1本しかもっていません。",""],
+["need","〜がひつようだ","どうし","5","I need a pencil.","わたしはえんぴつがひつようです。",""],
+["these","これら、これらの","げんていし","5","These are my books.","これらはわたしの本です。",""],
+["people","人びと","めいし","5","Many people are in the park.","公園にはたくさんの人がいます。",""],
+["any","いくつかの、どんな〜でも","げんていし","5","Do you have any questions?","何かしつもんはありますか。",""],
+["love","大すき、あいする","どうし","5","I love my family.","わたしはかぞくが大すきです。",""],
+["under","〜の下に","ぜんちし","5","The cat is under the table.","ねこはテーブルの下にいます。",""],
+["grade","学年、せいせき","めいし","5","I am in the third grade.","わたしは3年生です。",""],
+["first","1番目の、はじめに","けいようし","5","January is the first month of the year.","1月は1年のさいしょの月です。",""],
+["use","つかう","どうし","5","May I use your pen?","あなたのペンをつかってもいいですか。",""],
+["was","〜でした（beどうしのかこ）","どうし","5","I was at home yesterday.","わたしはきのう家にいました。",""],
+["back","うしろ、もどって","ふくし","5","Please come back soon.","すぐに帰ってきてね。",""],
+["really","ほんとうに","ふくし","5","I really like sharks.","わたしはさめがほんとうにすきです。",""],
+["before","〜の前に","ぜんちし","5","I wash my hands before dinner.","わたしはばんごはんの前に手をあらいます。",""],
+["study","べんきょうする","どうし","5","I study English every day.","わたしは毎日えいごをべんきょうします。",""],
+["read","読む","どうし","5","I read books before bed.","わたしはねる前に本を読みます。",""],
+["us","わたしたちを、わたしたちに","だいめいし","5","Please come with us.","わたしたちといっしょに来てください。",""],
+["live","住む","どうし","5","I live in Osaka.","わたしはおおさかに住んでいます。",""],
+["big","大きい","けいようし","5","This is a big fish.","これは大きいさかなです。",""],
+["find","見つける","どうし","5","I can't find my pen.","わたしはペンが見つかりません。",""],
+["week","週","めいし","5","I swim twice a week.","わたしは週に2回およぎます。",""],
+["morning","朝","めいし","5","I eat breakfast in the morning.","わたしは朝あさごはんを食べます。","🌅"],
+["lot","たくさん（a lot of）","めいし","5","I have a lot of books.","わたしはたくさんの本を持っています。",""],
+["often","よく、たびたび","ふくし","5","I often play soccer.","わたしはよくサッカーをします。",""],
+["talk","話す","どうし","5","I talk with my friends.","わたしは友だちと話します。",""],
+["great","すばらしい","けいようし","5","That is a great idea!","それはすばらしいアイデアだね！",""],
+["mother","（自分の）母、お母さん","めいし","5","My mother is a teacher.","わたしの母は先生です。","👩"],
+["test","テスト","めいし","5","We have an English test today.","きょうはえいごのテストがあります。","📝"],
+["woman","女の人","めいし","5","The woman is my aunt.","あの女の人はわたしのおばです。","👩"],
+["am","〜です（I とともに使うbeどうし）","どうし","5","I am a student.","わたしはせいとです。",""],
+["class","クラス、じゅぎょう","めいし","5","Our class has thirty students.","わたしたちのクラスには30人のせいとがいます。",""],
+["friend","友だち","めいし","5","She is my best friend.","かのじょはわたしのいちばんの友だちです。",""],
+["start","はじめる、はじまる","どうし","5","The class starts at nine.","じゅぎょうは9時にはじまります。",""],
+["boy","男の子","めいし","5","The boy is playing soccer.","その男の子はサッカーをしています。","👦"],
+["ok","いいよ、だいじょうぶ","けいようし","5","OK, let's go.","いいよ、行こう。",""],
+["help","手つだう、たすける","どうし","5","Can you help me?","手つだってくれますか。",""],
+["eat","食べる","どうし","5","I eat breakfast at seven.","わたしは7時にあさごはんを食べます。",""],
+["family","かぞく","めいし","5","My family is big.","わたしのかぞくは大きいです。","👪"],
+["listen","聞く","どうし","5","Listen to the teacher.","先生の話を聞いて。",""],
+["mom","お母さん、ママ","めいし","5","Mom, I'm home!","お母さん、ただいま！","👩"],
+["music","音楽","めいし","5","I like music.","わたしは音楽がすきです。","🎵"],
+["buy","買う","どうし","5","I want to buy a book.","わたしは本を買いたいです。",""],
+["english","えいご","めいし","5","I study English on Tuesdays.","わたしはかようびにえいごをべんきょうします。","🔤"],
+["nice","すてきな、やさしい","けいようし","5","Nice to meet you.","はじめまして。",""],
+["father","（自分の）父、お父さん","めいし","5","My father likes sushi.","わたしの父はすしがすきです。","👨"],
+["party","パーティー","めいし","5","We have a party on Sunday.","わたしたちはにちようびにパーティーをします。","🎉"],
+["park","公園","めいし","5","I play in the park.","わたしは公園であそびます。","🏞️"],
+["will","〜するつもり、〜でしょう","じょどうし","5","I will call you tomorrow.","あしたあなたに電話します。",""],
+["brother","兄、おとうと","めいし","5","My brother is ten years old.","わたしの兄は10さいです。",""],
+["always","いつも","ふくし","5","I always get up at six.","わたしはいつも6時に起きます。",""],
+["room","へや","めいし","5","My room is small.","わたしのへやは小さいです。",""],
+["out","外へ、外に","ふくし","5","Let's go out.","外へ出かけましょう。",""],
+["free","ひまな、むりょうの","けいようし","5","Are you free tomorrow?","あしたはひまですか。",""],
+["watch","見る、とけい","どうし","5","I watch TV after dinner.","わたしはばんごはんのあとテレビを見ます。",""],
+["night","夜","めいし","5","I read a book at night.","わたしは夜に本を読みます。","🌙"],
+["car","車","めいし","5","My father has a red car.","わたしの父は赤い車を持っています。","🚗"],
+["thank","かんしゃする","どうし","5","Thank you for your help.","手つだってくれてありがとう。",""],
+["train","電車、れっしゃ","めいし","5","I go to school by train.","わたしは電車で学校へ行きます。","🚃"],
+["five","5","すうし","5","I have five pencils.","わたしはえんぴつを5本持っています。","5️⃣"],
+["tell","話す、つたえる","どうし","5","Please tell me your name.","あなたのなまえを教えてください。",""],
+["food","食べもの","めいし","5","I like Japanese food.","わたしは日本の食べものがすきです。",""],
+["office","じむしょ、会社","めいし","5","My mother works in an office.","わたしの母は会社ではたらいています。",""],
+["open","あける、あいている","どうし","5","Please open the window.","まどをあけてください。",""],
+["month","月、〜か月","めいし","5","There are twelve months in a year.","1年は12か月あります。",""],
+["oh","ああ、おや","かんどうし","5","Oh, I see.","ああ、わかりました。",""],
+["art","びじゅつ、図工","めいし","5","I like art class.","わたしは図工のじゅぎょうがすきです。","🎨"],
+["late","おそい、おくれて","けいようし","5","I was late for school.","わたしは学校におくれました。",""],
+["teacher","先生","めいし","5","My teacher is very kind.","わたしの先生はとてもやさしいです。","🧑‍🏫"],
+["together","いっしょに","ふくし","5","Let's study together.","いっしょにべんきょうしましょう。",""],
+["thanks","ありがとう","めいし","5","Thanks for the present.","プレゼントをありがとう。",""],
+["course","コース、もちろん（of course）","めいし","5","Of course, I can help you.","もちろん、手つだうよ。",""],
+["tomorrow","あした","ふくし","5","I will go to the zoo tomorrow.","わたしはあしたどうぶつえんへ行きます。",""],
+["practice","れんしゅうする","どうし","5","I practice the piano every day.","わたしは毎日ピアノをれんしゅうします。",""],
+["dog","いぬ","めいし","5","I don't have a dog.","わたしはいぬをかっていません。","🐶"],
+["run","走る","どうし","5","I run in the park every morning.","わたしはまいあさ公園を走ります。","🏃"],
+["idea","アイデア、考え","めいし","5","I have a good idea.","わたしはいいアイデアがあります。","💡"],
+["club","クラブ、ぶかつ","めいし","5","I am in the soccer club.","わたしはサッカーぶに入っています。",""],
+["phone","電話","めいし","5","My mother has a new phone.","わたしの母は新しい電話を持っています。","📱"],
+["close","しめる、近い","どうし","5","Please close the door.","ドアをしめてください。",""],
+["building","たてもの","めいし","5","That building is very tall.","あのたてものはとても高いです。",""],
+["as","〜として、〜のように","ぜんちし","5","I work as a teacher.","わたしは先生としてはたらいています。",""],
+["young","わかい","けいようし","5","My sister is young.","わたしの妹はまだ小さいです。",""],
+["student","せいと、学生","めいし","5","I am a student.","わたしはせいとです。","🧑‍🎓"],
+["kind","しゅるい、しんせつな","めいし","5","She is very kind.","かのじょはとてもやさしいです。",""],
+["library","としょかん","めいし","5","I read books in the library.","わたしはとしょかんで本を読みます。","📚"],
+["meet","会う","どうし","5","Nice to meet you.","はじめまして。",""],
+["red","赤い、赤","けいようし","5","I have a red bag.","わたしは赤いかばんを持っています。",""],
+["job","仕事","めいし","5","My father's job is a teacher.","わたしの父の仕事は先生です。",""],
+["fine","元気な、よい","けいようし","5","I'm fine, thank you.","げんきです、ありがとう。",""],
+["hand","手","めいし","5","Please raise your hand.","手をあげてください。","✋"],
+["early","はやい、はやく","けいようし","5","I get up early every day.","わたしは毎日はやく起きます。",""],
+["near","〜の近くに","ぜんちし","5","My house is near the station.","わたしの家はえきの近くです。",""],
+["stop","とまる、やめる","どうし","5","The bus stops here.","バスはここに止まります。",""],
+["reading","どくしょ、読むこと","めいし","5","I like reading books.","わたしは本を読むことがすきです。",""],
+["saturday","どようび","めいし","5","I play soccer on Saturday.","わたしはどようびにサッカーをします。","📅"],
+["usually","ふだん、たいてい","ふくし","5","I usually walk to school.","わたしはたいてい歩いて学校へ行きます。",""],
+["sorry","ごめんなさい、ざんねんな","けいようし","5","I'm sorry, I'm late.","ごめんなさい、おくれました。",""],
+["down","下へ","ふくし","5","Please sit down.","すわってください。",""],
+["soon","すぐに","ふくし","5","See you soon.","またね。",""],
+["sister","姉、いもうと","めいし","5","My sister likes cheese.","わたしの姉はチーズがすきです。",""],
+["picture","え、しゃしん","めいし","5","I take a picture of a shark.","わたしはさめのしゃしんをとります。","🖼️"],
+["everyone","みんな","だいめいし","5","Everyone likes this song.","みんながこの歌がすきです。",""],
+["fun","楽しい、楽しみ","けいようし","5","Soccer is fun.","サッカーは楽しいです。",""],
+["science","りか、かがく","めいし","5","I like science class.","わたしはりかのじゅぎょうがすきです。","🔬"],
+["hi","やあ、こんにちは","かんどうし","5","Hi, how are you?","やあ、げんき？",""],
+["song","歌","めいし","5","I sing a song.","わたしは歌をうたいます。","🎵"],
+["movie","えいが","めいし","5","Let's watch a movie.","えいがを見ましょう。","🎬"],
+["bad","わるい","けいようし","5","The weather is bad today.","きょうは天気がわるいです。",""],
+["result","けっか","めいし","5","I got a good result on the test.","わたしはテストでよいけっかをとりました。",""],
+["get","手に入れる、〜になる","どうし","5","I get up at six.","わたしは6時に起きます。",""],
+["post","ゆうびん、ポスト","めいし","5","I send a letter at the post office.","わたしはゆうびんきょくで手紙を出します。",""],
+["video","ビデオ、どうが","めいし","5","I watch a video on my phone.","わたしはけいたいでどうがを見ます。",""],
+["baby","あかちゃん","めいし","5","The baby is sleeping.","あかちゃんはねむっています。","👶"],
+["bus","バス","めいし","5","I go to school by bus.","わたしはバスで学校へ行きます。","🚌"],
+["blue","青い、青","けいようし","5","The sky is blue.","空は青いです。",""],
+["were","〜でした（beどうしのかこ）","どうし","5","We were at the park yesterday.","わたしたちはきのう公園にいました。",""],
+["had","持っていた（haveのかこ）","どうし","5","I had lunch at noon.","わたしはおひるにひるごはんを食べました。",""],
+["clean","そうじする、きれいな","どうし","5","I clean my room on Sunday.","わたしはにちようびにへやをそうじします。",""],
+["leave","出る、出発する","どうし","5","I leave home at seven.","わたしは7時に家を出ます。",""],
+["tv","テレビ","めいし","5","I watch TV after dinner.","わたしはばんごはんのあとテレビを見ます。","📺"],
+["six","6","すうし","5","I get up at six.","わたしは6時に起きます。","6️⃣"],
+["sunday","にちようび","めいし","5","I visit my grandma on Sunday.","わたしはにちようびにおばあちゃんの家に行きます。","📅"],
+["player","せんしゅ","めいし","5","He is a good baseball player.","かれはじょうずなやきゅうせんしゅです。",""],
+["dinner","ゆうはん、ばんごはん","めいし","5","We eat dinner at eight.","わたしたちは8時にばんごはんを食べます。",""],
+["happy","うれしい、しあわせな","けいようし","5","I am happy today.","わたしはきょううれしいです。","😊"],
+["wait","まつ","どうし","5","Please wait for me.","わたしをまってください。",""],
+["cold","さむい、つめたい","けいようし","5","It is cold today.","きょうはさむいです。",""],
+["apple","りんご","めいし","5","I eat an apple every day.","わたしは毎日りんごを食べます。","🍎"],
+["dad","お父さん、パパ","めいし","5","Dad, let's play soccer.","お父さん、サッカーをしよう。","👨"],
+["sleep","ねむる","どうし","5","I sleep at nine.","わたしは9時にねます。","😴"],
+["outside","外で、外に","ふくし","5","Let's play outside.","外であそびましょう。",""],
+["did","した（doのかこ）","どうし","5","What did you do yesterday?","きのう何をしましたか。",""],
+["dollar","ドル","めいし","5","This pen is one dollar.","このペンは1ドルです。",""],
+["favorite","大すきな、おきにいりの","けいようし","5","My favorite food is sushi.","わたしの大すきな食べものはすしです。",""],
+["seven","7","すうし","5","I eat breakfast at seven.","わたしは7時にあさごはんを食べます。","7️⃣"],
+["lunch","ちゅうしょく、ひるごはん","めいし","5","I eat lunch at school.","わたしは学校でひるごはんを食べます。",""],
+["computer","コンピューター","めいし","5","I use a computer at school.","わたしは学校でコンピューターをつかいます。","💻"],
+["photo","しゃしん","めいし","5","This is a photo of my family.","これはわたしのかぞくのしゃしんです。","📸"],
+["hospital","びょういん","めいし","5","My mother works at a hospital.","わたしの母はびょういんではたらいています。","🏥"],
+["friday","きんようび","めいし","5","I have English class on Friday.","わたしはきんようびにえいごのじゅぎょうがあります。","📅"],
+["beautiful","うつくしい、きれいな","けいようし","5","The flowers are beautiful.","花はきれいです。",""],
+["america","アメリカ","めいし","5","My friend lives in America.","わたしの友だちはアメリカに住んでいます。",""],
+["answer","答える、答え","どうし","5","Please answer the question.","しつもんに答えてください。",""],
+["college","大学","めいし","5","My sister is in college.","わたしの姉は大学に行っています。",""],
+["brown","茶色の、茶色","けいようし","5","I have a brown bag.","わたしは茶色のかばんを持っています。",""],
+["their","かれらの","げんていし","5","Their house is big.","かれらの家は大きいです。",""],
+["birthday","たんじょうび","めいし","5","Happy birthday!","たんじょうびおめでとう！","🎂"],
+["bag","かばん、ふくろ","めいし","5","My bag is heavy.","わたしのかばんはおもいです。","👜"],
+["light","ひかり、かるい","めいし","5","The light is on.","電気がついています。",""],
+["mine","わたしのもの","だいめいし","5","This book is mine.","この本はわたしのものです。",""],
+["table","テーブル","めいし","5","The book is on the table.","本はテーブルの上にあります。",""],
+["weekend","しゅうまつ","めいし","5","What do you do on the weekend?","しゅうまつは何をしますか。",""],
+["april","4月","めいし","5","My birthday is in April.","わたしのたんじょうびは4月です。","🗓️"],
+["enjoy","楽しむ","どうし","5","I enjoy playing soccer.","わたしはサッカーを楽しんでいます。",""],
+["shop","みせ、買いものをする","めいし","5","I buy bread at the shop.","わたしはみせでパンを買います。","🏪"],
+["welcome","ようこそ、いらっしゃいませ","かんどうし","5","Welcome to my house.","わたしの家へようこそ。",""],
+["hot","あつい","けいようし","5","It is hot today.","きょうはあついです。",""],
+["ready","じゅんびができた","けいようし","5","Are you ready?","じゅんびはできた？",""],
+["hour","時間、〜じかん","めいし","5","I study for one hour.","わたしは1時間べんきょうします。",""],
+["daughter","むすめ","めいし","5","She has a daughter.","かのじょにはむすめがいます。",""],
+["fast","はやい、はやく","けいようし","5","He runs very fast.","かれはとてもはやく走ります。",""],
+["box","はこ","めいし","5","The box is big.","そのはこは大きいです。","📦"],
+["cat","ねこ","めいし","5","I don't like cats. I like sharks.","わたしはねこがすきではありません。さめがすきです。","🐱"],
+["more","もっと、より多くの","ふくし","5","I want more rice.","わたしはごはんをもっとほしいです。",""],
+["also","〜もまた","ふくし","5","I also like cheese.","わたしもチーズがすきです。",""],
+["station","えき","めいし","5","The station is near my house.","えきはわたしの家の近くです。","🚉"],
+["restaurant","レストラン","めいし","5","We eat dinner at a restaurant.","わたしたちはレストランでばんごはんを食べます。","🍽️"],
+["because","〜なので、なぜなら","せつぞくし","5","I like summer because I can swim.","およげるので、わたしは夏がすきです。",""],
+["beach","かいがん、はま","めいし","5","We go to the beach in summer.","わたしたちは夏にかいがんへ行きます。","🏖️"],
+["chinese","ちゅうごくの、ちゅうごくご","けいようし","5","I like Chinese food.","わたしはちゅうごくりょうりがすきです。",""],
+["paper","かみ","めいし","5","Please write your name on this paper.","このかみにあなたのなまえを書いてください。",""],
+["doctor","おいしゃさん","めいし","5","I want to be a doctor.","わたしはおいしゃさんになりたいです。","🧑‍⚕️"],
+["share","わけあう、いっしょに使う","どうし","5","Let's share this cake.","このケーキをわけましょう。",""],
+["spring","春","めいし","5","I like spring.","わたしは春がすきです。","🌸"],
+["cup","カップ","めいし","5","I drink a cup of tea.","わたしはおちゃを1ぱい飲みます。",""],
+["drink","飲む、のみもの","どうし","5","I drink milk every morning.","わたしはまいあさぎゅうにゅうを飲みます。",""],
+["afternoon","ごご","めいし","5","I play soccer in the afternoon.","わたしはごごにサッカーをします。",""],
+["excuse","ゆるす（Excuse me. すみません）","どうし","5","Excuse me, where is the station?","すみません、えきはどこですか。",""],
+["speak","話す","どうし","5","Can you speak English?","えいごを話せますか。",""],
+["animal","どうぶつ","めいし","5","My favorite animal is a shark.","わたしの大すきなどうぶつはさめです。",""],
+["coffee","コーヒー","めいし","5","My father drinks coffee.","わたしの父はコーヒーを飲みます。","☕"],
+["australia","オーストラリア","めいし","5","I want to go to Australia.","わたしはオーストラリアへ行きたいです。",""],
+["why","なぜ、どうして","ふくし","5","Why are you late?","どうしておくれたの？",""],
+["dance","おどる、ダンス","どうし","5","I like to dance.","わたしはおどることがすきです。","💃"],
+["ten","10","すうし","5","I have ten pencils.","わたしはえんぴつを10本持っています。","🔟"],
+["wall","かべ","めいし","5","There is a picture on the wall.","かべにえがあります。",""],
+["tree","木","めいし","5","There is a big tree in the park.","公園に大きい木があります。","🌳"],
+["sit","すわる","どうし","5","Please sit down.","すわってください。",""],
+["monday","げつようび","めいし","5","I have a test on Monday.","わたしはげつようびにテストがあります。","📅"],
+["chair","いす","めいし","5","Please sit on this chair.","このいすにすわってください。","🪑"],
+["bird","鳥","めいし","5","A bird is in the tree.","木に鳥がいます。","🐦"],
+["soccer","サッカー","めいし","5","I play soccer after school.","わたしはほうかごにサッカーをします。","⚽"],
+["winter","冬","めいし","5","It is cold in winter.","冬はさむいです。","❄️"],
+["other","ほかの","けいようし","5","Do you have any other pens?","ほかにペンはありますか。",""],
+["french","フランスの、フランスご","けいようし","5","I want to learn French.","わたしはフランスごをならいたいです。",""],
+["should","〜すべきだ","じょどうし","5","You should study hard.","あなたはいっしょうけんめいべんきょうすべきです。",""],
+["white","白い、白","けいようし","5","I have a white shirt.","わたしは白いシャツを持っています。",""],
+["floor","ゆか、〜かい","めいし","5","The ball is on the floor.","ボールはゆかの上にあります。",""],
+["sale","セール、はんばい","めいし","5","The shop has a sale today.","そのみせはきょうセールをしています。",""],
+["minute","分","めいし","5","Please wait a minute.","ちょっとまってください。",""],
+["bike","じてんしゃ","めいし","5","I ride my bike to the park.","わたしはじてんしゃで公園へ行きます。","🚲"],
+["weather","天気","めいし","5","How is the weather today?","きょうの天気はどうですか。",""],
+["wednesday","すいようび","めいし","5","I have English class on Wednesday.","わたしはすいようびにえいごのじゅぎょうがあります。","📅"],
+["case","ばあい","めいし","5","In that case, let's go home.","そのばあいは、家に帰りましょう。",""],
+["rain","雨、雨がふる","めいし","5","It will rain tomorrow.","あしたは雨がふるでしょう。","☔"],
+["team","チーム","めいし","5","Our team won the game.","わたしたちのチームはしあいにかちました。",""],
+["mountain","山","めいし","5","We climb a mountain in summer.","わたしたちは夏に山にのぼります。","⛰️"],
+["fish","さかな、つりをする","めいし","5","I like fish.","わたしはさかながすきです。","🐟"],
+["eight","8","すうし","5","I go to school at eight.","わたしは8時に学校へ行きます。","8️⃣"],
+["think","思う、考える","どうし","5","I think it is good.","わたしはそれがいいと思います。",""],
+["than","〜よりも","ぜんちし","5","I am taller than my brother.","わたしは兄よりせが高いです。",""],
+["next","次の、となりの","けいようし","5","See you next week.","またらいしゅう。",""],
+["second","2番目の","けいようし","5","February is the second month.","2月は2番目の月です。",""],
+["cook","りょうりする","どうし","5","My mother cooks dinner.","わたしの母はばんごはんを作ります。","🍳"],
+["shirt","シャツ","めいし","5","I wear a white shirt.","わたしは白いシャツを着ます。","👕"],
+["shopping","買いもの","めいし","5","I go shopping with my mom.","わたしはお母さんと買いものに行きます。","🛍️"],
+["tall","せが高い、高い","けいようし","5","My brother is tall.","わたしの兄はせが高いです。",""],
+["three","3","すうし","5","I have three books.","わたしは本を3さそもっています。","3️⃣"],
+["lesson","じゅぎょう、レッスン","めいし","5","We have an English lesson today.","きょうはえいごのじゅぎょうがあります。",""],
+["september","9月","めいし","5","School starts in September.","学校は9月にはじまります。","🗓️"],
+["fruit","くだもの","めいし","5","I eat fruit every day.","わたしは毎日くだものを食べます。","🍉"],
+["wow","わあ","かんどうし","5","Wow, this cake is delicious!","わあ、このケーキはおいしい！",""],
+["say","言う","どうし","5","Please say it again.","もういちど言ってください。",""],
+["pool","プール","めいし","5","I swim in the pool.","わたしはプールでおよぎます。","🏊"],
+["tennis","テニス","めいし","5","I play tennis with my friend.","わたしは友だちとテニスをします。","🎾"],
+["may","〜してもよい、〜かもしれない","じょどうし","5","May I come in?","入ってもいいですか。",""],
+["garden","にわ","めいし","5","There are flowers in the garden.","にわに花があります。","🏡"],
+["yours","あなたのもの","だいめいし","5","Is this pen yours?","このペンはあなたのものですか。",""],
+["letter","手紙、文字","めいし","5","I write a letter to my grandma.","わたしはおばあちゃんに手紙を書きます。","✉️"],
+["flower","花","めいし","5","This flower is beautiful.","この花はきれいです。","🌷"],
+["math","さんすう、すうがく","めいし","5","I like math.","わたしはさんすうがすきです。","🔢"],
+["busy","いそがしい","けいようし","5","My mother is busy today.","わたしの母はきょういそがしいです。",""],
+["could","〜できました、〜していただけますか","じょどうし","5","Could you help me?","手つだっていただけますか。",""],
+["teach","教える","どうし","5","She teaches English.","かのじょはえいごを教えています。",""],
+["window","まど","めいし","5","Please open the window.","まどをあけてください。","🪟"],
+["basketball","バスケットボール","めいし","5","I play basketball after school.","わたしはほうかごにバスケットボールをします。","🏀"],
+["baseball","やきゅう","めいし","5","I like baseball.","わたしはやきゅうがすきです。","⚾"],
+["nothing","何も〜ない","だいめいし","5","There is nothing in the box.","はこの中には何もありません。",""],
+["cake","ケーキ","めいし","5","I like chocolate cake.","わたしはチョコレートケーキがすきです。","🍰"],
+["into","〜の中へ","ぜんちし","5","Come into my room.","わたしのへやに入って。",""],
+["orange","オレンジ、オレンジ色の","めいし","5","I like oranges.","わたしはオレンジがすきです。","🍊"],
+["most","もっとも、たいてい","ふくし","5","I like soccer most.","わたしはサッカーがいちばんすきです。",""],
+["head","あたま","めいし","5","My head hurts.","あたまがいたいです。",""],
+["camera","カメラ","めいし","5","I take pictures with a camera.","わたしはカメラでしゃしんをとります。","📷"],
+["nine","9","すうし","5","I am nine years old.","わたしは9さいです。","9️⃣"],
+["long","長い","けいようし","5","This river is long.","この川は長いです。",""],
+["wake","目をさます","どうし","5","I wake up at six.","わたしは6時に目をさまします。",""],
+["magazine","ざっし","めいし","5","I read a magazine.","わたしはざっしを読みます。","📖"],
+["breakfast","ちょうしょく、あさごはん","めいし","5","I eat breakfast at seven.","わたしは7時にあさごはんを食べます。",""],
+["pet","ペット","めいし","5","Do you have a pet?","ペットをかっていますか。","🐹"],
+["pen","ペン","めいし","5","I write with a pen.","わたしはペンで書きます。","🖊️"],
+["have to","〜しなければならない","じょどうし","5","I have to do my homework.","わたしはしゅくだいをしなければなりません。",""],
+["snow","雪、雪がふる","めいし","5","It snows in winter.","冬は雪がふります。","⛄"],
+["paint","えをかく、ペンキをぬる","どうし","5","I paint a picture.","わたしはえをかきます。","🎨"],
+["place","場所、おく","めいし","5","This is a nice place.","ここはいい場所です。",""],
+["easy","かんたんな、やさしい","けいようし","5","This question is easy.","このもんだいはかんたんです。",""],
+["hold","もつ、にぎる","どうし","5","Please hold my hand.","わたしの手をにぎって。",""],
+["guitar","ギター","めいし","5","I play the guitar.","わたしはギターをひきます。","🎸"],
+["london","ロンドン","めいし","5","I want to visit London.","わたしはロンドンへ行きたいです。",""],
+["chicken","にわとり、チキン","めいし","5","I like chicken.","わたしはチキンがすきです。","🍗"],
+["october","10月","めいし","5","My birthday is in October.","わたしのたんじょうびは10月です。","🗓️"],
+["again","また、もういちど","ふくし","5","Please say it again.","もういちど言ってください。",""],
+["leg","足、あし","めいし","5","My leg hurts.","足がいたいです。","🦵"],
+["chocolate","チョコレート","めいし","5","I like chocolate.","わたしはチョコレートがすきです。","🍫"],
+["hat","ぼうし","めいし","5","I wear a hat.","わたしはぼうしをかぶります。","👒"],
+["kitchen","だいどころ","めいし","5","My mother is in the kitchen.","わたしの母はだいどころにいます。","🍳"],
+["arm","うで","めいし","5","My arm is long.","わたしのうでは長いです。","💪"],
+["high","高い","けいようし","5","That mountain is high.","あの山は高いです。",""],
+["little","小さい、少しの","けいようし","5","I have a little brother.","わたしには小さいおとうとがいます。",""],
+["give","あげる、あたえる","どうし","5","Please give me the book.","その本をわたしにください。",""],
+["wash","あらう","どうし","5","I wash my hands.","わたしは手をあらいます。",""],
+["best","いちばんよい","けいようし","5","She is my best friend.","かのじょはわたしのいちばんの友だちです。",""],
+["still","まだ","ふくし","5","It is still raining.","まだ雨がふっています。",""],
+["stand","たつ","どうし","5","Please stand up.","立ってください。",""],
+["desk","つくえ","めいし","5","My book is on the desk.","わたしの本はつくえの上にあります。",""],
+["those","あれら、あれらの","げんていし","5","Those are my shoes.","あれらはわたしのくつです。",""],
+["ticket","きっぷ、チケット","めいし","5","I have a train ticket.","わたしは電車のきっぷを持っています。","🎫"],
+["painting","かいが、え","めいし","5","This painting is beautiful.","このえはきれいです。","🖼️"],
+["both","両方の、どちらも","げんていし","5","Both of my brothers like soccer.","わたしの兄とおとうとは2人ともサッカーがすきです。",""],
+["angry","おこった","けいようし","5","My mother is angry.","わたしの母はおこっています。","😠"],
+["italy","イタリア","めいし","5","I want to go to Italy.","わたしはイタリアへ行きたいです。",""],
+["twelve","12","すうし","5","There are twelve months in a year.","1年は12か月です。",""],
+["thing","もの、こと","めいし","5","What is this thing?","これは何ですか。",""],
+["cute","かわいい","けいようし","5","The baby is cute.","あかちゃんはかわいいです。",""],
+["twenty","20","すうし","5","I have twenty books.","わたしは本を20さつもっています。",""],
+["four","4","すうし","5","I have four pencils.","わたしはえんぴつを4本持っています。","4️⃣"],
+["around","〜のまわりに、ごろ","ぜんちし","5","We walk around the park.","わたしたちは公園のまわりを歩きます。",""],
+["call","よぶ、電話する","どうし","5","I call my grandma.","わたしはおばあちゃんに電話します。",""],
+["swimming","すいえい","めいし","5","I like swimming.","わたしはすいえいがすきです。","🏊"],
+["better","よりよい","けいようし","5","I am better at soccer than tennis.","わたしはテニスよりサッカーのほうがじょうずです。",""],
+["left","ひだりの、出発した","けいようし","5","Turn left at the corner.","かどをひだりにまがってください。",""],
+["if","もし〜なら","せつぞくし","5","If it is sunny, let's go to the park.","もしはれたら、公園へ行きましょう。",""],
+["march","3月","めいし","5","My birthday is in March.","わたしのたんじょうびは3月です。","🗓️"],
+["thursday","もくようび","めいし","5","I have music class on Thursday.","わたしはもくようびに音楽のじゅぎょうがあります。","📅"],
+["another","もうひとつの、べつの","げんていし","5","Can I have another cookie?","クッキーをもう1まいもらってもいいですか。",""],
+["must","〜しなければならない","じょどうし","5","You must do your homework.","あなたはしゅくだいをしなければなりません。",""],
+["times","〜回、〜倍","めいし","5","I practice three times a week.","わたしは週に3回れんしゅうします。",""],
+["swim","およぐ","どうし","5","I can swim.","わたしはおよげます。","🏊"],
+["name","なまえ","めいし","5","What is your name?","あなたのなまえは何ですか。",""],
+["gym","たいいくかん","めいし","5","We play basketball in the gym.","わたしたちはたいいくかんでバスケットボールをします。","🏋️"],
+["put","おく","どうし","5","Put the book on the desk.","本をつくえの上においてください。",""],
+["river","川","めいし","5","The river is long.","その川は長いです。","🏞️"],
+["try","やってみる、ためす","どうし","5","Please try this cake.","このケーキを食べてみてください。",""],
+["cool","かっこいい、すずしい","けいようし","5","That car is cool.","あの車はかっこいいです。",""],
+["history","れきし","めいし","5","I like history.","わたしはれきしがすきです。",""],
+["homework","しゅくだい","めいし","5","I do my homework after dinner.","わたしはばんごはんのあとにしゅくだいをします。","📝"],
+["piano","ピアノ","めいし","5","I play the piano.","わたしはピアノをひきます。","🎹"],
+["number","すうじ、ばんごう","めいし","5","What is your phone number?","あなたの電話ばんごうは何ですか。",""],
+["city","市、とし","めいし","5","Tokyo is a big city.","とうきょうは大きいとしです。","🏙️"],
+["each","それぞれの、めいめいの","げんていし","5","Each student has a book.","それぞれのせいとが本を持っています。",""],
+["zoo","どうぶつえん","めいし","5","Let's go to the zoo.","どうぶつえんへ行きましょう。","🦒"],
+["nurse","かんごし","めいし","5","My aunt is a nurse.","わたしのおばはかんごしです。","🧑‍⚕️"],
+["end","おわり","めいし","5","The movie ends at nine.","えいがは9時におわります。",""],
+["show","見せる、ショー","どうし","5","Please show me your picture.","あなたのえを見せてください。",""],
+["later","あとで","ふくし","5","See you later.","またね。",""],
+["different","ちがう、べつの","けいようし","5","We are in different classes.","わたしたちはちがうクラスです。",""],
+["november","11月","めいし","5","My birthday is in November.","わたしのたんじょうびは11月です。","🗓️"],
+["hard","むずかしい、いっしょうけんめいに","けいようし","5","This question is hard.","このもんだいはむずかしいです。",""],
+["keep","もちつづける、とっておく","どうし","5","Please keep this book.","この本をとっておいてください。",""],
+["hungry","おなかがすいた","けいようし","5","I am hungry.","わたしはおなかがすきました。","😋"],
+["o'clock","〜じ（時間）","ふくし","5","It is seven o'clock.","7時です。",""],
+["whose","だれの","だいめいし","5","Whose bag is this?","これはだれのかばんですか。",""],
+["would","〜でしょう、〜したいのですが","じょどうし","5","Would you like some tea?","おちゃはいかがですか。",""],
+["anything","何でも、何か","だいめいし","5","Do you want anything?","何かほしいですか。",""],
+["away","はなれて、あっちへ","ふくし","5","The station is far away.","えきはとおくにあります。",""],
+["telephone","電話","めいし","5","Please answer the telephone.","電話に出てください。","☎️"],
+["until","〜まで","ぜんちし","5","I study until nine.","わたしは9時までべんきょうします。",""],
+["classroom","きょうしつ","めいし","5","Our classroom is big.","わたしたちのきょうしつは大きいです。",""],
+["stay","いる、とまる","どうし","5","I stay at home on Sunday.","わたしはにちようびは家にいます。",""],
+["arrive","つく、とうちゃくする","どうし","5","I arrive at school at eight.","わたしは8時に学校につきます。",""],
+["cookie","クッキー","めいし","5","I like cookies.","わたしはクッキーがすきです。","🍪"],
+["sunny","はれた","けいようし","5","It is sunny today.","きょうははれです。","☀️"],
+["top","てっぺん、いちばん上","めいし","5","The cat is on top of the box.","ねこははこの上にいます。",""],
+["state","しゅう、州","めいし","5","Hawaii is a state in America.","ハワイはアメリカのしゅうです。",""],
+["grandma","おばあちゃん","めいし","5","I visit my grandma on Sunday.","わたしはにちようびにおばあちゃんの家に行きます。","👵"],
+["salad","サラダ","めいし","5","I eat salad for lunch.","わたしはひるごはんにサラダを食べます。","🥗"],
+["soup","スープ","めいし","5","This soup is hot.","このスープはあついです。","🍲"],
+["business","ビジネス、仕事","めいし","5","My father has a business.","わたしの父はビジネスをしています。",""],
+["care","しんぱい、気をつける","めいし","5","Take care.","気をつけてね。",""],
+["ask","たずねる、たのむ","どうし","5","May I ask a question?","しつもんしてもいいですか。",""],
+["ago","〜まえに","ふくし","5","I met him two days ago.","わたしは2日まえにかれに会いました。",""],
+["already","もう、すでに","ふくし","5","I already finished my homework.","わたしはもうしゅくだいをおえました。",""],
+["visit","たずねる、ほうもんする","どうし","5","I visit my grandma.","わたしはおばあちゃんの家に行きます。",""],
+["change","かえる、かわる","どうし","5","Please change your clothes.","ふくをきがえてください。",""],
+["point","てん、ポイント","めいし","5","This is an important point.","これはたいせつなポイントです。",""],
+["sun","たいよう","めいし","5","The sun is bright.","たいようはあかるいです。","☀️"],
+["problem","もんだい","めいし","5","I have a problem.","わたしはもんだいがあります。",""],
+["pie","パイ","めいし","5","I like apple pie.","わたしはアップルパイがすきです。","🥧"],
+["move","うごく、ひっこす","どうし","5","Please move the chair.","いすをうごかしてください。",""],
+["once","いちど、かつて","ふくし","5","I go to the library once a week.","わたしは週にいちどとしょかんへ行きます。",""],
+["special","とくべつな","けいようし","5","Today is a special day.","きょうはとくべつな日です。",""],
+["bring","持ってくる、つれてくる","どうし","5","Please bring your book.","本を持ってきてください。",""],
+["water","水","めいし","5","I drink water.","わたしは水を飲みます。","💧"],
+["banana","バナナ","めいし","5","I like bananas.","わたしはバナナがすきです。","🍌"],
+["its","それの","げんていし","5","The dog is in its doghouse.","いぬは自分の小屋にいます。",""],
+["side","がわ、よこ","めいし","5","The school is on the left side.","学校はひだりがわにあります。",""],
+["date","日づけ、デート","めいし","5","What is the date today?","きょうは何日ですか。",""],
+["season","きせつ","めいし","5","Spring is my favorite season.","春はわたしの大すきなきせつです。",""],
+["sweet","あまい","けいようし","5","This cake is sweet.","このケーキはあまいです。",""],
+["wrong","まちがった","けいようし","5","Your answer is wrong.","あなたの答えはまちがっています。",""],
+["else","ほかに","ふくし","5","What else do you want?","ほかに何がほしいですか。",""],
+["black","黒い、黒","けいようし","5","I have a black bag.","わたしは黒いかばんを持っています。",""],
+["present","プレゼント、げんざいの","めいし","5","This is a present for you.","これはあなたへのプレゼントです。","🎁"],
+["maybe","たぶん","ふくし","5","Maybe it will rain.","たぶん雨がふるでしょう。",""],
+["story","ものがたり、話","めいし","5","I read a story.","わたしはものがたりを読みます。",""],
+["summer","夏","めいし","5","I like summer.","わたしは夏がすきです。","🌻"],
+["shoe","くつ","めいし","5","These shoes are new.","このくつは新しいです。","👟"],
+["important","たいせつな","けいようし","5","This is important.","これはたいせつです。",""],
+["yesterday","きのう","ふくし","5","I played soccer yesterday.","わたしはきのうサッカーをしました。",""],
+["pencil","えんぴつ","めいし","5","I write with a pencil.","わたしはえんぴつで書きます。","✏️"],
+["dictionary","じてん、じしょ","めいし","5","I use a dictionary.","わたしはじてんをつかいます。","📖"],
+["information","じょうほう","めいし","5","I need some information.","わたしはじょうほうがひつようです。",""],
+["town","町","めいし","5","My town is small.","わたしの町は小さいです。","🏘️"],
+["social","社会の（social studies 社会）","けいようし","5","I like social studies.","わたしは社会がすきです。",""],
+["bicycle","じてんしゃ","めいし","5","I ride a bicycle.","わたしはじてんしゃにのります。","🚲"],
+["walk","あるく、さんぽ","どうし","5","I walk to school.","わたしは歩いて学校へ行きます。",""],
+["meeting","かいぎ、あつまり","めいし","5","We have a meeting today.","きょうはかいぎがあります。",""],
+["body","からだ","めいし","5","Exercise is good for your body.","うんどうはからだによいです。",""],
+["volleyball","バレーボール","めいし","5","I play volleyball.","わたしはバレーボールをします。","🏐"],
+["pretty","かわいい、きれいな","けいようし","5","The flower is pretty.","その花はきれいです。",""],
+["draw","（線で）えをかく","どうし","5","I draw a picture of a shark.","わたしはさめのえをかきます。",""],
+["way","みち、ほうほう","めいし","5","Can you tell me the way to the station?","えきへのみちを教えてくれますか。",""],
+["bed","ベッド","めいし","5","I go to bed at nine.","わたしは9時にねます。","🛏️"],
+["hear","聞こえる、聞く","どうし","5","I hear music.","音楽が聞こえます。",""],
+["aunt","おば","めいし","5","My aunt lives in Tokyo.","わたしのおばはとうきょうに住んでいます。",""],
+["son","むすこ","めいし","5","He has a son.","かれにはむすこがいます。",""],
+["street","とおり、どうろ","めいし","5","This street is long.","このとおりは長いです。",""],
+["sometimes","ときどき","ふくし","5","I sometimes read books.","わたしはときどき本を読みます。",""],
+["fifteen","15","すうし","5","I have fifteen books.","わたしは本を15さつもっています。",""],
+["bank","ぎんこう","めいし","5","The bank is near the station.","ぎんこうはえきの近くです。","🏦"],
+["word","たんご、ことば","めいし","5","I learn new words every day.","わたしは毎日新しいたんごをおぼえます。",""],
+["vegetable","やさい","めいし","5","I eat vegetables every day.","わたしは毎日やさいを食べます。","🥦"],
+["short","みじかい、せがひくい","けいようし","5","My hair is short.","わたしのかみはみじかいです。",""],
+["interesting","おもしろい、きょうみぶかい","けいようし","5","This book is interesting.","この本はおもしろいです。",""],
+["learn","まなぶ、ならう","どうし","5","I learn English at school.","わたしは学校でえいごをならいます。",""],
+["miss","〜さん（女の人）、のがす","めいし","5","Miss Sato is my teacher.","さとう先生はわたしの先生です。",""],
+["child","子ども","めいし","5","The child is playing.","その子どもはあそんでいます。",""],
+["alone","ひとりで","ふくし","5","I don't like to be alone.","わたしはひとりでいるのがすきではありません。",""],
+["off","はなれて、（スイッチを）切って","ふくし","5","Please turn off the TV.","テレビをけしてください。",""],
+["tooth","歯","めいし","5","I brush my teeth.","わたしは歯をみがきます。","🦷"],
+["subject","きょうか、かもく","めいし","5","What is your favorite subject?","大すきなきょうかは何ですか。",""],
+["never","けっして〜ない","ふくし","5","I never eat natto.","わたしはけっしてなっとうを食べません。",""],
+["happen","おこる","どうし","5","What happened?","何があったの？",""],
+["program","ばんぐみ、プログラム","めいし","5","I watch a TV program.","わたしはテレビばんぐみを見ます。",""],
+["canadian","カナダの、カナダ人","けいようし","5","My friend is Canadian.","わたしの友だちはカナダ人です。",""],
+["green","みどりの、みどり","けいようし","5","The tree is green.","その木はみどりです。",""],
+["break","こわす、やすみ","どうし","5","Let's take a break.","ひとやすみしましょう。",""],
+["ball","ボール","めいし","5","I throw the ball.","わたしはボールをなげます。","🏐"],
+["knife","ナイフ","めいし","5","Please use a knife carefully.","ナイフはちゅういしてつかってください。",""],
+["difficult","むずかしい","けいようし","5","This question is difficult.","このもんだいはむずかしいです。",""],
+["life","生活、いのち","めいし","5","I like my school life.","わたしは学校の生活がすきです。",""],
+["world","せかい","めいし","5","I want to see the world.","わたしはせかいを見たいです。","🌏"],
+["july","7月","めいし","5","My birthday is in July.","わたしのたんじょうびは7月です。","🗓️"],
+["join","さんかする、入る","どうし","5","I want to join the soccer club.","わたしはサッカーぶに入りたいです。",""],
+["sugar","さとう","めいし","5","I don't put sugar in my tea.","わたしはおちゃにさとうを入れません。",""],
+["canada","カナダ","めいし","5","I want to go to Canada.","わたしはカナダへ行きたいです。",""],
+["cut","きる","どうし","5","Please cut the cake.","ケーキをきってください。",""],
+["moment","しゅんかん、ちょっと（a moment）","めいし","5","Just a moment, please.","ちょっとまってください。",""],
+["drama","げき、ドラマ","めいし","5","I like drama.","わたしはドラマがすきです。",""],
+["supermarket","スーパー","めいし","5","I go to the supermarket.","わたしはスーパーへ行きます。","🛒"],
+["through","〜をとおって","ぜんちし","5","We walk through the park.","わたしたちは公園をとおって歩きます。",""],
+["sing","うたう","どうし","5","I sing a song.","わたしは歌をうたいます。","🎤"],
+["trip","りょこう","めいし","5","We go on a trip.","わたしたちはりょこうに行きます。","🧳"],
+["write","書く","どうし","5","I write my name.","わたしはじぶんのなまえを書きます。","✍️"],
+["all right","だいじょうぶ、いいよ","けいようし","5","Are you all right?","だいじょうぶですか。",""],
+["key","かぎ、キー","めいし","5","I can't find my key.","わたしはかぎが見つかりません。","🔑"],
+["forget","わすれる","どうし","5","Don't forget your bag.","かばんをわすれないでね。",""],
+["china","ちゅうごく","めいし","5","I want to visit China.","わたしはちゅうごくへ行ってみたいです。",""],
+["sick","びょうきの","けいようし","5","I am sick today.","わたしはきょうびょうきです。","🤒"],
+["event","イベント、できごと","めいし","5","We have a school event.","わたしたちは学校のイベントがあります。",""],
+["dark","くらい","けいようし","5","It is dark outside.","外はくらいです。",""],
+["something","何か","だいめいし","5","I want something to drink.","わたしは何か飲みものがほしいです。",""],
+["newspaper","しんぶん","めいし","5","My father reads the newspaper.","わたしの父はしんぶんを読みます。","📰"],
+["same","おなじ","けいようし","5","We are in the same class.","わたしたちはおなじクラスです。",""],
+["finish","おえる、おわる","どうし","5","I finish my homework.","わたしはしゅくだいをおえます。",""],
+["december","12月","めいし","5","My birthday is in December.","わたしのたんじょうびは12月です。","🗓️"],
+["bill","おかんじょう、さつ","めいし","5","Can I have the bill, please?","おかんじょうをおねがいします。",""],
+["husband","おっと","めいし","5","Her husband is a doctor.","かのじょのおっと（だんなさん）はおいしゃさんです。",""],
+["between","〜のあいだに","ぜんちし","5","The bank is between the station and the park.","ぎんこうはえきと公園のあいだにあります。",""],
+["ride","のる","どうし","5","I ride a bike.","わたしはじてんしゃにのります。",""],
+["id","ID（身分をしめすカード）","めいし","5","Please show your ID card.","IDカードを見せてください。",""],
+["card","カード","めいし","5","I send a birthday card.","わたしはたんじょうびカードをおくります。",""],
+["cannot","〜できない","じょどうし","5","I cannot swim.","わたしはおよげません。",""],
+["bathroom","おふろば、トイレ","めいし","5","The bathroom is upstairs.","おふろばは2かいにあります。","🛁"],
+["band","バンド、がくたい","めいし","5","I am in the school band.","わたしは学校のブラスバンドに入っています。",""],
+["own","じぶんの、もっている","けいようし","5","I have my own room.","わたしはじぶんのへやを持っています。",""],
+["store","みせ","めいし","5","I buy milk at the store.","わたしはみせでぎゅうにゅうを買います。","🏪"],
+["color","色","めいし","5","What color do you like?","何色がすきですか。",""],
+["january","1月","めいし","5","My birthday is in January.","わたしのたんじょうびは1月です。","🗓️"],
+["pink","ピンクの、ピンク","けいようし","5","I like pink.","わたしはピンクがすきです。",""],
+["cap","ぼうし（キャップ）","めいし","5","I wear a cap.","わたしはぼうしをかぶります。","🧢"],
+["korean","かんこくの、かんこくご","けいようし","5","I like Korean food.","わたしはかんこくりょうりがすきです。",""],
+["cloudy","くもりの","けいようし","5","It is cloudy today.","きょうはくもりです。","☁️"],
+["grape","ぶどう","めいし","5","I like grapes.","わたしはぶどうがすきです。","🍇"],
+["eighty","80","すうし","5","My grandpa is eighty years old.","わたしのおじいちゃんは80さいです。",""],
+["rainy","雨の、雨ふりの","けいようし","5","It is rainy today.","きょうは雨です。","☔"],
+["pizza","ピザ","めいし","5","I like pizza.","わたしはピザがすきです。","🍕"],
+["mark","てん、しるし","めいし","5","I got a good mark on the test.","わたしはテストでよいてんをとりました。",""],
+["person","人","めいし","5","He is a kind person.","かれはやさしい人です。",""],
+["jacket","うわぎ、ジャケット","めいし","5","I wear a jacket.","わたしはうわぎを着ます。","🧥"],
+["bookstore","本屋","めいし","5","I buy books at the bookstore.","わたしは本屋で本を買います。",""],
+["good night","おやすみなさい","かんどうし","5","Good night, Mom.","おやすみなさい、お母さん。",""],
+["popular","にんきのある","けいようし","5","This song is popular.","この歌はにんきがあります。",""],
+["ours","わたしたちのもの","だいめいし","5","This classroom is ours.","このきょうしつはわたしたちのものです。",""],
+["cow","牛","めいし","5","The cow is big.","その牛は大きいです。","🐮"],
+["eleven","11","すうし","5","It is eleven o'clock.","11時です。",""],
+["snowy","雪の、雪ふりの","けいようし","5","It is snowy today.","きょうは雪です。","⛄"],
+["good morning","おはよう","かんどうし","5","Good morning, teacher.","おはようございます、先生。",""],
+["rabbit","うさぎ","めいし","5","The rabbit is cute.","うさぎはかわいいです。","🐰"],
+["jogging","ジョギング","めいし","5","I go jogging in the morning.","わたしは朝ジョギングをします。","🏃"],
+["cooking","りょうり（すること）","めいし","5","I like cooking.","わたしはりょうりがすきです。","🍳"],
+["drawing","（線で）えをかくこと、ずが","めいし","5","I like drawing pictures.","わたしはえをかくことがすきです。",""],
+["picnic","ピクニック","めいし","5","Let's have a picnic.","ピクニックをしましょう。","🧺"],
+["ruler","じょうぎ、しはいしゃ","めいし","5","I use a ruler.","わたしはじょうぎをつかいます。","📏"],
+["build","たてる","どうし","5","They build a house.","かれらは家をたてます。",""],
+["seventy","70","すうし","5","My grandma is seventy years old.","わたしのおばあちゃんは70さいです。",""],
+["singing","うたうこと","めいし","5","I like singing.","わたしはうたうことがすきです。","🎤"],
+["eraser","けしゴム","めいし","5","May I use your eraser?","けしゴムをつかってもいいですか。",""],
+["pineapple","パイナップル","めいし","5","I like pineapple.","わたしはパイナップルがすきです。","🍍"],
+["trumpet","トランペット","めいし","5","I play the trumpet.","わたしはトランペットをふきます。","🎺"],
+["kite","たこ","めいし","5","I fly a kite.","わたしはたこをあげます。","🪁"],
+["meter","メートル","めいし","5","The pool is 25 meters long.","そのプールは25メートルあります。",""],
+["good afternoon","こんにちは（午後のあいさつ）","かんどうし","5","Good afternoon, everyone.","みなさん、こんにちは。",""],
+["hamburger","ハンバーガー","めいし","5","I like hamburgers.","わたしはハンバーガーがすきです。","🍔"],
+["curry","カレー","めいし","5","I like curry.","わたしはカレーがすきです。","🍛"],
+["t-shirt","Tシャツ","めいし","5","I wear a T-shirt.","わたしはTシャツを着ます。","👕"],
+["plate","おさら","めいし","5","The plate is on the table.","おさらはテーブルの上にあります。","🍽️"],
+["clock","とけい（かべなどにおく）","めいし","5","Look at the clock.","とけいを見てください。","🕰️"],
+["skiing","スキー","めいし","5","I go skiing in winter.","わたしは冬にスキーに行きます。","⛷️"],
+["textbook","きょうかしょ","めいし","5","Please open your textbook.","きょうかしょをひらいてください。","📘"],
+["pasta","パスタ","めいし","5","I like pasta.","わたしはパスタがすきです。","🍝"],
+["swimming pool","プール（すいえい用）","めいし","5","I swim in the swimming pool.","わたしはプールでおよぎます。","🏊"],
+["glove","てぶくろ、グローブ","めいし","5","I wear gloves.","わたしはてぶくろをします。","🧤"],
+["chopsticks","おはし","めいし","5","I eat with chopsticks.","わたしはおはしで食べます。","🥢"],
+["calendar","カレンダー、こよみ","めいし","5","Please look at the calendar.","カレンダーを見てください。","📅"],
+["pan","フライパン、なべ","めいし","5","I cook in a pan.","わたしはフライパンでりょうりします。",""],
+["jam","ジャム","めいし","5","I put jam on bread.","わたしはパンにジャムをぬります。",""],
+["windy","風がつよい","けいようし","5","It is windy today.","きょうは風がつよいです。","🌬️"],
+["fork","フォーク","めいし","5","I eat with a fork.","わたしはフォークで食べます。","🍴"],
+["strawberry","いちご","めいし","5","I like strawberries.","わたしはいちごがすきです。","🍓"],
+["fry","いためる、あげる","どうし","5","I fry an egg.","わたしはたまごをやきます。",""],
+["hiking","ハイキング","めいし","5","I go hiking.","わたしはハイキングに行きます。","🥾"],
+["violin","バイオリン","めいし","5","I play the violin.","わたしはバイオリンをひきます。","🎻"],
+["scissors","はさみ","めいし","5","I use scissors.","わたしははさみをつかいます。","✂️"],
+["racket","ラケット","めいし","5","I have a tennis racket.","わたしはテニスのラケットを持っています。","🏸"],
+["doghouse","いぬごや","めいし","5","The dog is in the doghouse.","いぬはいぬごやにいます。","🛖"],
+["softball","ソフトボール","めいし","5","I play softball.","わたしはソフトボールをします。","🥎"],
+["japanese","日本の、日本語、日本人","けいようし","4","I am Japanese.","わたしは日本人です。",""],
+["ice","こおり","めいし","4","I put ice in my juice.","わたしはジュースにこおりを入れます。","🧊"],
+["pick","えらぶ、つむ","どうし","4","Please pick a card.","カードを1まいえらんでください。",""],
+["japan","日本","めいし","4","I live in Japan.","わたしは日本に住んでいます。","🗾"],
+["closed","しまっている","けいようし","4","The store is closed.","そのみせはしまっています。",""],
+["feel","かんじる","どうし","4","I feel happy.","わたしはうれしい気もちです。",""],
+["interested","きょうみがある","けいようし","4","I am interested in sharks.","わたしはさめにきょうみがあります。",""],
+["february","2月","めいし","4","My birthday is in February.","わたしのたんじょうびは2月です。","🗓️"],
+["france","フランス","めいし","4","I want to go to France.","わたしはフランスへ行きたいです。",""],
+["sports","スポーツ","めいし","4","I like sports.","わたしはスポーツがすきです。","🏅"],
+["funny","おもしろい、おかしい","けいようし","4","This story is funny.","この話はおもしろいです。",""],
+["hill","おか","めいし","4","We walk up the hill.","わたしたちはおかをのぼります。","⛰️"],
+["money","お金","めいし","4","I save my money.","わたしはお金をためます。","💰"],
+["travel","りょこうする","どうし","4","I want to travel.","わたしはりょこうしたいです。","🧳"],
+["someone","だれか","だいめいし","4","Someone is at the door.","だれかがドアのところにいます。",""],
+["choose","えらぶ","どうし","4","Please choose one.","ひとつえらんでください。",""],
+["kid","子ども","めいし","4","The kids are playing.","子どもたちがあそんでいます。",""],
+["wonderful","すばらしい","けいようし","4","We had a wonderful time.","わたしたちはすばらしい時間をすごしました。",""],
+["mrs","〜さん（けっこんしている女の人）","めいし","4","Mrs. Sato is my teacher.","さとう先生はわたしの先生です。",""],
+["spend","（時間を）すごす、（お金を）つかう","どうし","4","I spend time with my family.","わたしはかぞくと時間をすごします。",""],
+["real","ほんとうの","けいようし","4","Is this a real shark?","これはほんもの（本物）のさめですか。",""],
+["set","セット、おく","めいし","4","Please set the table.","テーブルのじゅんびをしてください。",""],
+["foot","足、とほ（on foot）","めいし","4","I go to school on foot.","わたしは歩いて学校へ行きます。","🦶"],
+["group","グループ","めいし","4","We work in a group.","わたしたちはグループでやります。",""],
+["glass","コップ、ガラス","めいし","4","I drink a glass of milk.","わたしはぎゅうにゅうを1ぱい飲みます。",""],
+["speech","スピーチ、えんぜつ","めいし","4","He gave a speech.","かれはスピーチをしました。",""],
+["each other","おたがいに","だいめいし","4","We help each other.","わたしたちはおたがいに手つだいます。",""],
+["airport","くうこう","めいし","4","We go to the airport.","わたしたちはくうこうへ行きます。","🛫"],
+["wear","着ている、身につける","どうし","4","I wear a sweater.","わたしはセーターを着ます。",""],
+["dream","ゆめ、ゆめをみる","めいし","4","I have a dream.","わたしにはゆめがあります。",""],
+["touch","さわる","どうし","4","Don't touch it.","それにさわらないで。",""],
+["everything","すべてのこと、ぜんぶ","だいめいし","4","Everything is OK.","すべてだいじょうぶです。",""],
+["full","いっぱいの","けいようし","4","The box is full.","はこはいっぱいです。",""],
+["yet","まだ、もう","ふくし","4","I haven't finished yet.","わたしはまだおえていません。",""],
+["glad","うれしい","けいようし","4","I'm glad to see you.","あなたに会えてうれしいです。",""],
+["grow","そだつ、そだてる","どうし","4","I grow flowers.","わたしは花をそだてます。",""],
+["map","地図","めいし","4","Please look at the map.","地図を見てください。","🗺️"],
+["mean","いみする","どうし","4","What does this word mean?","このたんごはどういういみですか。",""],
+["carry","はこぶ","どうし","4","I carry my bag.","わたしはかばんをはこびます。",""],
+["healthy","けんこうな、けんこうによい","けいようし","4","Vegetables are healthy.","やさいはけんこうによいです。",""],
+["tuesday","かようび","めいし","4","I have English class on Tuesday.","わたしはかようびにえいごのじゅぎょうがあります。","📅"],
+["broken","こわれた","けいようし","4","My watch is broken.","わたしのとけいはこわれています。",""],
+["holiday","きゅうじつ、休み","めいし","4","I stay at home on holidays.","わたしは休みの日は家にいます。",""],
+["believe","しんじる","どうし","4","I believe you.","わたしはあなたをしんじます。",""],
+["small","小さい","けいようし","4","My room is small.","わたしのへやは小さいです。",""],
+["plane","ひこうき","めいし","4","I go to Osaka by plane.","わたしはひこうきでおおさかへ行きます。","✈️"],
+["sky","空","めいし","4","The sky is blue.","空は青いです。","🌤️"],
+["line","せん、れつ","めいし","4","Please stand in line.","れつにならんでください。",""],
+["order","ちゅうもんする、じゅんばん","どうし","4","I order pizza.","わたしはピザをちゅうもんします。",""],
+["american","アメリカの、アメリカ人","けいようし","4","My friend is American.","わたしの友だちはアメリカ人です。",""],
+["dear","しんあいなる（手紙の書き出し）","けいようし","4","Dear Mom,","お母さんへ、",""],
+["tired","つかれた","けいようし","4","I am tired.","わたしはつかれました。","😪"],
+["famous","ゆうめいな","けいようし","4","This temple is famous.","このおてらはゆうめいです。",""],
+["sad","かなしい","けいようし","4","I am sad.","わたしはかなしいです。","😢"],
+["wind","かぜ","めいし","4","The wind is strong.","風がつよいです。","🌬️"],
+["worry","しんぱいする","どうし","4","Don't worry.","しんぱいしないで。",""],
+["farm","のうじょう","めいし","4","My uncle has a farm.","わたしのおじはのうじょうをもっています。","🚜"],
+["face","かお","めいし","4","Please wash your face.","かおをあらってください。",""],
+["health","けんこう","めいし","4","Exercise is good for your health.","うんどうはけんこうによいです。",""],
+["hope","ねがう、きぼう","どうし","4","I hope to see you again.","また会えるといいな。",""],
+["news","ニュース","めいし","4","I watch the news.","わたしはニュースを見ます。",""],
+["festival","まつり","めいし","4","We have a festival in summer.","わたしたちは夏にまつりがあります。","🏮"],
+["last","さいごの、この前の","けいようし","4","December is the last month of the year.","12月は1年のさいごの月です。",""],
+["last name","みょうじ","めいし","4","My last name is Tanaka.","わたしのみょうじは田中です。",""],
+["half","はんぶん","めいし","4","It is half past six.","6時はんです。",""],
+["mind","心、気にする","めいし","4","I don't mind.","わたしはかまいません。",""],
+["expensive","（ねだんが）高い","けいようし","4","This bag is expensive.","このかばんは高いです。",""],
+["bridge","はし","めいし","4","We walk across the bridge.","わたしたちははしをわたります。","🌉"],
+["become","〜になる","どうし","4","I want to become a teacher.","わたしは先生になりたいです。",""],
+["guy","男の人、やつ","めいし","4","That guy is my friend.","あの人はわたしの友だちです。",""],
+["pay","はらう","どうし","4","I pay for the book.","わたしは本のお金をはらいます。",""],
+["true","ほんとうの","けいようし","4","Is that true?","それはほんとうですか。",""],
+["almost","ほとんど","ふくし","4","It is almost nine.","もうすぐ9時です。",""],
+["large","大きい、ひろい","けいようし","4","This room is large.","このへやは大きいです。",""],
+["win","かつ","どうし","4","I want to win the game.","わたしはしあいにかちたいです。",""],
+["corner","かど、すみ","めいし","4","Turn right at the corner.","かどをみぎにまがってください。",""],
+["along","〜にそって","ぜんちし","4","We walk along the river.","わたしたちは川にそって歩きます。",""],
+["anyone","だれでも、だれか","だいめいし","4","Is anyone here?","だれかいますか。",""],
+["matter","ことがら、もんだい","めいし","4","What's the matter?","どうしたの？",""],
+["remember","おぼえている、思い出す","どうし","4","I remember your name.","わたしはあなたのなまえをおぼえています。",""],
+["italian","イタリアの、イタリアご","けいようし","4","I like Italian food.","わたしはイタリアりょうりがすきです。",""],
+["excited","わくわくした、こうふんした","けいようし","4","I am excited.","わたしはわくわくしています。",""],
+["cloud","くも","めいし","4","The cloud looks like a shark.","そのくもはさめのように見えます。","☁️"],
+["concert","コンサート","めいし","4","I go to a concert.","わたしはコンサートへ行きます。","🎶"],
+["quiet","しずかな","けいようし","4","Please be quiet.","しずかにしてください。",""],
+["medicine","くすり","めいし","4","I take medicine.","わたしはくすりを飲みます。","💊"],
+["sport","スポーツ","めいし","4","What sport do you like?","どんなスポーツがすきですか。","🏅"],
+["tea","おちゃ、こうちゃ","めいし","4","I drink tea.","わたしはおちゃを飲みます。","🍵"],
+["spanish","スペインの、スペインご","けいようし","4","I want to learn Spanish.","わたしはスペインごをならいたいです。",""],
+["past","すぎた、〜すぎ","けいようし","4","It is ten past six.","6時10分です。",""],
+["clothes","ふく、ようふく","めいし","4","I buy new clothes.","わたしは新しいふくを買います。",""],
+["hello","こんにちは、もしもし","かんどうし","4","Hello, I'm Shion.","こんにちは、しおんです。",""],
+["kick","ける","どうし","4","I kick the ball.","わたしはボールをけります。",""],
+["due","よていの（due to 〜のために）","けいようし","4","My homework is due tomorrow.","わたしのしゅくだいはあしたまでです。",""],
+["warm","あたたかい","けいようし","4","It is warm today.","きょうはあたたかいです。",""],
+["cream","クリーム","めいし","4","I like ice cream.","わたしはアイスクリームがすきです。",""],
+["juice","ジュース","めいし","4","I drink orange juice.","わたしはオレンジジュースを飲みます。","🧃"],
+["uncle","おじ","めいし","4","My uncle lives in Tokyo.","わたしのおじはとうきょうに住んでいます。",""],
+["either","どちらか、〜もまた（ひてい文で）","げんていし","4","You can take either one.","どちらをとってもいいですよ。",""],
+["future","みらい、しょうらい","めいし","4","I want to be a teacher in the future.","わたしはしょうらい先生になりたいです。",""],
+["yellow","きいろい、きいろ","けいようし","4","The flower is yellow.","その花はきいろです。",""],
+["age","年れい","めいし","4","What is your age?","あなたの年れいはいくつですか。",""],
+["reason","りゆう","めいし","4","What is the reason?","りゆうは何ですか。",""],
+["turn","まがる、回る","どうし","4","Turn right at the corner.","かどをみぎにまがってください。",""],
+["email","メール、Eメール","めいし","4","I send an email to my friend.","わたしは友だちにメールをおくります。","📧"],
+["check","たしかめる、チェックする","どうし","4","Please check your answer.","答えをたしかめてください。",""],
+["form","ようし、かたち","めいし","4","Please write your name on this form.","このようしにあなたのなまえを書いてください。",""],
+["heart","心ぞう、ハート","めいし","4","My heart is beating fast.","わたしの心ぞうははやくうっています。","❤️"],
+["yourself","あなたじしん","だいめいし","4","Please help yourself.","どうぞえんりょなくどうぞ。",""],
+["fire","火、かじ","めいし","4","The fire is warm.","その火はあたたかいです。","🔥"],
+["living","生きている、生活","けいようし","4","My grandpa is still living in Osaka.","わたしのおじいちゃんはまだおおさかに住んでいます。",""],
+["fishing","つり","めいし","4","I go fishing with my dad.","わたしはお父さんとつりに行きます。","🎣"],
+["behind","〜のうしろに","ぜんちし","4","The cat is behind the door.","ねこはドアのうしろにいます。",""],
+["plan","けいかく、けいかくする","めいし","4","I have a plan.","わたしにはけいかくがあります。",""],
+["parent","親","めいし","4","My parents are kind.","わたしの両親はやさしいです。",""],
+["front","前、正面","めいし","4","The bus stop is in front of the station.","バスていはえきの前にあります。",""],
+["list","リスト、いちらん","めいし","4","Please make a list.","リストを作ってください。",""],
+["example","れい（for example たとえば）","めいし","4","For example, I like sharks.","たとえば、わたしはさめがすきです。",""],
+["type","タイプ、しゅるい、入力する","めいし","4","What type of music do you like?","どんなしゅるいの音楽がすきですか。",""],
+["action","こうどう、アクション","めいし","4","This movie has a lot of action.","このえいがはアクションがたくさんあります。",""],
+["self","じぶん、じしん","めいし","4","I made this cake by myself.","わたしはじぶんでこのケーキを作りました。",""],
+["board","ボード、いた","めいし","4","Please look at the board.","ボードを見てください。",""],
+["field","のはら、（スポーツの）フィールド","めいし","4","We play soccer on the field.","わたしたちはグラウンドでサッカーをします。",""],
+["toy","おもちゃ","めいし","4","This is my favorite toy.","これはわたしの大すきなおもちゃです。","🧸"],
+["price","ねだん","めいし","4","What is the price?","ねだんはいくらですか。",""],
+["wife","つま","めいし","4","His wife is a teacher.","かれのつまは先生です。",""],
+["cry","なく","どうし","4","The baby is crying.","あかちゃんがないています。","😭"],
+["temple","おてら","めいし","4","We visit a temple in Kyoto.","わたしたちはきょうとでおてらに行きます。","🛕"],
+["site","サイト、ばしょ","めいし","4","This is a good site.","これはいいサイトです。",""],
+["strong","つよい","けいようし","4","My father is strong.","わたしの父はつよいです。",""],
+["june","6月","めいし","4","My birthday is in June.","わたしのたんじょうびは6月です。","🗓️"],
+["period","じかん、きかん","めいし","4","We have six class periods a day.","わたしたちは1日に6時間じゅぎょうがあります。",""],
+["above","〜の上に","ぜんちし","4","The picture is above the desk.","えはつくえの上にあります。",""],
+["personal","こじんの","けいようし","4","This is my personal bag.","これはわたしのじぶんのかばんです。",""],
+["meal","しょくじ","めいし","4","We eat a meal together.","わたしたちはいっしょにしょくじをします。",""],
+["inside","〜の中に、中で","ぜんちし","4","The cat is inside the box.","ねこははこの中にいます。",""],
+["star","星","めいし","4","I can see many stars.","たくさんの星が見えます。","⭐"],
+["middle","まん中","めいし","4","I sit in the middle.","わたしはまん中にすわります。",""],
+["wish","ねがう、ねがい","どうし","4","I wish you a happy birthday.","たんじょうびおめでとう。",""],
+["design","デザイン、デザインする","めいし","4","I like this design.","わたしはこのデザインがすきです。",""],
+["gold","金、金の","めいし","4","I have a gold medal.","わたしは金メダルを持っています。",""],
+["guess","あてる、すいそくする","どうし","4","Guess what this is.","これが何かあててみて。",""],
+["king","おうさま","めいし","4","The king lives in a palace.","おうさまはきゅうでんに住んでいます。","👑"],
+["contest","コンテスト、たいかい","めいし","4","I join a speech contest.","わたしはスピーチコンテストに出ます。","🏆"],
+["church","きょうかい","めいし","4","The church is old.","そのきょうかいは古いです。","⛪"],
+["role","やくわり、やく","めいし","4","What is your role?","あなたのやくわりは何ですか。",""],
+["ground","じめん、グラウンド","めいし","4","The ball is on the ground.","ボールは地面にあります。",""],
+["save","たすける、（お金を）ためる","どうし","4","I save money.","わたしはお金をためます。",""],
+["shower","シャワー","めいし","4","I take a shower.","わたしはシャワーをあびます。","🚿"],
+["coat","コート","めいし","4","I wear a coat.","わたしはコートを着ます。","🧥"],
+["drive","うんてんする","どうし","4","My father drives a car.","わたしの父は車をうんてんします。",""],
+["feeling","気もち、かんかく","めいし","4","I have a good feeling.","わたしはいい気もちです。",""],
+["match","しあい、マッチ","めいし","4","We have a soccer match.","わたしたちはサッカーのしあいがあります。",""],
+["size","サイズ、大きさ","めいし","4","What size is this shirt?","このシャツのサイズは何ですか。",""],
+["step","だん、あゆみ","めいし","4","Please watch your step.","足もとに気をつけてください。",""],
+["page","ページ","めいし","4","Please open your book to page ten.","本の10ページをひらいてください。",""],
+["review","ふくしゅう、レビュー","めいし","4","I review English.","わたしはえいごをふくしゅうします。",""],
+["vacation","休み、バケーション","めいし","4","I go to the beach on vacation.","わたしは休みにかいがんへ行きます。","🏖️"],
+["character","とうじょうじんぶつ、文字","めいし","4","Who is your favorite character?","あなたの大すきなとうじょうじんぶつはだれですか。",""],
+["football","フットボール、アメリカンフットボール","めいし","4","I play football.","わたしはフットボールをします。","🏈"],
+["vote","とうひょうする","どうし","4","We vote for the class leader.","わたしたちはクラスのリーダーにとうひょうします。",""],
+["grandmother","（自分の）そぼ、おばあちゃん","めいし","4","My grandmother is kind.","わたしのおばあちゃんはやさしいです。","👵"],
+["august","8月","めいし","4","My birthday is in August.","わたしのたんじょうびは8月です。","🗓️"],
+["language","げんご、ことば","めいし","4","English is a language.","えいごはげんごのひとつです。",""],
+["stage","ぶたい、ステージ","めいし","4","She sings on the stage.","かのじょはぶたいで歌います。",""],
+["egg","たまご","めいし","4","I eat an egg.","わたしはたまごを食べます。","🥚"],
+["add","たす、くわえる","どうし","4","Please add sugar.","さとうをくわえてください。",""],
+["article","きじ、（a/an/theの）かんし","めいし","4","I read an article.","わたしはきじを読みます。",""],
+["poor","びんぼうな、かわいそうな","けいようし","4","The poor cat is hungry.","そのかわいそうなねこはおなかがすいています。",""],
+["technology","ぎじゅつ、テクノロジー","めいし","4","Technology is changing.","テクノロジーはかわっています。",""],
+["introduce","しょうかいする","どうし","4","Let me introduce my friend.","わたしの友だちをしょうかいします。",""],
+["code","コード、あんごう","めいし","4","What is the code?","コードは何ですか。",""],
+["cover","おおう、ひょうし","どうし","4","Please cover the box.","はこにふたをしてください。",""],
+["door","ドア","めいし","4","Please open the door.","ドアをあけてください。","🚪"],
+["foreign","外国の","けいようし","4","I like foreign food.","わたしは外国の食べものがすきです。",""],
+["hair","かみ、かみの毛","めいし","4","My hair is long.","わたしのかみは長いです。","💇"],
+["sign","ひょうしき、サイン","めいし","4","Please look at the sign.","ひょうしきを見てください。",""],
+["super","すごい、すばらしい","けいようし","4","That is super!","それはすごい！",""],
+["cd","シーディー","めいし","4","I listen to a CD.","わたしはCDを聞きます。",""],
+["goal","ゴール、もくひょう","めいし","4","I scored a goal.","わたしはゴールをきめました。",""],
+["internet","インターネット","めいし","4","I use the internet.","わたしはインターネットをつかいます。","🌐"],
+["sea","海","めいし","4","The sea is blue.","海は青いです。","🌊"],
+["sir","〜さま（男の人へのよびかけ）","めいし","4","Yes, sir.","はい、先生。",""],
+["below","〜の下に","ぜんちし","4","Write your name below.","下にあなたのなまえを書いてください。",""],
+["living room","リビング、いま","めいし","4","We watch TV in the living room.","わたしたちはリビングでテレビを見ます。",""],
+["note","メモ、ノート","めいし","4","Please take notes.","ノートをとってください。",""],
+["piece","ひとつ、ひとかけら","めいし","4","I eat a piece of cake.","わたしはケーキをひとつきれ食べます。",""],
+["straight","まっすぐな、まっすぐに","けいようし","4","Go straight.","まっすぐ行ってください。",""],
+["culture","ぶんか","めいし","4","I learn about Japanese culture.","わたしは日本のぶんかについて学びます。",""],
+["officer","けいかん、かかりの人","めいし","4","The police officer is kind.","そのけいかんはやさしいです。",""],
+["tonight","こんや","ふくし","4","I will study tonight.","わたしはこんやべんきょうします。",""],
+["bye","さようなら、バイバイ","かんどうし","4","Bye! See you tomorrow.","バイバイ！また明日。",""],
+["album","アルバム","めいし","4","This is a photo album.","これはしゃしんアルバムです。",""],
+["eye","目","めいし","4","My eyes are brown.","わたしの目は茶色です。","👁️"],
+["peace","へいわ","めいし","4","We want peace.","わたしたちはへいわをのぞみます。",""],
+["difference","ちがい","めいし","4","What is the difference?","ちがいは何ですか。",""],
+["island","しま","めいし","4","We visit an island.","わたしたちはしまへ行きます。","🏝️"],
+["radio","ラジオ","めいし","4","I listen to the radio.","わたしはラジオを聞きます。",""],
+["focus","しゅうちゅうする、しょうてん","どうし","4","Please focus on the teacher.","先生にしゅうちゅうしてください。",""],
+["message","メッセージ、でんごん","めいし","4","I send a message.","わたしはメッセージをおくります。",""],
+["quickly","すばやく","ふくし","4","Please come quickly.","はやく来てください。",""],
+["section","ぶぶん、セクション","めいし","4","Read this section.","このぶぶんを読んでください。",""],
+["part","ぶぶん、やくわり","めいし","4","This is a part of the story.","これはものがたりのいちぶです。",""],
+["climb","のぼる","どうし","4","I climb a tree.","わたしは木にのぼります。",""],
+["drop","おとす、おちる","どうし","4","Don't drop the glass.","コップをおとさないで。",""],
+["fair","こうへいな、（天気が）はれた","けいようし","4","That is not fair.","それはこうへいではありません。",""],
+["theater","げきじょう、えいがかん","めいし","4","We go to the theater.","わたしたちはげきじょうへ行きます。","🎭"],
+["sell","うる","どうし","4","They sell books.","かれらは本をうっています。",""],
+["delicious","おいしい","けいようし","4","This cake is delicious.","このケーキはおいしいです。",""],
+["glasses","めがね","めいし","4","I wear glasses.","わたしはめがねをかけています。",""],
+["agree","さんせいする","どうし","4","I agree with you.","わたしはあなたにさんせいです。",""],
+["coach","コーチ","めいし","4","Our coach is kind.","わたしたちのコーチはやさしいです。",""],
+["collection","コレクション、あつめたもの","めいし","4","I have a stamp collection.","わたしはきってのコレクションを持っています。",""],
+["heavy","おもい","けいようし","4","This bag is heavy.","このかばんはおもいです。",""],
+["purple","むらさきの、むらさき","けいようし","4","I like purple.","わたしはむらさきがすきです。",""],
+["cherry","さくらんぼ","めいし","4","I like cherries.","わたしはさくらんぼがすきです。","🍒"],
+["exam","しけん","めいし","4","I have an exam tomorrow.","わたしはあしたしけんがあります。","📝"],
+["hotel","ホテル","めいし","4","We stay at a hotel.","わたしたちはホテルにとまります。","🏨"],
+["judge","しんぱん、はんだんする","めいし","4","The judge is fair.","そのしんぱんはこうへいです。",""],
+["lady","じょせい、レディ","めいし","4","The lady is my teacher.","その女の人はわたしの先生です。",""],
+["leader","リーダー","めいし","4","He is the team leader.","かれはチームのリーダーです。",""],
+["brush","みがく、ブラシ","どうし","4","I brush my teeth.","わたしは歯をみがきます。",""],
+["bar","バー、ぼう","めいし","4","I eat a chocolate bar.","わたしはチョコレートを1本食べます。",""],
+["brain","のう","めいし","4","Use your brain.","あたまをつかって。",""],
+["hurt","いたむ、きずつける","どうし","4","My leg hurts.","足がいたいです。",""],
+["rule","ルール、きそく","めいし","4","Please follow the rules.","ルールをまもってください。",""],
+["successful","せいこうした","けいようし","4","The party was successful.","パーティーはせいこうしました。",""],
+["goodbye","さようなら","かんどうし","4","Goodbye, see you tomorrow.","さようなら、また明日。",""],
+["ship","ふね","めいし","4","The ship is big.","そのふねは大きいです。","🚢"],
+["candy","あめ、キャンディー","めいし","4","I like candy.","わたしはあめがすきです。","🍬"],
+["fan","ファン、せんぷうき","めいし","4","I am a fan of this team.","わたしはこのチームのファンです。",""],
+["imagine","そうぞうする","どうし","4","Imagine a big shark.","大きいさめをそうぞうしてみて。",""],
+["forty","40","すうし","4","My father is forty years old.","わたしの父は40さいです。",""],
+["address","じゅうしょ","めいし","4","What is your address?","あなたのじゅうしょはどこですか。",""],
+["luck","うん","めいし","4","Good luck!","がんばってね！",""],
+["rich","お金もちの、ゆたかな","けいようし","4","He is rich.","かれはお金もちです。",""],
+["taxi","タクシー","めいし","4","I go by taxi.","わたしはタクシーで行きます。","🚕"],
+["tokyo","とうきょう","めいし","4","I want to go to Tokyo.","わたしはとうきょうへ行きたいです。",""],
+["machine","きかい","めいし","4","This machine is new.","このきかいは新しいです。",""],
+["spot","ばしょ、てん","めいし","4","This is a good spot.","ここはいい場所です。",""],
+["since","〜から、〜いらい","ぜんちし","4","I have lived here since 2020.","わたしは2020年からここに住んでいます。",""],
+["block","ブロック、（ビルの）一かく","めいし","4","The store is two blocks away.","そのみせは2ブロック先です。",""],
+["grandfather","（自分の）そふ、おじいちゃん","めいし","4","My grandfather likes sushi.","わたしのおじいちゃんはすしがすきです。","👴"],
+["robot","ロボット","めいし","4","I like robots.","わたしはロボットがすきです。","🤖"],
+["catch","つかまえる、（バスに）まにあう","どうし","4","I catch the ball.","わたしはボールをつかまえます。",""],
+["hall","ホール、ろうか","めいし","4","We meet in the hall.","わたしたちはホールで会います。",""],
+["pop","ポップス","めいし","4","I like pop music.","わたしはポップスがすきです。",""],
+["activity","かつどう","めいし","4","What is your favorite activity?","あなたの大すきなかつどうは何ですか。",""],
+["evening","ゆうがた、ばん","めいし","4","I study in the evening.","わたしはゆうがたにべんきょうします。","🌆"],
+["interview","インタビュー、めんせつ","めいし","4","I have an interview.","わたしはインタビューをうけます。",""],
+["during","〜のあいだに","ぜんちし","4","I read during lunch.","わたしはひるごはんのあいだに本を読みます。",""],
+["fat","ふとった","けいようし","4","The cat is fat.","そのねこはふとっています。",""],
+["mobile","うごく、けいたいの","けいようし","4","I have a mobile phone.","わたしはけいたいでんわを持っています。",""],
+["slow","おそい","けいようし","4","The turtle is slow.","かめはおそいです。",""],
+["begin","はじめる、はじまる","どうし","4","The class begins at nine.","じゅぎょうは9時にはじまります。",""],
+["bottom","いちばん下、そこ","めいし","4","The book is at the bottom of the bag.","本はかばんのいちばん下にあります。",""],
+["everybody","みんな","だいめいし","4","Everybody likes this song.","みんながこの歌がすきです。",""],
+["partner","パートナー、あいて","めいし","4","She is my partner.","かのじょはわたしのパートナーです。",""],
+["mouth","口","めいし","4","Open your mouth.","口をあけてください。","👄"],
+["owner","もちぬし、オーナー","めいし","4","He is the owner of the shop.","かれはそのみせのオーナーです。",""],
+["smart","かしこい、スマートな","けいようし","4","She is smart.","かのじょはかしこいです。",""],
+["throw","なげる","どうし","4","I throw the ball.","わたしはボールをなげます。",""],
+["push","おす","どうし","4","Please push the door.","ドアをおしてください。",""],
+["rose","バラ","めいし","4","The rose is red.","バラは赤いです。","🌹"],
+["seat","せき、ざせき","めいし","4","Please take a seat.","どうぞおすわりください。",""],
+["few","すこしの（a few）","げんていし","4","I have a few books.","わたしは本をすこしもっています。",""],
+["memory","おもいで、きおく","めいし","4","I have a good memory of the trip.","わたしにはそのりょこうのいいおもいでがあります。",""],
+["ring","ゆびわ、（電話が）なる","めいし","4","The phone is ringing.","電話がなっています。",""],
+["yeah","うん、そう","かんどうし","4","Yeah, I like it.","うん、すきだよ。",""],
+["stone","石","めいし","4","The stone is big.","その石は大きいです。",""],
+["sunshine","ひざし、にっこう","めいし","4","I like the sunshine.","わたしはひざしがすきです。","🌞"],
+["camp","キャンプ、キャンプする","めいし","4","We go to a camp in summer.","わたしたちは夏にキャンプへ行きます。","⛺"],
+["correct","正しい、なおす","けいようし","4","Your answer is correct.","あなたの答えは正しいです。",""],
+["television","テレビ","めいし","4","I watch television.","わたしはテレビを見ます。","📺"],
+["gift","プレゼント","めいし","4","This is a gift for you.","これはあなたへのプレゼントです。","🎁"],
+["borrow","かりる","どうし","4","May I borrow your pen?","あなたのペンをかりてもいいですか。",""],
+["birth","たんじょう、うまれること","めいし","4","Today is my cat's birth day.","きょうはわたしのねこがうまれた日です。",""],
+["copy","コピー、うつす","めいし","4","Please copy this.","これをうつしてください。",""],
+["lucky","うんがよい","けいようし","4","You are lucky.","あなたはうんがいいね。",""],
+["sandwich","サンドイッチ","めいし","4","I eat a sandwich.","わたしはサンドイッチを食べます。","🥪"],
+["hobby","しゅみ","めいし","4","My hobby is soccer.","わたしのしゅみはサッカーです。",""],
+["dress","ワンピース、ドレス","めいし","4","She wears a red dress.","かのじょは赤いワンピースを着ています。","👗"],
+["horse","うま","めいし","4","The horse is fast.","そのうまははやいです。","🐴"],
+["conversation","かいわ","めいし","4","We have a conversation.","わたしたちはかいわをします。",""],
+["driver","うんてんしゅ","めいし","4","He is a bus driver.","かれはバスのうんてんしゅです。",""],
+["file","ファイル","めいし","4","Please open the file.","ファイルをひらいてください。",""],
+["fly","とぶ、ハエ","どうし","4","Birds fly.","鳥はとびます。",""],
+["surprise","おどろき、びっくりさせる","めいし","4","What a surprise!","びっくり！",""],
+["dry","かわいた、かわかす","けいようし","4","My clothes are dry.","わたしのふくはかわいています。",""],
+["lovely","すてきな、かわいらしい","けいようし","4","What a lovely day!","なんてすてきな日でしょう！",""],
+["excellent","すばらしい、とてもよい","けいようし","4","Excellent!","すばらしい！",""],
+["thought","考え","めいし","4","That's a good thought.","それはいい考えです。",""],
+["lily","ユリ（花）","めいし","4","The lily is white.","ユリは白いです。",""],
+["credit card","クレジットカード","めいし","4","I don't have a credit card.","わたしはクレジットカードを持っていません。",""],
+["flat","たいらな、フラット","けいようし","4","The ground is flat.","地面はたいらです。",""],
+["mail","ゆうびん、メール","めいし","4","I send mail.","わたしはゆうびんをおくります。","📬"],
+["mobile phone","けいたいでんわ","めいし","4","May I use your mobile phone?","あなたのけいたいでんわをつかってもいいですか。","📱"],
+["pair","ペア、2つでひと組","めいし","4","I have a pair of shoes.","わたしはくつを1そくもっています。",""],
+["prince","おうじさま","めいし","4","The prince is kind.","おうじさまはやさしいです。","🤴"],
+["quarter","4ぶんの1、15分","めいし","4","It is a quarter past six.","6時15分です。",""],
+["however","しかしながら","ふくし","4","I like cats. However, I like sharks more.","わたしはねこがすきです。しかし、さめのほうがもっとすきです。",""],
+["thirteen","13","すうし","4","My brother is thirteen years old.","わたしの兄は13さいです。",""],
+["lost","まよった、なくした","けいようし","4","I am lost.","わたしは道にまよいました。",""],
+["bear","くま、がまんする","めいし","4","The bear is big.","そのくまは大きいです。","🐻"],
+["boat","ボート、ふね","めいし","4","We go by boat.","わたしたちはボートで行きます。","⛵"],
+["terrible","ひどい","けいようし","4","The weather is terrible.","天気がひどいです。",""],
+["less","より少ない","けいようし","4","I have less money than you.","わたしはあなたよりお金が少ないです。",""],
+["report","レポート、ほうこく","めいし","4","I write a report.","わたしはレポートを書きます。",""],
+["burger","バーガー、ハンバーガー","めいし","4","I eat a burger.","わたしはバーガーを食べます。","🍔"],
+["afraid","こわがっている","けいようし","4","I am afraid of dogs.","わたしはいぬがこわいです。",""],
+["moon","月","めいし","4","The moon is bright.","月はあかるいです。","🌙"],
+["country","国、いなか","めいし","4","Japan is my country.","日本はわたしの国です。",""],
+["doll","にんぎょう","めいし","4","This doll is cute.","このにんぎょうはかわいいです。",""],
+["smartphone","スマートフォン、スマホ","めいし","4","I have a smartphone.","わたしはスマホを持っています。","📱"],
+["jump","ジャンプする、とぶ","どうし","4","I can jump high.","わたしは高くジャンプできます。",""],
+["survey","アンケート、ちょうさ","めいし","4","We do a survey.","わたしたちはアンケートをします。",""],
+["writer","さっか、書く人","めいし","4","She is a writer.","かのじょはさっかです。",""],
+["tent","テント","めいし","4","We sleep in a tent.","わたしたちはテントでねます。","⛺"],
+["exercise","うんどう、れんしゅうもんだい","めいし","4","I exercise every day.","わたしは毎日うんどうします。",""],
+["feed","えさをやる","どうし","4","I feed the fish.","わたしはさかなにえさをやります。",""],
+["umbrella","かさ","めいし","4","I have an umbrella.","わたしはかさを持っています。","☂️"],
+["discuss","話し合う","どうし","4","Let's discuss it.","それについて話し合いましょう。",""],
+["everywhere","どこでも、いたるところ","ふくし","4","There are flowers everywhere.","どこにでも花があります。",""],
+["hole","あな","めいし","4","There is a hole.","あながあります。",""],
+["laugh","わらう","どうし","4","We laugh together.","わたしたちはいっしょにわらいます。","😆"],
+["milk","ぎゅうにゅう","めいし","4","I drink milk.","わたしはぎゅうにゅうを飲みます。","🥛"],
+["shelf","たな","めいし","4","The book is on the shelf.","本はたなの上にあります。",""],
+["actor","はいゆう","めいし","4","He is an actor.","かれははいゆうです。",""],
+["korea","かんこく","めいし","4","I want to go to Korea.","わたしはかんこくへ行きたいです。",""],
+["musician","おんがくか","めいし","4","She is a musician.","かのじょはおんがくかです。",""],
+["fill","いっぱいにする、（ようしに）書きこむ","どうし","4","Please fill in your name.","なまえを書きこんでください。",""],
+["smile","ほほえむ、えがお","どうし","4","Please smile.","わらってください。","😊"],
+["strange","へんな、めずらしい","けいようし","4","That is strange.","それはへんです。",""],
+["truck","トラック","めいし","4","The truck is big.","そのトラックは大きいです。","🚚"],
+["bowl","おわん、ボウル","めいし","4","I eat a bowl of rice.","わたしはごはんを1ぱい食べます。",""],
+["false","まちがった、うその","けいようし","4","Is this true or false?","これは正しいですか、まちがいですか。",""],
+["meat","肉","めいし","4","I like meat.","わたしは肉がすきです。","🍖"],
+["neck","くび","めいし","4","My neck hurts.","くびがいたいです。",""],
+["bright","あかるい","けいようし","4","The room is bright.","そのへやはあかるいです。",""],
+["row","れつ、こぐ","めいし","4","Please stand in a row.","れつにならんでください。",""],
+["fourteen","14","すうし","4","My sister is fourteen years old.","わたしの姉は14さいです。",""],
+["bell","ベル、かね","めいし","4","The bell rings.","ベルがなります。","🔔"],
+["blow","ふく","どうし","4","The wind blows.","風がふきます。",""],
+["careful","ちゅういぶかい","けいようし","4","Please be careful.","気をつけてください。",""],
+["flag","はた","めいし","4","The flag is red and white.","そのはたは赤と白です。","🚩"],
+["guest","おきゃくさん","めいし","4","We have a guest.","わたしたちにはおきゃくさんがいます。",""],
+["kiss","キスする","どうし","4","I kiss my mom good night.","わたしはお母さんにおやすみのキスをします。",""],
+["sentence","文","めいし","4","Please write a sentence.","文を書いてください。",""],
+["towel","タオル","めいし","4","I use a towel.","わたしはタオルをつかいます。",""],
+["bottle","びん、ボトル","めいし","4","I have a bottle of water.","わたしは水のボトルを持っています。","🧴"],
+["cheese","チーズ","めいし","4","I like cheese.","わたしはチーズがすきです。","🧀"],
+["item","品もの、こうもく","めいし","4","Please choose one item.","ひとつの品ものをえらんでください。",""],
+["pleasure","よろこび","めいし","4","It's my pleasure.","どういたしまして。",""],
+["tight","きつい、ぴったりした","けいようし","4","These shoes are tight.","このくつはきついです。",""],
+["yard","にわ、ヤード","めいし","4","We play in the yard.","わたしたちはにわであそびます。",""],
+["anybody","だれか、だれでも","だいめいし","4","Is anybody here?","だれかいますか。",""],
+["button","ボタン","めいし","4","Please push the button.","ボタンをおしてください。",""],
+["describe","せつめいする、びょうしゃする","どうし","4","Please describe the picture.","そのえについてせつめいしてください。",""],
+["tool","どうぐ","めいし","4","This is a tool.","これはどうぐです。",""],
+["turkey","七めんちょう、トルコ","めいし","4","I eat turkey.","わたしは七めんちょうを食べます。","🦃"],
+["circle","円、まる","めいし","4","Please draw a circle.","円をかいてください。",""],
+["dirty","きたない","けいようし","4","My hands are dirty.","わたしの手はきたないです。",""],
+["factory","こうじょう","めいし","4","My father works at a factory.","わたしの父はこうじょうではたらいています。",""],
+["noise","そうおん、物音","めいし","4","Don't make noise.","音をたてないで。",""],
+["rice","米、ごはん","めいし","4","I eat rice.","わたしはごはんを食べます。","🍚"],
+["fact","事実","めいし","4","That is a fact.","それは事実です。",""],
+["hometown","ふるさと、しゅっしんち","めいし","4","My hometown is Osaka.","わたしのふるさとはおおさかです。",""],
+["exciting","わくわくする","けいようし","4","The game is exciting.","そのしあいはわくわくします。",""],
+["hide","かくす、かくれる","どうし","4","Let's hide.","かくれましょう。",""],
+["sight","ながめ、けしき","めいし","4","The sight is beautiful.","そのながめはきれいです。",""],
+["third","3番目の","けいようし","4","I am in the third grade.","わたしは3年生です。",""],
+["princess","おひめさま","めいし","4","The princess is kind.","おひめさまはやさしいです。","👸"],
+["university","大学","めいし","4","My sister is in university.","わたしの姉は大学に行っています。",""],
+["singer","かしゅ","めいし","4","She is a singer.","かのじょはかしゅです。","🎤"],
+["grandpa","おじいちゃん","めいし","4","My grandpa likes sushi.","わたしのおじいちゃんはすしがすきです。","👴"],
+["nose","はな","めいし","4","My nose is small.","わたしのはなは小さいです。","👃"],
+["hit","うつ、ぶつかる","どうし","4","I hit the ball.","わたしはボールをうちます。",""],
+["understand","わかる、りかいする","どうし","4","I understand.","わかりました。",""],
+["bread","パン","めいし","4","I eat bread.","わたしはパンを食べます。","🍞"],
+["dancing","ダンス、おどること","めいし","4","I like dancing.","わたしはおどることがすきです。","💃"],
+["engineer","エンジニア、ぎじゅつしゃ","めいし","4","He is an engineer.","かれはエンジニアです。","🧑‍🔧"],
+["shoulder","かた","めいし","4","My shoulder hurts.","かたがいたいです。",""],
+["tower","タワー、とう","めいし","4","The tower is tall.","そのタワーは高いです。","🗼"],
+["wheel","しゃりん、ハンドル","めいし","4","The car has four wheels.","その車には4つのタイヤがあります。",""],
+["celebrate","いわう","どうし","4","Let's celebrate!","おいわいしましょう！",""],
+["repeat","くりかえす","どうし","4","Please repeat after me.","わたしのあとにくりかえしてください。",""],
+["smell","におい、においがする","めいし","4","This flower has a nice smell.","この花はいいにおいがします。",""],
+["topic","話題、トピック","めいし","4","What is the topic?","話題は何ですか。",""],
+["peach","もも","めいし","4","I like peaches.","わたしはももがすきです。","🍑"],
+["pants","ズボン","めいし","4","I wear pants.","わたしはズボンをはきます。","👖"],
+["pocket","ポケット","めいし","4","The pen is in my pocket.","ペンはわたしのポケットの中にあります。",""],
+["bone","ほね","めいし","4","The dog has a bone.","いぬはほねを持っています。",""],
+["everyday","毎日の","けいようし","4","This is my everyday bag.","これはわたしの毎日のかばんです。",""],
+["ice cream","アイスクリーム","めいし","4","I like ice cream.","わたしはアイスクリームがすきです。","🍦"],
+["thin","うすい、やせた","けいようし","4","This book is thin.","この本はうすいです。",""],
+["pumpkin","かぼちゃ","めいし","4","I like pumpkin.","わたしはかぼちゃがすきです。","🎃"],
+["bedroom","しんしつ","めいし","4","My bedroom is small.","わたしのしんしつは小さいです。","🛏️"],
+["carefully","ちゅういぶかく","ふくし","4","Please listen carefully.","ちゅういぶかく聞いてください。",""],
+["thick","あつい","けいようし","4","This book is thick.","この本はあついです。",""],
+["gray","はい色の、グレーの","けいようし","4","The sky is gray.","空ははい色です。",""],
+["olympics","オリンピック","めいし","4","I watch the Olympics.","わたしはオリンピックを見ます。",""],
+["palace","きゅうでん","めいし","4","The king lives in a palace.","おうさまはきゅうでんに住んでいます。",""],
+["bath","おふろ","めいし","4","I take a bath.","わたしはおふろに入ります。","🛁"],
+["ideal","りそうの、りそうてきな","けいようし","4","This is an ideal day.","きょうはりそうてきな日です。",""],
+["p.m.","ごご","ふくし","4","It is three p.m.","ごご3時です。",""],
+["send","おくる","どうし","4","I send a letter.","わたしは手紙をおくります。",""],
+["boring","つまらない","けいようし","4","This movie is boring.","このえいがはつまらないです。",""],
+["ear","耳","めいし","4","My ear hurts.","耳がいたいです。","👂"],
+["worker","はたらく人","めいし","4","He is a worker.","かれははたらく人です。",""],
+["west","西","めいし","4","The sun goes down in the west.","たいようは西にしずみます。",""],
+["sound","音、〜のように聞こえる","めいし","4","I hear a sound.","音が聞こえます。",""],
+["ghost","おばけ、ゆうれい","めいし","4","I don't like ghosts.","わたしはおばけがすきではありません。","👻"],
+["skill","ぎじゅつ、スキル","めいし","4","I learn a new skill.","わたしは新しいスキルをまなびます。",""],
+["solve","とく、かいけつする","どうし","4","I solve the problem.","わたしはそのもんだいをときます。",""],
+["ugly","みにくい","けいようし","4","The monster is ugly.","そのモンスターはみにくいです。",""],
+["cousin","いとこ","めいし","4","My cousin is ten.","わたしのいとこは10さいです。",""],
+["mum","お母さん、ママ","めいし","4","Mum, I'm home.","お母さん、ただいま。",""],
+["butter","バター","めいし","4","I put butter on bread.","わたしはパンにバターをぬります。","🧈"],
+["pray","いのる","どうし","4","I pray.","わたしはいのります。",""],
+["member","メンバー、かいいん","めいし","4","I am a member of the soccer club.","わたしはサッカーぶのメンバーです。",""],
+["across","〜をよこぎって、〜のむかいがわに","ぜんちし","4","The store is across the street.","そのみせは通りのむかいがわにあります。",""],
+["grass","くさ、しばふ","めいし","4","The grass is green.","くさはみどりです。",""],
+["thirty","30","すうし","4","There are thirty students.","せいとが30人います。",""],
+["road","どうろ、みち","めいし","4","This road is long.","このどうろは長いです。",""],
+["notebook","ノート","めいし","4","I write in my notebook.","わたしはノートに書きます。","📓"],
+["collect","あつめる","どうし","4","I collect stamps.","わたしはきってをあつめます。",""],
+["cop","おまわりさん","めいし","4","The cop is kind.","そのおまわりさんはやさしいです。",""],
+["spell","つづる","どうし","4","How do you spell your name?","あなたのなまえはどうつづりますか。",""],
+["running","ランニング、走ること","めいし","4","I like running.","わたしは走ることがすきです。","🏃"],
+["daddy","お父さん、パパ","めいし","4","Daddy, let's play.","お父さん、あそぼう。",""],
+["tube","くだ、チューブ","めいし","4","This is a tube.","これはチューブです。",""],
+["a.m.","ごぜん","ふくし","4","It is seven a.m.","ごぜん7時です。",""],
+["reporter","きしゃ、レポーター","めいし","4","She is a reporter.","かのじょはきしゃです。",""],
+["reader","どくしゃ、読む人","めいし","4","He is a good reader.","かれは本をよく読む人です。",""],
+["sum","ごうけい","めいし","4","What is the sum?","ごうけいはいくつですか。",""],
+["forward","前へ","ふくし","4","Please come forward.","前へ来てください。",""],
+["elementary","しょきゅうの、小学校の","けいようし","4","I am an elementary school student.","わたしは小学生です。",""],
+["knee","ひざ","めいし","4","My knee hurts.","ひざがいたいです。",""],
+["shake","ふる、ゆれる","どうし","4","Shake the bottle.","ボトルをふってください。",""],
+["center","まん中、センター","めいし","4","The park is in the center of the town.","公園は町のまん中にあります。",""],
+["return","もどる、かえす","どうし","4","I return the book.","わたしは本をかえします。",""],
+["mouse","ねずみ、マウス","めいし","4","The mouse is small.","そのねずみは小さいです。","🐭"],
+["toilet","トイレ","めいし","4","Where is the toilet?","トイレはどこですか。","🚽"],
+["bat","バット、こうもり","めいし","4","I have a bat.","わたしはバットを持っています。",""],
+["cd player","CDプレーヤー","めいし","4","I have a CD player.","わたしはCDプレーヤーを持っています。",""],
+["tiger","とら","めいし","4","The tiger is strong.","とらはつよいです。","🐯"],
+["museum","はくぶつかん、びじゅつかん","めいし","4","We go to the museum.","わたしたちははくぶつかんへ行きます。","🏛️"],
+["performance","えんそう、パフォーマンス","めいし","4","The performance is good.","そのえんそうはよかったです。",""],
+["beef","ぎゅうにく","めいし","4","I like beef.","わたしはぎゅうにくがすきです。","🥩"],
+["celebration","おいわい","めいし","4","We have a celebration.","わたしたちはおいわいをします。",""],
+["fifty","50","すうし","4","I have fifty cards.","わたしはカードを50まいもっています。",""],
+["jet","ジェットき","めいし","4","The jet is fast.","ジェットきははやいです。","🛩️"],
+["writing","書くこと、さくぶん","めいし","4","I like writing.","わたしは書くことがすきです。","✍️"],
+["osaka","おおさか","めいし","4","I live in Osaka.","わたしはおおさかに住んでいます。",""],
+["follow","ついていく、したがう","どうし","4","Please follow me.","わたしについてきてください。",""],
+["opera","オペラ","めいし","4","I watch an opera.","わたしはオペラを見ます。",""],
+["fall","おちる、秋（アメリカ）","どうし","4","Don't fall.","ころばないで。",""],
+["autumn","秋","めいし","4","I like autumn.","わたしは秋がすきです。","🍁"],
+["breathe","いきをする","どうし","4","Please breathe slowly.","ゆっくりいきをしてください。",""],
+["dvd","ディーブイディー","めいし","4","I watch a DVD.","わたしはDVDを見ます。",""],
+["lion","ライオン","めいし","4","The lion is strong.","ライオンはつよいです。","🦁"],
+["lonely","さびしい","けいようし","4","I feel lonely.","わたしはさびしいです。",""],
+["poem","詩","めいし","4","I read a poem.","わたしは詩を読みます。",""],
+["rude","しつれいな","けいようし","4","Don't be rude.","しつれいにしないで。",""],
+["habit","しゅうかん","めいし","4","I have a good habit.","わたしにはよいしゅうかんがあります。",""],
+["lazy","なまけものの","けいようし","4","Don't be lazy.","なまけないで。",""],
+["snake","へび","めいし","4","The snake is long.","そのへびは長いです。","🐍"],
+["strict","きびしい","けいようし","4","My teacher is strict.","わたしの先生はきびしいです。",""],
+["suggestion","ていあん、アドバイス","めいし","4","Thank you for your suggestion.","ていあんをありがとう。",""],
+["dig","ほる","どうし","4","I dig a hole.","わたしはあなをほります。",""],
+["fever","ねつ","めいし","4","I have a fever.","わたしはねつがあります。","🤒"],
+["handsome","ハンサムな、かっこいい","けいようし","4","He is handsome.","かれはハンサムです。",""],
+["leaf","は、はっぱ","めいし","4","The leaf is green.","そのはっぱはみどりです。","🍃"],
+["lose","なくす、まける","どうし","4","Don't lose your bag.","かばんをなくさないで。",""],
+["clever","かしこい","けいようし","4","The fox is clever.","きつねはかしこいです。",""],
+["dish","おさら、りょうり","めいし","4","Please wash the dishes.","おさらをあらってください。","🍽️"],
+["scientist","かがくしゃ","めいし","4","She is a scientist.","かのじょはかがくしゃです。","🧑‍🔬"],
+["daily","毎日の","けいようし","4","I have a daily English lesson.","わたしは毎日えいごのレッスンがあります。",""],
+["pollution","おせん","めいし","4","Pollution is a problem.","おせんはもんだいです。",""],
+["aquarium","すいぞくかん","めいし","4","Let's go to the aquarium.","すいぞくかんへ行きましょう。","🐠"],
+["beside","〜のそばに","ぜんちし","4","Sit beside me.","わたしのそばにすわって。",""],
+["corn","とうもろこし","めいし","4","I like corn.","わたしはとうもろこしがすきです。","🌽"],
+["poster","ポスター","めいし","4","I make a poster.","わたしはポスターを作ります。",""],
+["sheep","ひつじ","めいし","4","The sheep is white.","そのひつじは白いです。","🐑"],
+["deep","ふかい","けいようし","4","The sea is deep.","海はふかいです。",""],
+["garbage","ごみ","めいし","4","Please take out the garbage.","ごみを出してください。",""],
+["cinema","えいがかん","めいし","4","We go to the cinema.","わたしたちはえいがかんへ行きます。","🎬"],
+["couch","ソファー","めいし","4","I sit on the couch.","わたしはソファーにすわります。","🛋️"],
+["grammar","ぶんぽう","めいし","4","I study grammar.","わたしはぶんぽうをべんきょうします。",""],
+["rat","ねずみ（大きめの）","めいし","4","The rat is small.","そのねずみは小さいです。","🐀"],
+["rock","いわ、ロック（音楽）","めいし","4","The rock is big.","そのいわは大きいです。",""],
+["shy","はずかしがりの","けいようし","4","She is shy.","かのじょははずかしがりやです。",""],
+["recently","さいきん","ふくし","4","I recently read this book.","わたしはさいきんこの本を読みました。",""],
+["farmer","のうかの人","めいし","4","He is a farmer.","かれはのうかの人です。","🧑‍🌾"],
+["awake","目がさめた","けいようし","4","I am awake.","わたしは目がさめています。",""],
+["blank","空らん、白紙の","けいようし","4","Please fill in the blank.","空らんをうめてください。",""],
+["hurry","いそぐ","どうし","4","Please hurry.","いそいでください。",""],
+["pig","ぶた","めいし","4","The pig is pink.","そのぶたはピンクです。","🐷"],
+["cross","わたる、よこぎる","どうし","4","Please cross the street carefully.","ちゅういして通りをわたってください。",""],
+["kyoto","きょうと","めいし","4","I want to go to Kyoto.","わたしはきょうとへ行きたいです。",""],
+["dining room","しょくどう","めいし","4","We eat in the dining room.","わたしたちはしょくどうで食べます。",""],
+["jewelry","ほうせき、アクセサリー","めいし","4","She likes jewelry.","かのじょはアクセサリーがすきです。",""],
+["drum","たいこ、ドラム","めいし","4","I play the drums.","わたしはドラムをたたきます。","🥁"],
+["neighbor","となりの人","めいし","4","My neighbor is kind.","わたしのとなりの人はやさしいです。",""],
+["potato","じゃがいも","めいし","4","I like potatoes.","わたしはじゃがいもがすきです。","🥔"],
+["bee","はち","めいし","4","The bee is small.","そのはちは小さいです。","🐝"],
+["cafe","カフェ、きっさてん","めいし","4","Let's go to a cafe.","カフェへ行きましょう。","☕"],
+["jeans","ジーンズ","めいし","4","I wear jeans.","わたしはジーンズをはきます。","👖"],
+["cartoon","まんが、アニメ","めいし","4","I watch a cartoon.","わたしはまんがを見ます。","📺"],
+["fairy","ようせい","めいし","4","The fairy is small.","そのようせいは小さいです。",""],
+["bucket","バケツ","めいし","4","The bucket is full.","バケツはいっぱいです。",""],
+["monkey","さる","めいし","4","The monkey is cute.","さるはかわいいです。","🐵"],
+["twice","2回","ふくし","4","I swim twice a week.","わたしは週に2回およぎます。",""],
+["subway","ちかてつ","めいし","4","I go by subway.","わたしはちかてつで行きます。","🚇"],
+["fresh","しんせんな","けいようし","4","This bread is fresh.","このパンはしんせんです。",""],
+["learner","学ぶ人","めいし","4","I am an English learner.","わたしはえいごを学んでいる人です。",""],
+["village","むら","めいし","4","The village is small.","そのむらは小さいです。","🏡"],
+["cheap","やすい","けいようし","4","This pen is cheap.","このペンはやすいです。",""],
+["cloth","ぬの","めいし","4","This cloth is soft.","このぬのはやわらかいです。",""],
+["paragraph","だんらく","めいし","4","Please read the paragraph.","そのだんらくを読んでください。",""],
+["adult","おとな","めいし","4","He is an adult.","かれはおとなです。",""],
+["herself","かのじょじしん","だいめいし","4","She did it herself.","かのじょはじぶんでそれをしました。",""],
+["walking","歩くこと、さんぽ","めいし","4","I like walking.","わたしは歩くことがすきです。",""],
+["receive","うけとる","どうし","4","I receive a letter.","わたしは手紙をうけとります。",""],
+["bean","まめ","めいし","4","I like beans.","わたしはまめがすきです。","🫘"],
+["headache","ずつう","めいし","4","I have a headache.","わたしはずつうがします。","🤕"],
+["hers","かのじょのもの","だいめいし","4","This bag is hers.","このかばんはかのじょのものです。",""],
+["lake","みずうみ","めいし","4","The lake is big.","そのみずうみは大きいです。","🏞️"],
+["skirt","スカート","めいし","4","She wears a skirt.","かのじょはスカートをはいています。",""],
+["somewhere","どこかに","ふくし","4","Let's go somewhere.","どこかへ行きましょう。",""],
+["surprised","おどろいた","けいようし","4","I am surprised.","わたしはおどろきました。","😲"],
+["stadium","スタジアム、きょうぎじょう","めいし","4","We go to the stadium.","わたしたちはスタジアムへ行きます。","🏟️"],
+["sixteen","16","すうし","4","My sister is sixteen.","わたしの姉は16さいです。",""],
+["max","マックス（名前）、さいだい","めいし","4","Max is my friend.","マックスはわたしの友だちです。",""],
+["butterfly","ちょうちょ","めいし","4","The butterfly is beautiful.","ちょうちょはきれいです。","🦋"],
+["sixty","60","すうし","4","My grandpa is sixty.","わたしのおじいちゃんは60さいです。",""],
+["dangerous","きけんな","けいようし","4","This is dangerous.","これはきけんです。",""],
+["airplane","ひこうき","めいし","4","The airplane is big.","ひこうきは大きいです。","✈️"],
+["shut","しめる、しまった","どうし","4","Please shut the door.","ドアをしめてください。",""],
+["frog","かえる","めいし","4","The frog is green.","かえるはみどりです。","🐸"],
+["mommy","ママ、お母さん","めいし","4","Mommy, look!","ママ、見て！",""],
+["seventeen","17","すうし","4","My sister is seventeen.","わたしの姉は17さいです。",""],
+["surf","サーフィンをする","どうし","4","I want to surf.","わたしはサーフィンをしたいです。","🏄"],
+["tomato","トマト","めいし","4","I like tomatoes.","わたしはトマトがすきです。","🍅"],
+["merry","たのしい、陽気な","けいようし","4","Merry Christmas!","メリークリスマス！",""],
+["pardon","すみません、ゆるす","めいし","4","Pardon?","すみません、もういちど言ってください。",""],
+["eighteen","18","すうし","4","My brother is eighteen.","わたしの兄は18さいです。",""],
+["ribbon","リボン","めいし","4","The ribbon is pink.","リボンはピンクです。",""],
+["sofa","ソファー","めいし","4","I sit on the sofa.","わたしはソファーにすわります。","🛋️"],
+["sailor","ふなのり、すいへい","めいし","4","He is a sailor.","かれはふなのりです。",""],
+["worried","しんぱいしている","けいようし","4","I am worried.","わたしはしんぱいしています。",""],
+["greet","あいさつする","どうし","4","I greet my teacher.","わたしは先生にあいさつします。",""],
+["fee","りょうきん","めいし","4","What is the fee?","りょうきんはいくらですか。",""],
+["nationality","こくせき","めいし","4","What is your nationality?","あなたのこくせきは何ですか。",""],
+["housework","家事","めいし","4","I help with the housework.","わたしは家事を手つだいます。",""],
+["ninety","90","すうし","4","My grandma is ninety.","わたしのおばあちゃんは90さいです。",""],
+["haircut","さんぱつ、カット","めいし","4","I get a haircut.","わたしはさんぱつします。",""],
+["trousers","ズボン","めいし","4","I wear trousers.","わたしはズボンをはきます。","👖"],
+["comic","まんが、コミック","めいし","4","I read a comic.","わたしはまんがを読みます。","📚"],
+["yogurt","ヨーグルト","めいし","4","I eat yogurt.","わたしはヨーグルトを食べます。",""],
+["junior","年下の、ジュニアの","けいようし","4","He is a junior high school student.","かれは中学生です。",""],
+["waiter","ウェイター、きゅうじ","めいし","4","The waiter is kind.","ウェイターはやさしいです。",""],
+["nineteen","19","すうし","4","My brother is nineteen.","わたしの兄は19さいです。",""],
+["mall","ショッピングモール","めいし","4","Let's go to the mall.","ショッピングモールへ行きましょう。",""],
+["waitress","ウェイトレス","めいし","4","The waitress is kind.","ウェイトレスはやさしいです。",""],
+["vase","かびん","めいし","4","The vase is on the table.","かびんはテーブルの上にあります。",""],
+["interviewer","インタビューする人","めいし","4","The interviewer asks a question.","インタビューする人がしつもんします。",""],
+["wallet","さいふ","めいし","4","I have a wallet.","わたしはさいふを持っています。","👛"],
+["foreigner","外国人","めいし","4","He is a foreigner.","かれは外国人です。",""],
+["uniform","せいふく、ユニフォーム","めいし","4","I wear a uniform.","わたしはせいふくを着ます。","🥋"],
+["grandparent","そふぼ（おじいちゃん・おばあちゃん）","めいし","4","I visit my grandparents.","わたしはおじいちゃんとおばあちゃんの家に行きます。",""],
+["biscuit","ビスケット","めいし","4","I eat a biscuit.","わたしはビスケットを食べます。","🍪"],
+["apron","エプロン","めいし","4","I wear an apron.","わたしはエプロンをします。","🧑‍🍳"],
+["pancake","パンケーキ","めいし","4","I eat pancakes.","わたしはパンケーキを食べます。","🥞"],
+["classmate","クラスの友だち、どうきゅうせい","めいし","4","She is my classmate.","かのじょはわたしのクラスの友だちです。",""],
+["noon","正午、おひる","めいし","4","I eat lunch at noon.","わたしはおひるにひるごはんを食べます。",""],
+["lemon","レモン","めいし","4","The lemon is yellow.","レモンはきいろです。","🍋"],
+["oak","オーク、かしの木","めいし","4","The oak is big.","そのかしの木は大きいです。",""],
+["soap","せっけん","めいし","4","I wash my hands with soap.","わたしはせっけんで手をあらいます。","🧼"],
+["stamp","きって、スタンプ","めいし","4","I put a stamp on the letter.","わたしは手紙にきってをはります。","📮"],
+["camping","キャンプ","めいし","4","I like camping.","わたしはキャンプがすきです。","🏕️"],
+["elephant","ぞう","めいし","4","The elephant is big.","ぞうは大きいです。","🐘"],
+["foggy","きりがかかった","けいようし","4","It is foggy today.","きょうはきりがかかっています。","🌫️"],
+["someday","いつか","ふくし","4","I want to go to America someday.","わたしはいつかアメリカへ行きたいです。",""],
+["snack","おやつ、スナック","めいし","4","I eat a snack.","わたしはおやつを食べます。","🍿"],
+["painter","がか","めいし","4","He is a painter.","かれはがかです。",""],
+["clerk","てんいん","めいし","4","The clerk is kind.","てんいんはやさしいです。",""],
+["crowded","こんでいる","けいようし","4","The train is crowded.","電車はこんでいます。",""],
+["sweater","セーター","めいし","4","I wear a sweater.","わたしはセーターを着ます。",""],
+["underline","下せんを引く","どうし","4","Please underline the word.","そのたんごに下せんを引いてください。",""],
+["dessert","デザート","めいし","4","I like dessert.","わたしはデザートがすきです。","🍮"],
+["sleepy","ねむい","けいようし","4","I am sleepy.","わたしはねむいです。","😴"],
+["carrot","にんじん","めいし","4","I like carrots.","わたしはにんじんがすきです。","🥕"],
+["sock","くつした","めいし","4","I wear socks.","わたしはくつしたをはきます。","🧦"],
+["cafeteria","しょくどう（学校などの）","めいし","4","We eat lunch in the cafeteria.","わたしたちはしょくどうでひるごはんを食べます。",""],
+["melon","メロン","めいし","4","I like melon.","わたしはメロンがすきです。","🍈"],
+["blackboard","こくばん","めいし","4","Please look at the blackboard.","こくばんを見てください。",""],
+["chorus","がっしょう","めいし","4","I am in the chorus.","わたしはがっしょうぶに入っています。",""],
+["cheesecake","チーズケーキ","めいし","4","I like cheesecake.","わたしはチーズケーキがすきです。","🍰"],
+["england","イギリス","めいし","4","He is from England.","かれはイギリスから来ました。",""],
+["paintbrush","えふで","めいし","4","I paint with a paintbrush.","わたしはえふででえをかきます。","🖌️"],
+["eleventh","11番目の","けいようし","4","November is the eleventh month.","11月は11番目の月です。",""]
+];
+// じゅくご: [英語, いみ, 例文, 例文のいみ]
+const IDIOM_ROWS = [
+["look for","〜をさがす","I'm looking for my pen.","わたしはペンをさがしています。"],
+["look at","〜を見る","Look at this picture.","このえを見てください。"],
+["look like","〜のように見える","The cloud looks like a shark.","そのくもはさめのように見えます。"],
+["get up","起きる","I get up at six every day.","わたしは毎日6時に起きます。"],
+["get on","（バス・電車に）のる","I get on the bus at eight.","わたしは8時にバスにのります。"],
+["get off","（バス・電車を）おりる","I get off the train at Osaka Station.","わたしはおおさかえきで電車をおります。"],
+["get to","〜に着く","I get to school at eight.","わたしは8時に学校に着きます。"],
+["put on","（ふくを）着る、（ぼうしを）かぶる","I put on my coat.","わたしはコートを着ます。"],
+["take off","（ふくや くつを）ぬぐ","Please take off your shoes.","くつをぬいでください。"],
+["turn on","（電気などを）つける","Please turn on the light.","電気をつけてください。"],
+["turn off","（電気などを）けす","Please turn off the TV.","テレビをけしてください。"],
+["be good at","〜がとくいだ","I am good at soccer.","わたしはサッカーがとくいです。"],
+["be interested in","〜にきょうみがある","I am interested in sharks.","わたしはさめにきょうみがあります。"],
+["be afraid of","〜をこわがる","My sister is afraid of dogs.","わたしの妹はいぬをこわがります。"],
+["be late for","〜におくれる","Don't be late for school.","学校におくれないでね。"],
+["be famous for","〜でゆうめいだ","Kyoto is famous for its temples.","きょうとはおてらでゆうめいです。"],
+["wait for","〜をまつ","Please wait for me.","わたしをまってください。"],
+["listen to","〜を聞く","I listen to music every night.","わたしはまいばん音楽を聞きます。"],
+["take care of","〜のせわをする","I take care of my cat.","わたしはねこのせわをします。"],
+["take a picture","しゃしんをとる","I take a picture of the sea.","わたしは海のしゃしんをとります。"],
+["take a bath","おふろに入る","I take a bath at night.","わたしは夜おふろに入ります。"],
+["take a shower","シャワーをあびる","I take a shower in the morning.","わたしは朝シャワーをあびます。"],
+["take a walk","さんぽする","Let's take a walk in the park.","公園をさんぽしましょう。"],
+["take a bus","バスにのる","I take a bus to school.","わたしはバスで学校へ行きます。"],
+["give up","あきらめる","Don't give up!","あきらめないで！"],
+["come back","帰ってくる、もどってくる","Please come back soon.","すぐに帰ってきてね。"],
+["come in","入る、入ってくる","Come in, please.","どうぞお入りください。"],
+["come home","家に帰る","I come home at five.","わたしは5時に家に帰ります。"],
+["go back","もどる、帰る","Let's go back home.","家にもどりましょう。"],
+["go out","出かける、外に出る","I go out with my friends.","わたしは友だちと出かけます。"],
+["go home","家に帰る","Let's go home.","家に帰りましょう。"],
+["go shopping","買いものに行く","I go shopping with my mom.","わたしはお母さんと買いものに行きます。"],
+["go swimming","およぎに行く","I go swimming in summer.","わたしは夏におよぎに行きます。"],
+["go fishing","つりに行く","I go fishing with my dad.","わたしはお父さんとつりに行きます。"],
+["go to bed","ねる、とこにつく","I go to bed at nine.","わたしは9時にねます。"],
+["go to school","学校へ行く","I go to school by bike.","わたしはじてんしゃで学校へ行きます。"],
+["go on a trip","りょこうに行く","We go on a trip in summer.","わたしたちは夏にりょこうに行きます。"],
+["sit down","すわる","Please sit down.","すわってください。"],
+["stand up","立つ","Please stand up.","立ってください。"],
+["wake up","目をさます","I wake up at six.","わたしは6時に目をさまします。"],
+["hurry up","いそぐ","Hurry up! We are late.","いそいで！おくれるよ。"],
+["of course","もちろん","Of course, I can help you.","もちろん、手つだうよ。"],
+["for example","たとえば","For example, I like sharks.","たとえば、わたしはさめがすきです。"],
+["a lot of","たくさんの","I have a lot of books.","わたしはたくさんの本を持っています。"],
+["a little","少し","I'm a little tired.","わたしは少しつかれています。"],
+["a few","少しの、2、3の","I have a few pencils.","わたしはえんぴつを少しもっています。"],
+["how about ~?","〜はどうですか","How about some tea?","おちゃはどうですか。"],
+["what about ~?","〜はどうですか","What about you?","あなたはどうですか。"],
+["would you like ~?","〜はいかがですか","Would you like some cake?","ケーキはいかがですか。"],
+["shall we ~?","〜しましょうか","Shall we play soccer?","サッカーをしましょうか。"],
+["let's ~","〜しましょう","Let's go to the park.","公園へ行きましょう。"],
+["thank you for ~","〜をありがとう","Thank you for your help.","手つだってくれてありがとう。"],
+["be going to ~","〜するつもりだ、〜するよていだ","I'm going to visit my grandma.","わたしはおばあちゃんの家に行くつもりです。"],
+["have to ~","〜しなければならない","I have to do my homework.","わたしはしゅくだいをしなければなりません。"],
+["want to ~","〜したい","I want to eat sushi.","わたしはすしを食べたいです。"],
+["after school","ほうかごに","I play soccer after school.","わたしはほうかごにサッカーをします。"],
+["at home","家で、家に","I stay at home on Sunday.","わたしはにちようびは家にいます。"],
+["at school","学校で","I eat lunch at school.","わたしは学校でひるごはんを食べます。"],
+["by bus","バスで","I go to school by bus.","わたしはバスで学校へ行きます。"],
+["by train","電車で","I go to Osaka by train.","わたしは電車でおおさかへ行きます。"],
+["on foot","歩いて、とほで","I go to school on foot.","わたしは歩いて学校へ行きます。"],
+["in front of","〜の前に","The bus stop is in front of the station.","バスていはえきの前にあります。"],
+["next to","〜のとなりに","The bank is next to the station.","ぎんこうはえきのとなりにあります。"],
+["instead of","〜のかわりに","I drink tea instead of coffee.","わたしはコーヒーのかわりにおちゃを飲みます。"],
+["each other","おたがいに","We help each other.","わたしたちはおたがいに手つだいます。"],
+["all right","だいじょうぶ、いいよ","Are you all right?","だいじょうぶですか。"],
+["see you","またね、さようなら","See you tomorrow.","また明日。"],
+["excuse me","すみません","Excuse me, where is the station?","すみません、えきはどこですか。"],
+["I'm sorry","ごめんなさい","I'm sorry, I'm late.","ごめんなさい、おくれました。"],
+["here you are","はい、どうぞ","Here you are.","はい、どうぞ。"],
+["you're welcome","どういたしまして","You're welcome.","どういたしまして。"],
+["nice to meet you","はじめまして","Nice to meet you.","はじめまして。"],
+["how are you?","げんきですか","How are you? I'm fine.","げんきですか。げんきです。"],
+["what's wrong?","どうしたの？","What's wrong? You look sad.","どうしたの？かなしそうだよ。"],
+["play with","〜とあそぶ、〜であそぶ","I play with my friends.","わたしは友だちとあそびます。"],
+["talk about","〜について話す","Let's talk about our trip.","りょこうについて話しましょう。"],
+["talk to","〜に話しかける、〜と話す","Can I talk to you?","ちょっとお話ししてもいいですか。"],
+["look forward to ~","〜を楽しみにまつ","I'm looking forward to the trip.","わたしはそのりょこうを楽しみにしています。"],
+["be different from","〜とちがう","My bag is different from yours.","わたしのかばんはあなたのかばんとちがいます。"],
+["arrive at","〜に着く","We arrive at the station at ten.","わたしたちは10時にえきに着きます。"],
+["have a good time","楽しい時間をすごす","Have a good time!","楽しんできてね！"],
+["have fun","楽しむ","Have fun!","楽しんでね！"],
+["have breakfast","あさごはんを食べる","I have breakfast at seven.","わたしは7時にあさごはんを食べます。"],
+["have lunch","ひるごはんを食べる","I have lunch at noon.","わたしはおひるにひるごはんを食べます。"],
+["have dinner","ばんごはんを食べる","We have dinner at eight.","わたしたちは8時にばんごはんを食べます。"],
+["how many","いくつ、何人","How many books do you have?","本を何さつもっていますか。"],
+["how much","いくら、どれくらい","How much is this bag?","このかばんはいくらですか。"],
+["how old","何さい","How old are you?","あなたは何さいですか。"],
+["how long","どのくらい（時間・長さ）","How long does it take?","どのくらいかかりますか。"],
+["what time","なん時","What time is it now?","今なん時ですか。"],
+["what kind of","どんなしゅるいの","What kind of music do you like?","どんな音楽がすきですか。"],
+["a cup of","1ぱいの（カップ）","Can I have a cup of tea?","おちゃを1ぱいもらえますか。"],
+["in the morning","朝に","I run in the morning.","わたしは朝走ります。"],
+["in the afternoon","ごごに","I play tennis in the afternoon.","わたしはごごにテニスをします。"],
+["at night","夜に","I read books at night.","わたしは夜に本を読みます。"],
+["right now","今すぐ、ちょうど今","I'm busy right now.","わたしは今いそがしいです。"],
+["over there","あそこに","The library is over there.","としょかんはあそこです。"],
+["no problem","もんだいないよ、だいじょうぶ","No problem!","だいじょうぶだよ！"],
+["that's right","そのとおり","Yes, that's right.","はい、そのとおりです。"],
+["sounds good","いいね","Sounds good! Let's go.","いいね！行こう。"],
+["me too","わたしも","Me too.","わたしも。"],
+["not yet","まだです","Not yet. Please wait.","まだです。まってください。"],
+["good luck","がんばって、こううんを","Good luck on your test!","テスト、がんばってね！"],
+["happy birthday","たんじょうびおめでとう","Happy birthday, Mom!","お母さん、たんじょうびおめでとう！"],
+["welcome to ~","〜へようこそ","Welcome to my house.","わたしの家へようこそ。"],
+["may I ~?","〜してもいいですか","May I use your pen?","あなたのペンをつかってもいいですか。"],
+["can I ~?","〜してもいいですか、〜できますか","Can I help you?","何かお手つだいしましょうか。"],
+["could you ~?","〜していただけますか","Could you open the window?","まどをあけていただけますか。"],
+["why don't we ~?","〜しませんか","Why don't we go to the zoo?","どうぶつえんへ行きませんか。"],
+["I'd like ~","〜がほしいのですが","I'd like some water.","お水をいただきたいのですが。"],
+["I'd love to","ぜひそうしたいです","I'd love to come.","ぜひ行きたいです。"],
+["I see","わかりました、なるほど","Oh, I see.","ああ、なるほど。"],
+["I'm not sure","よくわかりません","I'm not sure. Let's ask the teacher.","よくわかりません。先生に聞きましょう。"],
+["don't worry","しんぱいしないで","Don't worry. I can help you.","しんぱいしないで。手つだうよ。"],
+["by the way","ところで","By the way, where is Ken?","ところで、けんはどこ？"],
+["do one's homework","しゅくだいをする","I do my homework after dinner.","わたしはばんごはんのあとにしゅくだいをします。"],
+["brush one's teeth","歯をみがく","I brush my teeth before bed.","わたしはねる前に歯をみがきます。"],
+["wash the dishes","おさらをあらう","I wash the dishes after dinner.","わたしはばんごはんのあとおさらをあらいます。"],
+["ride a bike","じてんしゃにのる","I ride a bike to the park.","わたしはじてんしゃで公園へ行きます。"],
+["catch a cold","かぜをひく","I caught a cold yesterday.","わたしはきのうかぜをひきました。"],
+["be born","うまれる","I was born in Osaka.","わたしはおおさかでうまれました。"],
+["write down","書きとめる","Please write down your name.","あなたのなまえを書いてください。"],
+["try on","（ふくを）しちゃくする","Can I try on this jacket?","このジャケットをしちゃくしてもいいですか。"],
+["get lost","道にまよう","I got lost in the city.","わたしは町で道にまよいました。"],
+["get ready","じゅんびをする","Get ready for school.","学校のじゅんびをして。"],
+["be busy","いそがしい","I'm busy today.","わたしはきょういそがしいです。"],
+["take care","気をつけて、おだいじに","Take care!","気をつけてね！"],
+["have a nice day","よい一日を","Have a nice day!","よい一日を！"],
+["don't forget","わすれないで","Don't forget your bag.","かばんをわすれないで。"],
+["on the way to ~","〜へ行くとちゅうで","I met Ken on the way to school.","わたしは学校へ行くとちゅうでけんに会いました。"],
+["one of ~","〜のひとつ、〜の1人","This is one of my favorite books.","これはわたしの大すきな本の1さつです。"],
+["take a rest","ひとやすみする","Let's take a rest.","ひとやすみしましょう。"],
+["go straight","まっすぐ行く","Go straight and turn left.","まっすぐ行って、ひだりにまがってください。"],
+["turn right","みぎにまがる","Turn right at the corner.","かどをみぎにまがってください。"],
+["turn left","ひだりにまがる","Turn left at the next corner.","次のかどをひだりにまがってください。"],
+["all day","一日中","It rained all day.","一日中雨がふりました。"],
+["how was ~?","〜はどうでしたか","How was your weekend?","しゅうまつはどうだった？"],
+["just a minute","ちょっとまって","Just a minute, please.","ちょっとまってください。"],
+["yes, please","はい、おねがいします","Yes, please.","はい、おねがいします。"],
+["good idea","いい考えだね","Good idea! Let's do it.","いい考えだね！やろう。"],
+["that's great","それはすごい、よかったね","That's great!","それはよかったね！"],
+["too bad","ざんねんだね","Oh, that's too bad.","ああ、ざんねんだね。"],
+["I'm glad","うれしい","I'm glad to hear that.","それを聞いてうれしいです。"],
+["what do you think of ~?","〜をどう思いますか","What do you think of this picture?","このえをどう思いますか。"],
+["become good friends with","〜となかよくなる","I became good friends with Ken.","わたしはけんとなかよくなりました。"],
+["have a hard time","たいへんな思いをする","I had a hard time with the homework.","わたしはしゅくだいでくろうしました。"],
+["be back","もどっている、帰ってくる","I'll be back soon.","すぐにもどります。"],
+["keep in touch","れんらくをとりつづける","Let's keep in touch.","れんらくをとりあおうね。"]
+];
+const LISTEN_NG = ["📅", "🗓️"];
+// @@VOCAB_END
+
+/* =====================================================================
+   問題データ（ここを教材の内容に差しかえられます）
    - type:"choice" 4たく    { type, q:"( )が空らん", choices:[4つ], answer:正解の番号(0から), ja }
    - type:"order"  ならべかえ { type, ja, words:[正しい順], answer:"正しい英文" }
    - type:"talk"   かいわ   { type, lines:["A: ..."], choices:[4つ], answer:番号, ja }
    - type:"listen" リスニング { type, say:"読み上げる英文", q:"しつもん", choices:[["絵文字","ことば"],...], answer:番号 }
-   たんご は「たんごカード」「4たくクイズ」「リスニング」の3つで使われます。
    ===================================================================== */
 const DATA = [
-  // ---- たんご ----
-  { type:"word", en:"apple", ja:"りんご", emoji:"🍎" },
-  { type:"word", en:"banana", ja:"バナナ", emoji:"🍌" },
-  { type:"word", en:"bread", ja:"パン", emoji:"🍞" },
-  { type:"word", en:"milk", ja:"ぎゅうにゅう", emoji:"🥛" },
-  { type:"word", en:"egg", ja:"たまご", emoji:"🥚" },
-  { type:"word", en:"cake", ja:"ケーキ", emoji:"🍰" },
-  { type:"word", en:"dog", ja:"犬", emoji:"🐶" },
-  { type:"word", en:"cat", ja:"ねこ", emoji:"🐱" },
-  { type:"word", en:"bird", ja:"鳥", emoji:"🐦" },
-  { type:"word", en:"fish", ja:"魚", emoji:"🐟" },
-  { type:"word", en:"horse", ja:"馬", emoji:"🐴" },
-  { type:"word", en:"book", ja:"本", emoji:"📕" },
-  { type:"word", en:"library", ja:"としょかん", emoji:"📚" },
-  { type:"word", en:"school", ja:"学校", emoji:"🏫" },
-  { type:"word", en:"hospital", ja:"びょういん", emoji:"🏥" },
-  { type:"word", en:"park", ja:"公園", emoji:"🏞️" },
-  { type:"word", en:"station", ja:"駅", emoji:"🚉" },
-  { type:"word", en:"house", ja:"家", emoji:"🏠" },
-  { type:"word", en:"train", ja:"電車", emoji:"🚃" },
-  { type:"word", en:"bus", ja:"バス", emoji:"🚌" },
-  { type:"word", en:"bike", ja:"自転車", emoji:"🚲" },
-  { type:"word", en:"airplane", ja:"ひこうき", emoji:"✈️" },
-  { type:"word", en:"rain", ja:"雨", emoji:"☔" },
-  { type:"word", en:"snow", ja:"雪", emoji:"⛄" },
-  { type:"word", en:"summer", ja:"夏", emoji:"🌻" },
-  { type:"word", en:"winter", ja:"冬", emoji:"❄️" },
-  { type:"word", en:"birthday", ja:"たんじょうび", emoji:"🎂" },
-  { type:"word", en:"music", ja:"音楽", emoji:"🎵" },
-  { type:"word", en:"piano", ja:"ピアノ", emoji:"🎹" },
-  { type:"word", en:"guitar", ja:"ギター", emoji:"🎸" },
-  { type:"word", en:"soccer", ja:"サッカー", emoji:"⚽" },
-  { type:"word", en:"baseball", ja:"野球", emoji:"⚾" },
-  { type:"word", en:"tennis", ja:"テニス", emoji:"🎾" },
-  { type:"word", en:"swim", ja:"泳ぐ", emoji:"🏊" },
-  { type:"word", en:"run", ja:"走る", emoji:"🏃" },
-  { type:"word", en:"sing", ja:"歌う", emoji:"🎤" },
-  { type:"word", en:"cook", ja:"りょうりする", emoji:"🍳" },
-  { type:"word", en:"sleep", ja:"ねむる", emoji:"😴" },
-  { type:"word", en:"write", ja:"書く", emoji:"✏️" },
-  { type:"word", en:"camera", ja:"カメラ", emoji:"📷" },
-  { type:"word", en:"letter", ja:"手紙", emoji:"✉️" },
-  { type:"word", en:"doctor", ja:"医者", emoji:"🧑‍⚕️" },
-  { type:"word", en:"teacher", ja:"先生", emoji:"🧑‍🏫" },
-  { type:"word", en:"morning", ja:"朝", emoji:"🌅" },
-  { type:"word", en:"night", ja:"夜", emoji:"🌙" },
-  { type:"word", en:"clock", ja:"時計", emoji:"🕰️" },
-  { type:"word", en:"Sunday", ja:"日曜日", emoji:"📅" },
-  { type:"word", en:"Saturday", ja:"土曜日", emoji:"📅" },
-  { type:"word", en:"tomorrow", ja:"あした", emoji:"🗓️" },
-  { type:"word", en:"yesterday", ja:"きのう", emoji:"🗓️" },
-
   // ---- 4たく（語い・熟語・文法）----
   { type:"choice", q:"I ( ) to school every day.", choices:["go","goes","going","went"], answer:0, ja:"わたしは毎日学校に行きます。" },
   { type:"choice", q:"My sister ( ) tennis on Sundays.", choices:["play","plays","playing","to play"], answer:1, ja:"わたしの姉は日曜日にテニスをします。" },
@@ -320,6 +1677,128 @@ const DATA = [
   { type:"listen", say:"Let's go to the library.", q:"どこへ行く？", choices:[["🏞️","公園"],["🏥","びょういん"],["🚉","駅"],["📚","としょかん"]], answer:3 },
 ];
 
+/* =====================================================================
+   ぶんぽう（英検4級の大問1の形。文はすべてオリジナル）
+   { cat:しゅるい, q:"( )が空らん", choices:[4つ], answer:正解の番号(0から), ja:日本語, tip:ポイント }
+   ===================================================================== */
+const GCATS = [
+  { id:"past",     icon:"⏪", name:"〜した・〜していた",           sub:"かこけい・かこしんこうけい" },
+  { id:"future",   icon:"⏩", name:"〜するつもり・〜だろう",       sub:"be going to / will" },
+  { id:"compare",  icon:"📏", name:"くらべる",                     sub:"-er / -est / as 〜 as" },
+  { id:"modal",    icon:"☝️", name:"〜しなければ・〜したほうがいい", sub:"must / have to / should" },
+  { id:"infger",   icon:"🔗", name:"to＋どうし・〜ing",            sub:"ふていし・どうめいし" },
+  { id:"wantlike", icon:"💖", name:"〜したい・〜するのがすき",     sub:"want to / like 〜ing" },
+  { id:"conj",     icon:"🧷", name:"つなぐことば",                 sub:"when / because / if" },
+  { id:"wh",       icon:"❔", name:"しつもんのことば",             sub:"Which / Whose / How many など" },
+];
+const GRAMMAR = [
+  // ---- 〜した・〜していた ----
+  { cat:"past", q:"I ( ) soccer with my friends yesterday.", choices:["play","plays","played","playing"], answer:2, ja:"わたしはきのう、友だちとサッカーをしました。", tip:"yesterday（きのう）があるので「〜した」の形 played。" },
+  { cat:"past", q:"Mika ( ) a nice cake last Sunday.", choices:["make","makes","made","making"], answer:2, ja:"ミカはこの前の日曜日に、すてきなケーキを作りました。", tip:"make →「〜した」は made。形がかわることばだよ。" },
+  { cat:"past", q:"We ( ) to the zoo last week.", choices:["go","goes","went","going"], answer:2, ja:"わたしたちは先週、どうぶつ園に行きました。", tip:"go →「〜した」は went。" },
+  { cat:"past", q:"( ) you watch TV last night?", choices:["Do","Does","Did","Are"], answer:2, ja:"きのうの夜、テレビを見ましたか。", tip:"last night（きのうの夜）のしつもんは Did ではじめる。" },
+  { cat:"past", q:"I didn't ( ) breakfast this morning.", choices:["eat","ate","eating","eats"], answer:0, ja:"わたしは今朝、朝ごはんを食べませんでした。", tip:"didn't のあとは もとの形（eat）。" },
+  { cat:"past", q:"My brother ( ) reading a book when I came home.", choices:["is","was","were","are"], answer:1, ja:"わたしが帰ったとき、兄は本を読んでいました。", tip:"「〜していた」は was / were ＋ 〜ing。my brother は1人なので was。" },
+  { cat:"past", q:"They ( ) playing tennis at three yesterday.", choices:["was","is","were","are"], answer:2, ja:"かれらはきのうの3時に、テニスをしていました。", tip:"they（かれら）は2人いじょうなので were。" },
+  { cat:"past", q:"What ( ) you doing at eight last night?", choices:["are","were","did","do"], answer:1, ja:"きのうの夜8時に、あなたは何をしていましたか。", tip:"「〜していた？」は were ＋ you ＋ 〜ing。" },
+  { cat:"past", q:"I was ( ) a bath when you called me.", choices:["take","took","taking","takes"], answer:2, ja:"あなたが電話してきたとき、わたしはおふろに入っていました。", tip:"was のあとは 〜ing（taking）。" },
+  { cat:"past", q:"Ken ( ) his bag on the train yesterday.", choices:["leave","leaves","left","leaving"], answer:2, ja:"ケンはきのう、電車にかばんをわすれました。", tip:"leave →「〜した」は left。" },
+  { cat:"past", q:"It ( ) a lot last night.", choices:["snow","snows","snowed","snowing"], answer:2, ja:"きのうの夜は、雪がたくさんふりました。", tip:"last night があるので snowed。" },
+  { cat:"past", q:"Were you sleeping then? — No, I ( ).", choices:["wasn't","weren't","didn't","don't"], answer:0, ja:"そのとき、ねていたの？ — ううん、ねていなかったよ。", tip:"I のときは was → wasn't。" },
+  // ---- 〜するつもり・〜だろう ----
+  { cat:"future", q:"I am ( ) to visit my grandmother next Sunday.", choices:["go","going","went","goes"], answer:1, ja:"わたしは今度の日曜日に、おばあちゃんの家に行くつもりです。", tip:"「〜するつもり」は be going to ＋ もとの形。" },
+  { cat:"future", q:"It ( ) be sunny tomorrow.", choices:["will","is","does","was"], answer:0, ja:"あしたは はれるでしょう。", tip:"「〜だろう」は will ＋ もとの形（be）。" },
+  { cat:"future", q:"We ( ) going to have a party tonight.", choices:["is","am","are","be"], answer:2, ja:"わたしたちは今夜、パーティーをするつもりです。", tip:"we のときは are going to。" },
+  { cat:"future", q:"( ) you going to play baseball after school?", choices:["Do","Are","Will","Is"], answer:1, ja:"学校のあと、野球をするつもりですか。", tip:"be going to のしつもんは Are you going to 〜?" },
+  { cat:"future", q:"My sister will ( ) twelve next month.", choices:["is","be","being","was"], answer:1, ja:"姉は来月、12さいになります。", tip:"will のあとは もとの形。is のもとの形は be。" },
+  { cat:"future", q:"I'll ( ) you with your homework.", choices:["help","helps","helped","helping"], answer:0, ja:"しゅくだいを手つだってあげるね。", tip:"I'll = I will。will のあとは もとの形。" },
+  { cat:"future", q:"What are you going to ( ) this weekend?", choices:["do","does","doing","did"], answer:0, ja:"しゅうまつは何をするつもりですか。", tip:"going to のあとは もとの形（do）。" },
+  { cat:"future", q:"Will you come to my birthday party? — Yes, I ( ).", choices:["do","am","will","can"], answer:2, ja:"わたしのたんじょうびパーティーに来る？ — うん、行くよ。", tip:"Will you 〜? には Yes, I will. で答える。" },
+  { cat:"future", q:"Ken is going to ( ) a new bike.", choices:["buy","buys","bought","buying"], answer:0, ja:"ケンは新しい自転車を買うつもりです。", tip:"going to のあとは もとの形（buy）。" },
+  { cat:"future", q:"I won't ( ) late again.", choices:["am","be","was","being"], answer:1, ja:"もう、おくれません。", tip:"won't = will not。あとは もとの形 be。" },
+  { cat:"future", q:"Look at those clouds. It's going ( ) rain soon.", choices:["to","for","at","will"], answer:0, ja:"あのくもを見て。もうすぐ雨がふりそうだよ。", tip:"be going to のセットで おぼえよう。" },
+  { cat:"future", q:"Tom ( ) going to cook dinner tonight.", choices:["am","are","is","be"], answer:2, ja:"トムは今夜、ばんごはんを作るつもりです。", tip:"Tom は1人なので is going to。" },
+  // ---- くらべる ----
+  { cat:"compare", q:"Ken is ( ) than his father.", choices:["tall","taller","tallest","more tall"], answer:1, ja:"ケンはお父さんより せが高いです。", tip:"than（〜より）があるので -er の形。" },
+  { cat:"compare", q:"This is the ( ) building in our town.", choices:["tall","taller","tallest","most tall"], answer:2, ja:"これは わたしたちの町で いちばん高いたてものです。", tip:"the ＋ -est で「いちばん〜」。" },
+  { cat:"compare", q:"My dog is as ( ) as your dog.", choices:["big","bigger","biggest","more big"], answer:0, ja:"わたしの犬は あなたの犬と同じくらい大きいです。", tip:"as 〜 as のあいだは もとの形。" },
+  { cat:"compare", q:"Summer is ( ) than spring.", choices:["hot","hotter","hottest","more hot"], answer:1, ja:"夏は春より暑いです。", tip:"hot → hotter（t を2つにする）。" },
+  { cat:"compare", q:"Mt. Fuji is the ( ) mountain in Japan.", choices:["high","higher","highest","more high"], answer:2, ja:"ふじ山は日本で いちばん高い山です。", tip:"the ＋ -est ＋ in 日本。" },
+  { cat:"compare", q:"This book is ( ) interesting than that one.", choices:["much","more","most","very"], answer:1, ja:"この本は あの本より おもしろいです。", tip:"長いことばは more ＋ もとの形 ＋ than。" },
+  { cat:"compare", q:"Soccer is the most popular sport ( ) my class.", choices:["of","in","than","as"], answer:1, ja:"サッカーは わたしのクラスで いちばん人気のあるスポーツです。", tip:"クラス・町・国など「場所やグループ」は in。" },
+  { cat:"compare", q:"Yuki is the youngest ( ) the five girls.", choices:["in","of","than","as"], answer:1, ja:"ユキは5人の女の子の中で いちばん年下です。", tip:"「〜人の中で」「〜つの中で」は of。" },
+  { cat:"compare", q:"I can run as ( ) as my brother.", choices:["fast","faster","fastest","more fast"], answer:0, ja:"わたしは兄と同じくらい速く走れます。", tip:"as 〜 as のあいだは もとの形。" },
+  { cat:"compare", q:"Which is ( ), this bag or that one?", choices:["heavy","heavier","heaviest","more heavy"], answer:1, ja:"このかばんと あのかばん、どちらが重いですか。", tip:"heavy → heavier（y を i にかえて -er）。" },
+  { cat:"compare", q:"I like math ( ) than science.", choices:["good","well","better","best"], answer:2, ja:"わたしは理科より数学のほうがすきです。", tip:"like 〜 better than … で「…より〜がすき」。" },
+  { cat:"compare", q:"Today is the ( ) day of this year.", choices:["cold","colder","coldest","more cold"], answer:2, ja:"今日は今年で いちばん寒い日です。", tip:"the ＋ -est で「いちばん〜」。" },
+  // ---- 〜しなければ・〜したほうがいい ----
+  { cat:"modal", q:"You ( ) wash your hands before lunch.", choices:["must","are","do","can't"], answer:0, ja:"お昼ごはんの前に、手をあらわなければいけません。", tip:"must ＋ もとの形 で「〜しなければならない」。" },
+  { cat:"modal", q:"I have ( ) finish my homework today.", choices:["to","for","must","at"], answer:0, ja:"わたしは今日、しゅくだいを終わらせなければなりません。", tip:"have to ＋ もとの形 で「〜しなければならない」。" },
+  { cat:"modal", q:"You ( ) go to bed early. You look tired.", choices:["should","are","did","was"], answer:0, ja:"早くねたほうがいいよ。つかれているみたいだね。", tip:"should ＋ もとの形 で「〜したほうがいい」。" },
+  { cat:"modal", q:"My sister ( ) to get up at six every day.", choices:["have","has","must","should"], answer:1, ja:"姉は毎日6時に起きなければなりません。", tip:"my sister（1人）のときは has to。" },
+  { cat:"modal", q:"You ( ) run in the hallway.", choices:["must not","don't have","aren't","haven't"], answer:0, ja:"ろうかを走ってはいけません。", tip:"must not で「〜してはいけない」。" },
+  { cat:"modal", q:"Do I have to bring lunch? — No, you don't ( ) to.", choices:["must","have","has","should"], answer:1, ja:"お昼ごはんを持ってこないといけない？ — ううん、持ってこなくていいよ。", tip:"don't have to で「〜しなくてもよい」。" },
+  { cat:"modal", q:"We ( ) be quiet in the library.", choices:["must","are","do","will be"], answer:0, ja:"としょかんでは しずかにしなければいけません。", tip:"must ＋ be で「〜でなければならない」。" },
+  { cat:"modal", q:"It's raining. You should ( ) an umbrella.", choices:["take","takes","took","taking"], answer:0, ja:"雨がふっているよ。かさを持っていったほうがいいよ。", tip:"should のあとは もとの形。" },
+  { cat:"modal", q:"Ken ( ) study hard for the test tomorrow.", choices:["has to","have to","must to","should to"], answer:0, ja:"ケンは あしたのテストのために、しっかり勉強しなければなりません。", tip:"Ken（1人）→ has to。must と should に to はつかない。" },
+  { cat:"modal", q:"You don't have to ( ) the dishes. I'll do it.", choices:["wash","washes","washed","washing"], answer:0, ja:"おさらは あらわなくていいよ。わたしがやるね。", tip:"have to のあとは もとの形。" },
+  { cat:"modal", q:"What should I ( ) for Mom's birthday?", choices:["buy","buys","bought","to buy"], answer:0, ja:"お母さんのたんじょうびに、何を買ったらいいかな。", tip:"should のあとは もとの形（to はいらない）。" },
+  { cat:"modal", q:"I ( ) to clean my room yesterday.", choices:["have","has","had","must"], answer:2, ja:"わたしはきのう、部屋をそうじしなければなりませんでした。", tip:"きのうのことなので had to。" },
+  // ---- to＋どうし・〜ing ----
+  { cat:"infger", q:"I went to the park ( ) play tennis.", choices:["to","for","and","at"], answer:0, ja:"わたしはテニスをするために公園へ行きました。", tip:"「〜するために」は to ＋ もとの形。" },
+  { cat:"infger", q:"I have a lot of homework ( ) do today.", choices:["to","for","of","in"], answer:0, ja:"今日は やらなければならない しゅくだいが たくさんあります。", tip:"homework to do で「するべき しゅくだい」。" },
+  { cat:"infger", q:"( ) books is fun.", choices:["Read","Reading","Reads","Readed"], answer:1, ja:"本を読むことは楽しいです。", tip:"「〜すること」が文のはじめにくるときは 〜ing。" },
+  { cat:"infger", q:"My dream is ( ) a doctor.", choices:["be","to be","am","was"], answer:1, ja:"わたしのゆめは、医者になることです。", tip:"「〜になること」は to be。" },
+  { cat:"infger", q:"I finished ( ) my room.", choices:["clean","cleaning","to clean","cleaned"], answer:1, ja:"わたしは部屋のそうじを終えました。", tip:"finish のあとは 〜ing。" },
+  { cat:"infger", q:"Thank you for ( ) me.", choices:["help","helping","to help","helped"], answer:1, ja:"手つだってくれて ありがとう。", tip:"for などのあとは 〜ing。" },
+  { cat:"infger", q:"I was glad ( ) the news.", choices:["hear","to hear","heard","hears"], answer:1, ja:"わたしは そのニュースを聞いて うれしかったです。", tip:"glad to 〜 で「〜して うれしい」。" },
+  { cat:"infger", q:"It started ( ) in the afternoon.", choices:["rain","raining","rained","rains"], answer:1, ja:"午後に雨がふりはじめました。", tip:"start のあとは 〜ing（to ＋ もとの形 もOK）。" },
+  { cat:"infger", q:"Do you have anything ( ) drink?", choices:["to","for","of","at"], answer:0, ja:"何か飲みものは ありますか。", tip:"anything to drink で「何か飲むもの」。" },
+  { cat:"infger", q:"She is good at ( ) pictures.", choices:["draw","drawing","to draw","draws"], answer:1, ja:"かのじょは 絵をかくのが とくいです。", tip:"at などのあとは 〜ing。" },
+  { cat:"infger", q:"I want something hot ( ).", choices:["eat","eating","to eat","ate"], answer:2, ja:"何か あたたかいものが 食べたいです。", tip:"something hot to eat で「何か あたたかい食べもの」。" },
+  { cat:"infger", q:"How about ( ) to the movies?", choices:["go","going","to go","went"], answer:1, ja:"えいがを見に行くのは どう？", tip:"How about のあとは 〜ing。" },
+  // ---- 〜したい・〜するのがすき ----
+  { cat:"wantlike", q:"I want ( ) a new bike.", choices:["buy","to buy","buying","bought"], answer:1, ja:"新しい自転車を買いたいです。", tip:"want to ＋ もとの形 で「〜したい」。" },
+  { cat:"wantlike", q:"My brother likes ( ) soccer.", choices:["play","playing","plays","played"], answer:1, ja:"兄はサッカーをするのがすきです。", tip:"like 〜ing で「〜するのがすき」。" },
+  { cat:"wantlike", q:"What do you want to ( ) in the future?", choices:["is","be","being","are"], answer:1, ja:"しょうらい、何になりたいですか。", tip:"want to be 〜 で「〜になりたい」。" },
+  { cat:"wantlike", q:"Do you like ( ) songs?", choices:["sing","singing","sang","sings"], answer:1, ja:"歌を歌うのは すきですか。", tip:"like 〜ing。" },
+  { cat:"wantlike", q:"I'd like ( ) some water, please.", choices:["drink","to drink","drinking","drank"], answer:1, ja:"お水を飲みたいのですが。", tip:"I'd like to 〜 は want to 〜 の ていねいな言い方。" },
+  { cat:"wantlike", q:"My mother loves ( ) in the garden.", choices:["work","working","worked","works"], answer:1, ja:"母は 庭で 作業をするのが 大すきです。", tip:"love 〜ing で「〜するのが大すき」。" },
+  { cat:"wantlike", q:"Where do you want to ( )?", choices:["go","goes","went","going"], answer:0, ja:"どこへ行きたいですか。", tip:"want to のあとは もとの形。" },
+  { cat:"wantlike", q:"Yuka wants ( ) a teacher.", choices:["be","to be","being","is"], answer:1, ja:"ユカは先生になりたいと思っています。", tip:"want to be 〜 で「〜になりたい」。" },
+  { cat:"wantlike", q:"I enjoy ( ) with my dog.", choices:["walk","walking","to walk","walked"], answer:1, ja:"わたしは犬とさんぽするのを楽しんでいます。", tip:"enjoy のあとは 〜ing だけ。" },
+  { cat:"wantlike", q:"Ken doesn't like ( ) up early.", choices:["get","getting","got","gets"], answer:1, ja:"ケンは早起きが すきではありません。", tip:"like 〜ing。" },
+  { cat:"wantlike", q:"Would you like ( ) with us?", choices:["come","to come","coming","came"], answer:1, ja:"いっしょに来ませんか。", tip:"Would you like to 〜? で「〜しませんか」。" },
+  { cat:"wantlike", q:"We started ( ) English last year.", choices:["learn","learning","learned","learns"], answer:1, ja:"わたしたちは去年、えい語を習いはじめました。", tip:"start 〜ing で「〜しはじめる」。" },
+  // ---- つなぐことば ----
+  { cat:"conj", q:"I was watching TV ( ) my mother came home.", choices:["when","because","if","but"], answer:0, ja:"母が帰ってきたとき、わたしはテレビを見ていました。", tip:"when は「〜のとき」。" },
+  { cat:"conj", q:"I can't go out ( ) I have a cold.", choices:["when","because","if","or"], answer:1, ja:"かぜをひいているので、出かけられません。", tip:"because は「〜なので」（りゆう）。" },
+  { cat:"conj", q:"( ) it rains tomorrow, we will stay home.", choices:["Because","If","But","And"], answer:1, ja:"もし あした雨がふったら、家にいます。", tip:"if は「もし〜なら」。" },
+  { cat:"conj", q:"I like summer ( ) I can swim in the sea.", choices:["because","if","when","but"], answer:0, ja:"海で泳げるので、わたしは夏がすきです。", tip:"すきな りゆうを言うので because。" },
+  { cat:"conj", q:"Call me ( ) you get to the station.", choices:["when","because","but","so"], answer:0, ja:"駅に着いたら 電話してね。", tip:"when は「〜したら・〜のとき」。" },
+  { cat:"conj", q:"( ) you are hungry, you can eat this bread.", choices:["If","Because","But","So"], answer:0, ja:"おなかがすいていたら、このパンを食べていいよ。", tip:"if は「もし〜なら」。" },
+  { cat:"conj", q:"Why are you happy? — ( ) I got a present.", choices:["Because","If","When","So"], answer:0, ja:"どうして うれしいの？ — プレゼントをもらったからだよ。", tip:"Why（どうして）には Because で答える。" },
+  { cat:"conj", q:"I lived in Osaka ( ) I was five.", choices:["when","because","if","but"], answer:0, ja:"わたしは5さいのとき、おおさかに住んでいました。", tip:"when は「〜のとき」。" },
+  { cat:"conj", q:"I was tired, ( ) I went to bed early.", choices:["because","so","if","when"], answer:1, ja:"つかれていたので、早くねました。", tip:"so は「だから」。前が りゆう、後ろが けっか。" },
+  { cat:"conj", q:"You can play games ( ) you finish your homework.", choices:["if","because","but","or"], answer:0, ja:"しゅくだいが終わったら、ゲームをしてもいいよ。", tip:"if は「もし〜なら」。" },
+  { cat:"conj", q:"I didn't go to school ( ) I was sick.", choices:["when","because","if","and"], answer:1, ja:"びょう気だったので、学校に行きませんでした。", tip:"because は「〜なので」。" },
+  { cat:"conj", q:"( ) I was walking in the park, I saw Ken.", choices:["When","Because","If","So"], answer:0, ja:"公園を歩いているとき、ケンを見かけました。", tip:"when は「〜のとき」。" },
+  // ---- しつもんのことば ----
+  { cat:"wh", q:"( ) do you like better, cats or dogs?", choices:["Which","Whose","Who","Where"], answer:0, ja:"ねこと犬、どちらがすきですか。", tip:"「どちら」は Which。" },
+  { cat:"wh", q:"( ) bag is this? — It's mine.", choices:["Who","Whose","Which","What"], answer:1, ja:"これは だれのかばんですか。 — わたしのです。", tip:"「だれの」は Whose。" },
+  { cat:"wh", q:"( ) many pencils do you have?", choices:["What","How","Which","Who"], answer:1, ja:"えんぴつを何本 持っていますか。", tip:"「いくつ」は How many。" },
+  { cat:"wh", q:"( ) is that girl? — She is my sister.", choices:["Who","Whose","What","Where"], answer:0, ja:"あの女の子は だれですか。 — わたしの姉です。", tip:"「だれ」は Who。" },
+  { cat:"wh", q:"( ) are you going? — To the library.", choices:["When","What","Where","Who"], answer:2, ja:"どこへ行くの？ — としょかんだよ。", tip:"「どこ」は Where。" },
+  { cat:"wh", q:"( ) did you get up this morning? — At six.", choices:["Where","What time","How many","Whose"], answer:1, ja:"今朝は何時に起きたの？ — 6時だよ。", tip:"「何時」は What time。" },
+  { cat:"wh", q:"How ( ) is this T-shirt? — It's 1,000 yen.", choices:["many","much","old","long"], answer:1, ja:"このTシャツは いくらですか。 — 1000円です。", tip:"ねだんは How much。" },
+  { cat:"wh", q:"( ) are you so happy? — Because I won the game.", choices:["When","Why","What","How"], answer:1, ja:"どうして そんなにうれしいの？ — しあいに かったからだよ。", tip:"「どうして」は Why。答えは Because 〜。" },
+  { cat:"wh", q:"How ( ) is your brother? — He is ten.", choices:["old","many","much","tall"], answer:0, ja:"お兄さんは何さいですか。 — 10さいです。", tip:"年れいは How old。" },
+  { cat:"wh", q:"( ) is the weather today? — It's sunny.", choices:["What","How","Which","Who"], answer:1, ja:"今日の天気は どうですか。 — はれです。", tip:"「どう」は How。" },
+  { cat:"wh", q:"( ) season do you like the best?", choices:["What","Who","Whose","How"], answer:0, ja:"どのきせつが いちばんすきですか。", tip:"What season で「何のきせつ」。" },
+  { cat:"wh", q:"How ( ) does it take to get to the station? — About ten minutes.", choices:["long","much","many","old"], answer:0, ja:"駅まで どのくらい かかりますか。 — 10分くらいです。", tip:"時間の長さは How long。" },
+  { cat:"wh", q:"( ) is your birthday? — It's July 7th.", choices:["When","Where","Which","Who"], answer:0, ja:"あなたのたんじょうびは いつですか。 — 7月7日です。", tip:"「いつ」は When。" },
+];
+
 /* ---------- なかま ---------- */
 const NAKAMA = [
   ["🐶","ワンタ"],["🐱","ニャーコ"],["🐰","ピョン"],["🐼","パンパン"],["🦊","コンタ"],
@@ -329,11 +1808,19 @@ const NAKAMA = [
 ];
 const STEPS_PER_FRIEND = 10;
 const Q_PER_ROUND = 5;
-const MODE_NAME = { card:"たんごカード", quiz:"4たくクイズ", order:"ならべかえ", talk:"かいわ", listen:"リスニング" };
+const MODE_NAME = { card:"たんごカード", quiz:"4たくクイズ", grammar:"ぶんぽう", order:"ならべかえ", talk:"かいわ", listen:"リスニング", weak:"にがて れんしゅう" };
+const LEVELS = [
+  { id:"all", name:"ぜんぶ" }, { id:"5", name:"5きゅう" }, { id:"4", name:"4きゅう" }, { id:"idiom", name:"じゅくご" },
+];
+
+/* ---------- ことばデータを作る ---------- */
+const VOCAB = WORD_ROWS.map(r => ({ type:"word", en:r[0], ja:r[1], pos:r[2], lv:r[3], ex:r[4], exja:r[5], emoji:r[6] }))
+  .concat(IDIOM_ROWS.map(r => ({ type:"idiom", en:r[0], ja:r[1], pos:"じゅくご", lv:"idiom", ex:r[2], exja:r[3], emoji:"" })));
+GRAMMAR.forEach(g => g.type = "grammar");
 
 /* ---------- 保存 ---------- */
 const SKEY = "eiken4_v1";
-function freshState(){ return { items:{}, modes:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0 }; }
+function freshState(){ return { items:{}, modes:{}, gcat:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0, level:"all" }; }
 let S;
 try { S = Object.assign(freshState(), JSON.parse(localStorage.getItem(SKEY) || "{}")); } catch(e){ S = freshState(); }
 function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
@@ -367,11 +1854,13 @@ function updateStreak(){
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-const WORDS = DATA.filter(d => d.type === "word");
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 function keyOf(d){
   switch(d.type){
     case "word": return "w:" + d.en;
+    case "idiom": return "i:" + d.en;
     case "choice": return "c:" + d.q;
+    case "grammar": return "g:" + d.q;
     case "order": return "o:" + d.answer;
     case "talk": return "t:" + d.lines.join("/");
     case "listen": return "l:" + d.say;
@@ -379,14 +1868,22 @@ function keyOf(d){
 }
 function labelOf(d){
   switch(d.type){
-    case "word": return d.en + "（" + d.ja + "）";
-    case "choice": return d.q.replace("( )", "( " + d.choices[d.answer] + " )");
+    case "word": case "idiom": return d.en + "（" + d.ja + "）";
+    case "choice": case "grammar": return d.q.replace("( )", "( " + d.choices[d.answer] + " )");
     case "order": return d.answer;
     case "talk": return d.lines.join(" ") + " → " + d.choices[d.answer];
     case "listen": return d.say;
   }
 }
-const LABEL = {}; DATA.forEach(d => LABEL[keyOf(d)] = labelOf(d));
+const BYKEY = {};
+VOCAB.concat(DATA, GRAMMAR).forEach(d => BYKEY[keyOf(d)] = d);
+function lvName(lv){ return lv === "idiom" ? "じゅくご" : lv + "きゅう"; }
+function levelPool(){
+  const lv = S.level;
+  if (lv === "5" || lv === "4") return VOCAB.filter(v => v.type === "word" && v.lv === lv);
+  if (lv === "idiom") return VOCAB.filter(v => v.type === "idiom");
+  return VOCAB;
+}
 
 /* ---------- 音 ---------- */
 let AC = null;
@@ -416,7 +1913,7 @@ if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged =
 function say(text){
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/^[AB]:\s*/, ""));
+  const u = new SpeechSynthesisUtterance(text.replace(/^[AB]:\s*/, "").replace(/[~〜]/g, "").replace(/—/g, ","));
   u.lang = "en-US"; u.rate = 0.8; if (enVoice) u.voice = enVoice;
   speechSynthesis.speak(u);
 }
@@ -441,6 +1938,9 @@ function show(id){
   window.scrollTo(0,0);
 }
 function friendCount(){ return Math.min(NAKAMA.length, Math.floor(S.steps / STEPS_PER_FRIEND)); }
+function weakList(){
+  return VOCAB.filter(v => { const st = S.items[keyOf(v)]; return st && st.w > 0 && st.box < 3; });
+}
 
 function renderHome(){
   $("streakV").textContent = shownStreak();
@@ -460,126 +1960,173 @@ function renderHome(){
   $("map").innerHTML = h;
   const left = STEPS_PER_FRIEND - pos;
   $("mapTxt").textContent = nextF ? `あと ${left} マスで あたらしい なかまが くるよ！` : "なかまが ぜんいん そろったよ！すごい！";
+  const cnt = { all:VOCAB.length, "5":0, "4":0, idiom:0 };
+  VOCAB.forEach(v => cnt[v.lv]++);
+  $("lvChips").innerHTML = LEVELS.map(l => `<button class="chip${S.level===l.id?" on":""}" data-lv="${l.id}">${l.name}<small>${cnt[l.id]}こ</small></button>`).join("");
+  $("lvChips").querySelectorAll(".chip").forEach(b => b.onclick = () => { sfx.tap(); S.level = b.dataset.lv; save(); renderHome(); });
+  const wn = weakList().length;
+  $("weakN").textContent = wn ? `（${wn}こ）` : "";
 }
 
-/* ---------- 出す問題をえらぶ（かんたんな間隔反復）---------- */
+/* ---------- 出す問題をえらぶ（間隔反復）---------- */
+// まちがえた ことば は「今日もう一度」→ 正かいしたら 1日後 → 2日後 → 4日後 … と出る。
 function score(key){
   const st = S.items[key], t = dayNum();
   let s;
-  if (!st) s = 50;                                   // まだ出ていない
-  else if (st.due <= t) s = 100 + st.w*5 - st.box*10; // ふく習の日が来た（まちがえたものが先）
+  if (!st) s = 50;                                    // まだ出ていない
+  else if (st.due <= t) s = 100 + st.w*8 - st.box*10; // ふく習の日が来た（まちがえた回数が多いほど先）
   else s = 10 - st.box*2;                             // まだふく習の日じゃない
   return s + Math.random()*30;
 }
 function pick(cands, n){
   return cands.map(c => [score(c.key), c]).sort((a,b) => b[0]-a[0]).slice(0,n).map(x => x[1]);
 }
-function wordQ(w, kind){ return { key:keyOf(w), kind, d:w }; }
-function buildRound(mode){
+const vq = (v, kind) => ({ key:keyOf(v), kind, d:v });
+const dq = (d, kind) => ({ key:keyOf(d), kind, d });
+function listenPool(){
+  const ok = v => v.emoji && !LISTEN_NG.includes(v.emoji);
+  let p = levelPool().filter(ok);
+  if (p.length < 8) p = VOCAB.filter(ok);
+  return p;
+}
+function buildRound(mode, cat){
   let cands = [];
-  if (mode === "card") cands = WORDS.map(w => wordQ(w, "card"));
-  if (mode === "quiz") cands = WORDS.map(w => wordQ(w, Math.random() < .5 ? "en2ja" : "ja2en"))
-                                 .concat(DATA.filter(d => d.type === "choice").map(d => ({ key:keyOf(d), kind:"choice", d })));
-  if (mode === "order") cands = DATA.filter(d => d.type === "order").map(d => ({ key:keyOf(d), kind:"order", d }));
-  if (mode === "talk") cands = DATA.filter(d => d.type === "talk").map(d => ({ key:keyOf(d), kind:"talk", d }));
-  if (mode === "listen") cands = WORDS.map(w => wordQ(w, "lword"))
-                                 .concat(DATA.filter(d => d.type === "listen").map(d => ({ key:keyOf(d), kind:"lsent", d })));
+  if (mode === "card") cands = levelPool().map(v => vq(v, "card"));
+  if (mode === "quiz") {
+    cands = levelPool().map(v => vq(v, Math.random() < .6 ? "en2ja" : "ja2en"));
+    if (S.level === "all") cands = cands.concat(DATA.filter(d => d.type === "choice").map(d => dq(d, "choice")));
+  }
+  if (mode === "weak") cands = weakList().map(v => vq(v, Math.random() < .6 ? "en2ja" : "ja2en"));
+  if (mode === "grammar") cands = GRAMMAR.filter(g => !cat || g.cat === cat).map(g => dq(g, "grammar"));
+  if (mode === "order") cands = DATA.filter(d => d.type === "order").map(d => dq(d, "order"));
+  if (mode === "talk") cands = DATA.filter(d => d.type === "talk").map(d => dq(d, "talk"));
+  if (mode === "listen") cands = listenPool().map(v => vq(v, "lword"))
+                                 .concat(DATA.filter(d => d.type === "listen").map(d => dq(d, "lsent")));
   return shuffle(pick(cands, Q_PER_ROUND));
 }
-function record(key, mode, ok){
+function record(q, mode, ok){
   const t = dayNum(), INT = [0,1,2,4,7,14];
-  const st = S.items[key] || (S.items[key] = { c:0, w:0, box:0, due:t });
+  const st = S.items[q.key] || (S.items[q.key] = { c:0, w:0, box:0, due:t });
   if (ok){ st.c++; st.box = Math.min(st.box + 1, 5); st.due = t + INT[st.box]; }
-  else   { st.w++; st.box = 0; st.due = t + 1; } // つぎの日にもう一度
+  else   { st.w++; st.box = 0; st.due = t; } // まちがえたら 今日のうちに もう一度
   const m = S.modes[mode] || (S.modes[mode] = { c:0, w:0 });
   ok ? m.c++ : m.w++;
+  if (q.d.type === "grammar"){ const g = S.gcat[q.d.cat] || (S.gcat[q.d.cat] = { c:0, w:0 }); ok ? g.c++ : g.w++; }
   S.total++;
   save();
 }
 
 /* ---------- 1回ぶん（ラウンド）---------- */
 let R = null;
-function startRound(mode){
+function startRound(mode, cat){
   ac();
-  const queue = buildRound(mode);
-  if (!queue.length) return;
-  R = { mode, queue, i:0, ok:0, first:Q_PER_ROUND, again:new Set(), answered:false };
+  const queue = buildRound(mode, cat);
+  if (!queue.length){ toast(mode === "weak" ? "にがては まだないよ！ ほかの モードで れんしゅうしよう" : "問題が ないよ"); return; }
+  R = { mode, cat, queue, i:0, ok:0, again:new Set(), answered:false };
   show("play");
   renderQ();
+}
+function distractors(d, n, field){
+  // 同じしゅるい（たんご は同じ品詞）から、いみ も 英語 もちがう ものを えらぶ
+  const same = VOCAB.filter(v => v !== d && v.type === d.type && v.ja !== d.ja && v.en.toLowerCase() !== d.en.toLowerCase());
+  let pool = d.type === "word" ? same.filter(v => v.pos === d.pos) : same;
+  if (pool.length < n) pool = same;
+  const out = [], seen = new Set([d[field]]);
+  for (const v of shuffle(pool)){ if (!seen.has(v[field])){ seen.add(v[field]); out.push(v); } if (out.length >= n) break; }
+  return out;
+}
+function exHtml(d){
+  return d.ex ? `<div class="ex"><b>${esc(d.ex)}</b><br>${esc(d.exja)}</div>` : "";
 }
 function renderQ(){
   const q = R.queue[R.i];
   R.answered = false;
-  $("qhead").textContent = `${MODE_NAME[R.mode]}　${R.i + 1} / ${R.queue.length}`;
+  const title = R.mode === "grammar" && R.cat ? GCATS.find(c => c.id === R.cat).name : MODE_NAME[R.mode];
+  $("qhead").textContent = `${title}　${R.i + 1} / ${R.queue.length}`;
   $("barI").style.width = (R.i / R.queue.length * 100) + "%";
   $("fbarea").innerHTML = "";
   const A = $("qarea");
   const d = q.d;
 
   if (q.kind === "card"){
+    const top = d.emoji ? `<div class="qemo">${esc(d.emoji)}</div>` : `<div class="pos">${esc(d.pos)}</div>`;
     A.innerHTML = `
       <div class="flip" id="flip"><div class="flipin">
-        <div class="face"><div class="qemo">${esc(d.emoji)}</div><div class="qen">${esc(d.en)}</div><div class="tap">タップでうらがえす</div></div>
-        <div class="face b"><div class="qemo">${esc(d.emoji)}</div><div class="qja">${esc(d.ja)}</div><div class="qsub">${esc(d.en)}</div></div>
+        <div class="face">${top}<div class="qen">${esc(d.en)}</div><div class="lvb">${lvName(d.lv)}</div><div class="tap">タップで うらがえす</div></div>
+        <div class="face b"><div class="qja${d.ja.length > 12 ? " sm" : ""}">${esc(d.ja)}</div><div class="qsub">${esc(d.en)}</div>${exHtml(d)}</div>
       </div></div>
-      <div style="text-align:center"><button class="spk" id="spk">🔊</button></div>
+      <div style="text-align:center"><button class="spk" id="spk" aria-label="ことばを聞く">🔊</button> <button class="spk" id="spkEx" aria-label="れいぶんを聞く">💬</button></div>
       <div class="row2" id="cardBtns" style="visibility:hidden;margin-top:10px">
         <button class="big m3" id="cOk">⭕ おぼえた</button>
         <button class="big m4" id="cNg">🔺 まだ</button>
       </div>`;
     $("flip").onclick = () => { sfx.tap(); $("flip").classList.toggle("back"); $("cardBtns").style.visibility = "visible"; };
     $("spk").onclick = () => say(d.en);
-    $("cOk").onclick = () => answer(true, null, "おぼえたね！", "");
-    $("cNg").onclick = () => answer(false, null, "だいじょうぶ！", "あとで もう1回 出すね。");
+    $("spkEx").onclick = () => say(d.ex);
+    $("cOk").onclick = () => answer(true, "おぼえたね！", "");
+    $("cNg").onclick = () => answer(false, "だいじょうぶ！", "まだの ことばは このあと もう1回 出すよ。");
     say(d.en);
     return;
   }
 
   if (q.kind === "en2ja" || q.kind === "ja2en" || q.kind === "lword"){
-    const opts = shuffle([d].concat(shuffle(WORDS.filter(w => w !== d && w.ja !== d.ja && w.en !== d.en)).slice(0,3)));
-    const correct = opts.indexOf(d);
-    let head, btn;
-    if (q.kind === "en2ja"){
-      head = `<div class="qen">${esc(d.en)}</div><button class="spk" id="spk">🔊</button><div class="qsub">いみは どれ？</div>`;
-      btn = w => `<span class="e">${esc(w.emoji)}</span>${esc(w.ja)}`;
-    } else if (q.kind === "ja2en"){
-      head = `<div class="qemo">${esc(d.emoji)}</div><div class="qja">${esc(d.ja)}</div><div class="qsub">えい語で どれ？</div>`;
-      btn = w => esc(w.en);
-    } else {
-      head = `<button class="spk huge" id="spk">🔊</button><div class="qsub">きこえた ことばは どれ？</div>`;
+    let opts, btn, head;
+    if (q.kind === "lword"){
+      const pool = listenPool().filter(v => v !== d && v.emoji !== d.emoji);
+      const out = [], seen = new Set([d.emoji]);
+      for (const v of shuffle(pool)){ if (!seen.has(v.emoji)){ seen.add(v.emoji); out.push(v); } if (out.length >= 3) break; }
+      opts = shuffle([d].concat(out));
+      head = `<button class="spk huge" id="spk" aria-label="もう一度聞く">🔊</button><div class="qsub">きこえた ことばは どれ？</div>`;
       btn = w => `<span class="e">${esc(w.emoji)}</span><span class="s">${esc(w.ja)}</span>`;
+    } else {
+      const field = q.kind === "en2ja" ? "ja" : "en";
+      opts = shuffle([d].concat(distractors(d, 3, field)));
+      if (q.kind === "en2ja"){
+        head = `<div class="qen">${esc(d.en)}</div><div class="lvb">${lvName(d.lv)}</div><br><button class="spk" id="spk" aria-label="聞く">🔊</button><div class="qsub">いみは どれ？</div>`;
+        btn = w => esc(w.ja);
+      } else {
+        head = `${d.emoji ? `<div class="qemo">${esc(d.emoji)}</div>` : ""}<div class="qja">${esc(d.ja)}</div><div class="lvb">${lvName(d.lv)}</div><div class="qsub">えい語で どれ？</div>`;
+        btn = w => esc(w.en);
+      }
     }
-    A.innerHTML = `<div class="card qmain">${head}</div><div class="chs">${opts.map((w,i)=>`<button class="big ch" data-i="${i}">${btn(w)}</button>`).join("")}</div>`;
+    const correct = opts.indexOf(d);
+    const small = opts.some(w => (q.kind === "ja2en" ? w.en : w.ja).length > 10) ? " small" : "";
+    A.innerHTML = `<div class="card qmain">${head}</div><div class="chs${small && q.kind !== "lword" ? " one" : ""}">${opts.map((w,i)=>`<button class="big ch${small}" data-i="${i}">${btn(w)}</button>`).join("")}</div>`;
     if ($("spk")) $("spk").onclick = () => say(d.en);
     if (q.kind !== "ja2en") say(d.en);
-    bindChoices(correct, i => i === correct,
-      () => ["せいかい！", `${d.en} ＝ ${d.ja}`, d.en],
-      () => ["おしい！", `こたえは「${d.en}」＝「${d.ja}」だよ。あとで もう1回 出すね。`, d.en]);
+    const exB = d.ex ? `<br><span class="tip">${esc(d.ex)}<br>${esc(d.exja)}</span> <button class="spk" data-ex="1" aria-label="れいぶんを聞く">💬</button>` : "";
+    bindChoices(correct,
+      () => ["せいかい！", `${esc(d.en)} ＝ ${esc(d.ja)}${exB}`, d.en],
+      () => ["おしい！", `こたえは「${esc(d.en)}」＝「${esc(d.ja)}」だよ。${exB}<br>この ことばは あとで もう1回 出すね。`, d.en], d.ex);
     return;
   }
 
-  if (q.kind === "choice"){
+  if (q.kind === "choice" || q.kind === "grammar"){
     const order = shuffle(d.choices.map((c,i)=>i));
     const correct = order.indexOf(d.answer);
     const sent = esc(d.q).replace("( )", '<span class="blank">　</span>');
     const full = d.q.replace("( )", d.choices[d.answer]);
-    A.innerHTML = `<div class="card qmain"><div class="qsent">${sent}</div><div class="qsub">${esc(d.ja)}</div></div>
-      <div class="chs">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${esc(d.choices[oi])}</button>`).join("")}</div>`;
-    bindChoices(correct, i => i === correct,
-      () => ["せいかい！", full, full],
-      () => ["おしい！", `こたえは「${d.choices[d.answer]}」だよ。<br>${esc(full)}<br>あとで もう1回 出すね。`, full]);
+    const isG = q.kind === "grammar";
+    const hint = isG ? `<button class="hint" id="hintB">💡 ヒント（日本語）</button><div class="hintx" id="hintX">${esc(d.ja)}</div>` : `<div class="qsub">${esc(d.ja)}</div>`;
+    A.innerHTML = `<div class="card qmain"><div class="qsent">${sent}</div>${hint}</div>
+      <div class="chs${isG ? " one" : ""}">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${isG ? `<span class="no">(${i+1})</span>` : ""}${esc(d.choices[oi])}</button>`).join("")}</div>`;
+    if (isG) $("hintB").onclick = () => $("hintX").classList.toggle("on");
+    const tip = d.tip ? `<br><span class="tip">💡 ${esc(d.tip)}</span>` : "";
+    bindChoices(correct,
+      () => ["せいかい！", `${esc(full)}<br>${esc(d.ja)}${tip}`, full],
+      () => ["おしい！", `こたえは「${esc(d.choices[d.answer])}」だよ。<br>${esc(full)}<br>${esc(d.ja)}${tip}<br>あとで もう1回 出すね。`, full]);
     return;
   }
 
   if (q.kind === "talk"){
     const order = shuffle(d.choices.map((c,i)=>i));
     const correct = order.indexOf(d.answer);
-    A.innerHTML = `<div class="card">${d.lines.map((l,k)=>`<div class="bubble"><span class="who">${k%2?"🧑":"👧"}</span><span>${esc(l.replace(/^[AB]:\s*/,""))}</span><button class="spk" data-say="${k}">🔊</button></div>`).join("")}
+    A.innerHTML = `<div class="card">${d.lines.map((l,k)=>`<div class="bubble"><span class="who">${k%2?"🧑":"👧"}</span><span>${esc(l.replace(/^[AB]:\s*/,""))}</span><button class="spk" data-say="${k}" aria-label="聞く">🔊</button></div>`).join("")}
       <div class="qsub" style="text-align:center">🧑 なんて こたえる？</div></div>
       <div class="chs one">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${esc(d.choices[oi])}</button>`).join("")}</div>`;
     A.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(d.lines[+b.dataset.say]));
     say(d.lines[d.lines.length - 1]);
-    bindChoices(correct, i => i === correct,
+    bindChoices(correct,
       () => ["せいかい！", esc(d.ja), d.choices[d.answer]],
       () => ["おしい！", `こたえは「${esc(d.choices[d.answer])}」だよ。<br>${esc(d.ja)}<br>あとで もう1回 出すね。`, d.choices[d.answer]]);
     return;
@@ -588,11 +2135,11 @@ function renderQ(){
   if (q.kind === "lsent"){
     const order = shuffle(d.choices.map((c,i)=>i));
     const correct = order.indexOf(d.answer);
-    A.innerHTML = `<div class="card qmain"><button class="spk huge" id="spk">🔊</button><div class="qja" style="font-size:22px;margin-top:8px">${esc(d.q)}</div></div>
+    A.innerHTML = `<div class="card qmain"><button class="spk huge" id="spk" aria-label="もう一度聞く">🔊</button><div class="qja" style="font-size:22px;margin-top:8px">${esc(d.q)}</div></div>
       <div class="chs">${order.map((oi,i)=>`<button class="big ch" data-i="${i}"><span class="e">${esc(d.choices[oi][0])}</span><span class="s">${esc(d.choices[oi][1])}</span></button>`).join("")}</div>`;
     $("spk").onclick = () => say(d.say);
     say(d.say);
-    bindChoices(correct, i => i === correct,
+    bindChoices(correct,
       () => ["せいかい！", esc(d.say), d.say],
       () => ["おしい！", `こたえは「${esc(d.choices[d.answer][1])}」だよ。<br>${esc(d.say)}<br>あとで もう1回 出すね。`, d.say]);
     return;
@@ -617,8 +2164,8 @@ function renderQ(){
         if (chosen.length === pool.length){
           const ok = chosen.map(c=>c.w).join(" ") === target;
           $("slots").classList.add(ok ? "okb" : "ngb");
-          ok ? answer(true, null, "せいかい！", esc(d.answer), d.answer)
-             : answer(false, null, "おしい！", `こたえは<br><b>${esc(d.answer)}</b><br>だよ。あとで もう1回 出すね。`, d.answer);
+          ok ? answer(true, "せいかい！", esc(d.answer), d.answer)
+             : answer(false, "おしい！", `こたえは<br><b>${esc(d.answer)}</b><br>だよ。あとで もう1回 出すね。`, d.answer);
         }
       });
     };
@@ -627,23 +2174,25 @@ function renderQ(){
     return;
   }
 }
-function bindChoices(correct, isOk, okFb, ngFb){
+function bindChoices(correct, okFb, ngFb, exText){
   const bs = $("qarea").querySelectorAll(".ch");
   bs.forEach(b => b.onclick = () => {
     if (R.answered) return;
-    const i = +b.dataset.i, ok = isOk(i);
+    const ok = +b.dataset.i === correct;
     bs.forEach(x => x.disabled = true);
     bs[correct].classList.add("ok");
     if (!ok) b.classList.add("ng");
     const [t, dsc, speak] = ok ? okFb() : ngFb();
-    answer(ok, null, t, dsc, speak);
+    answer(ok, t, dsc, speak);
+    const exb = $("fbarea").querySelector("[data-ex]");
+    if (exb && exText) exb.onclick = () => say(exText);
   });
 }
-function answer(ok, _unused, title, desc, speak){
+function answer(ok, title, desc, speak){
   if (R.answered) return;
   R.answered = true;
   const q = R.queue[R.i];
-  record(q.key, R.mode, ok);
+  record(q, R.mode, ok);
   if (ok){ sfx.ok(); confetti(24); R.ok++; }
   else {
     sfx.ng();
@@ -679,6 +2228,19 @@ function finishRound(){
   sfx.fanfare(); confetti(60);
 }
 
+/* ---------- ぶんぽう メニュー ---------- */
+function gStat(cat){ const s = S.gcat[cat] || { c:0, w:0 }; return s; }
+function renderGMenu(){
+  const all = GRAMMAR.length;
+  const rows = [{ id:"", icon:"🎲", name:"ぜんぶ まぜる", sub:`ぜんぶで ${all}もん` }].concat(GCATS.map(c => ({ ...c, sub:`${c.sub}（${GRAMMAR.filter(g=>g.cat===c.id).length}もん）` })));
+  $("gList").innerHTML = rows.map(c => {
+    const s = c.id ? gStat(c.id) : null, n = s ? s.c + s.w : 0;
+    const p = n ? `⭕ ${Math.round(s.c / n * 100)}%` : "";
+    return `<button class="big gb" data-cat="${c.id}"><span class="gi">${c.icon}</span><span class="gt">${esc(c.name)}<small>${esc(c.sub)}</small></span><span class="gp">${p}</span></button>`;
+  }).join("");
+  $("gList").querySelectorAll(".gb").forEach(b => b.onclick = () => startRound("grammar", b.dataset.cat || null));
+}
+
 /* ---------- ずかん ---------- */
 function renderZukan(){
   const n = friendCount();
@@ -698,24 +2260,31 @@ function openParent(){
   $("gate").style.display = "block"; $("pbody").style.display = "none";
   show("parent");
 }
+function rateRow(name, s){
+  s = s || { c:0, w:0 };
+  const n = s.c + s.w, p = n ? Math.round(s.c / n * 100) : 0;
+  return `<div class="pr" style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(name)}</span><b>${n ? p + "%" : "—"}<span class="note">（${n}問）</span></b></div><div class="pbar"><i style="width:${p}%"></i></div></div>`;
+}
 function renderParent(){
-  const modes = Object.keys(MODE_NAME).map(m => {
-    const s = S.modes[m] || { c:0, w:0 }, n = s.c + s.w, p = n ? Math.round(s.c / n * 100) : 0;
-    return `<div class="pr" style="display:block"><div style="display:flex;justify-content:space-between"><span>${MODE_NAME[m]}</span><b>${n ? p + "%" : "—"}<span class="note">（${n}問）</span></b></div><div class="pbar"><i style="width:${p}%"></i></div></div>`;
-  }).join("");
-  const weak = Object.entries(S.items).filter(([k,v]) => v.w > 0 && LABEL[k])
+  const modes = Object.keys(MODE_NAME).map(m => rateRow(MODE_NAME[m], S.modes[m])).join("");
+  const gcats = GCATS.map(c => rateRow(c.sub, S.gcat[c.id])).join("");
+  const weak = Object.entries(S.items).filter(([k,v]) => v.w > 0 && BYKEY[k])
     .sort((a,b) => (b[1].w - b[1].c*.5) - (a[1].w - a[1].c*.5)).slice(0,10);
-  const weakH = weak.length ? weak.map(([k,v],i)=>`<div class="pr"><span>${i+1}. ${esc(LABEL[k])}</span><span class="note" style="white-space:nowrap;margin-left:6px">×${v.w} ⭕${v.c}</span></div>`).join("")
+  const weakH = weak.length ? weak.map(([k,v],i)=>`<div class="pr"><span>${i+1}. ${esc(labelOf(BYKEY[k]))}</span><span class="note" style="white-space:nowrap;margin-left:6px">×${v.w} ⭕${v.c}</span></div>`).join("")
     : `<div class="note">まだ まちがえた問題は ありません。</div>`;
+  const seenW = VOCAB.filter(v => S.items[keyOf(v)]).length, doneW = VOCAB.filter(v => { const s = S.items[keyOf(v)]; return s && s.box >= 2; }).length;
   $("pbody").innerHTML = `
     <div class="card"><div class="pt">📊 学習のようす</div>
       <div class="pr"><span>学習した日数</span><b>${S.dates.length} 日</b></div>
       <div class="pr"><span>いまの れんぞく日数</span><b>${shownStreak()} 日</b></div>
       <div class="pr"><span>とき終わった回数（マス）</span><b>${S.steps} 回</b></div>
       <div class="pr"><span>答えた問題の数</span><b>${S.total} 問</b></div>
+      <div class="pr"><span>出てきた ことば／ほぼ おぼえた</span><b>${seenW}／${doneW}（全${VOCAB.length}）</b></div>
+      <div class="pr"><span>にがて れんしゅう 中の ことば</span><b>${weakList().length} こ</b></div>
       <div class="pr"><span>なかま</span><b>${friendCount()} / ${NAKAMA.length}</b></div>
     </div>
     <div class="card"><div class="pt">✅ モードべつ せいかいの わりあい</div>${modes}</div>
+    <div class="card"><div class="pt">📐 ぶんぽう べつ せいかいの わりあい</div>${gcats}</div>
     <div class="card"><div class="pt">🌱 苦手な問題 トップ10</div>${weakH}</div>
     <div class="card"><div class="pt">🗑️ データ</div>
       <div class="note">この きかいの ブラウザに 保存しています。リセットすると もとに もどせません。</div>
@@ -726,8 +2295,12 @@ function renderParent(){
 }
 
 /* ---------- イベント ---------- */
-document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => startRound(b.dataset.mode));
-$("againBtn").onclick = () => startRound(R.mode);
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  if (b.dataset.mode === "grammar"){ renderGMenu(); show("gmenu"); return; }
+  startRound(b.dataset.mode);
+});
+$("weakBtn").onclick = () => startRound("weak");
+$("againBtn").onclick = () => startRound(R.mode, R.cat);
 $("homeBtn").onclick = () => { renderHome(); show("home"); };
 $("backBtn").onclick = () => { renderHome(); show("home"); };
 $("zukanBtn").onclick = () => { renderZukan(); show("zukan"); };
