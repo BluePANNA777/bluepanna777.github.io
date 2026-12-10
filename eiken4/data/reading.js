@@ -1,5 +1,5 @@
 // 長文（ボスせん）のデータ。英検4級の長文の「形」（掲示・Eメール・説明文）をまねた オリジナルの文。
-// { kind:"けいじ"|"Eメール"|"おはなし", title, text:[英文の行], ja:[日本語訳の行], qs:[{ q, choices:[4つ], answer:番号, ja:"しつもんの いみ" }] }
+// { kind:"けいじ"|"Eメール"|"おはなし", title, text:[英文の行], ja:[日本語訳の行], qs:[{ q, ev:答えが書いてある行の番号, choices:[4つ], answer:番号, ja:"しつもんの いみ" }] }
 const READING = [
   {
     kind:"けいじ", title:"Green Park Summer Festival",
@@ -22,9 +22,9 @@ const READING = [
       "雨の ときは、7月21日 日曜日に なります。",
     ],
     qs:[
-      { q:"What time will the fireworks start?", choices:["At 4 p.m.","At 7:30 p.m.","At 8 p.m.","At 10 p.m."], answer:1, ja:"花火は 何時に はじまる？" },
-      { q:"What will happen if it rains on Saturday?", choices:["There will be no music.","The festival will be on Sunday.","Everyone can get ice cream.","The festival will start at 8 p.m."], answer:1, ja:"土曜日に 雨が ふったら どうなる？" },
-      { q:"Who can get a free ice cream?", choices:["Everyone.","Children under 10.","People who sing.","People at the lake."], answer:1, ja:"だれが アイスクリームを ただで もらえる？" },
+      { q:"What time will the fireworks start?", ev:5, choices:["At 4 p.m.","At 7:30 p.m.","At 8 p.m.","At 10 p.m."], answer:1, ja:"花火は 何時に はじまる？" },
+      { q:"What will happen if it rains on Saturday?", ev:6, choices:["There will be no music.","The festival will be on Sunday.","Everyone can get ice cream.","The festival will start at 8 p.m."], answer:1, ja:"土曜日に 雨が ふったら どうなる？" },
+      { q:"Who can get a free ice cream?", ev:4, choices:["Everyone.","Children under 10.","People who sing.","People at the lake."], answer:1, ja:"だれが アイスクリームを ただで もらえる？" },
     ],
   },
   {
@@ -46,8 +46,8 @@ const READING = [
       "8月は、月曜日が お休みです。",
     ],
     qs:[
-      { q:"When is Story Time?", choices:["Every Monday.","Every Wednesday.","Every Saturday.","Every day."], answer:1, ja:"おはなしの 時間は いつ？" },
-      { q:"How many books can you borrow?", choices:["Two.","Three.","Four.","Five."], answer:3, ja:"本は 何さつ かりられる？" },
+      { q:"When is Story Time?", ev:2, choices:["Every Monday.","Every Wednesday.","Every Saturday.","Every day."], answer:1, ja:"おはなしの 時間は いつ？" },
+      { q:"How many books can you borrow?", ev:4, choices:["Two.","Three.","Four.","Five."], answer:3, ja:"本は 何さつ かりられる？" },
     ],
   },
   {
@@ -81,9 +81,9 @@ const READING = [
       "またね、ユキより",
     ],
     qs:[
-      { q:"Where is Emma's family going next Sunday?", choices:["To a lake.","To the sea.","To a zoo.","To Yuki's house."], answer:0, ja:"エマの 家族は 今度の日曜日 どこへ 行く？" },
-      { q:"Why should Yuki bring a jacket?", choices:["It will rain.","It gets cold at night.","They will swim.","Her mother said so."], answer:1, ja:"どうして ユキは 上着を 持っていくの？" },
-      { q:"What does Yuki want to do?", choices:["Drive a car.","Cook dinner at home.","Bring her brother.","Stay at home."], answer:2, ja:"ユキは 何を したい？" },
+      { q:"Where is Emma's family going next Sunday?", ev:1, choices:["To a lake.","To the sea.","To a zoo.","To Yuki's house."], answer:0, ja:"エマの 家族は 今度の日曜日 どこへ 行く？" },
+      { q:"Why should Yuki bring a jacket?", ev:4, choices:["It will rain.","It gets cold at night.","They will swim.","Her mother said so."], answer:1, ja:"どうして ユキは 上着を 持っていくの？" },
+      { q:"What does Yuki want to do?", ev:10, choices:["Drive a car.","Cook dinner at home.","Bring her brother.","Stay at home."], answer:2, ja:"ユキは 何を したい？" },
     ],
   },
   {
@@ -107,9 +107,9 @@ const READING = [
       "トムより",
     ],
     qs:[
-      { q:"What did Tom do last Saturday?", choices:["He visited Osaka.","He played in a soccer game.","He made an apple pie.","He watched TV with Dad."], answer:1, ja:"トムは この前の 土曜日に 何を した？" },
-      { q:"How many goals did Tom's team get?", choices:["One.","Two.","Three.","Five."], answer:2, ja:"トムの チームは 何点 とった？" },
-      { q:"What does Tom want to do next month?", choices:["Eat his grandma's apple pie.","Play soccer with his coach.","Buy a new ball.","Go to school with Dad."], answer:0, ja:"トムは 来月 何を したい？" },
+      { q:"What did Tom do last Saturday?", ev:1, choices:["He visited Osaka.","He played in a soccer game.","He made an apple pie.","He watched TV with Dad."], answer:1, ja:"トムは この前の 土曜日に 何を した？" },
+      { q:"How many goals did Tom's team get?", ev:2, choices:["One.","Two.","Three.","Five."], answer:2, ja:"トムの チームは 何点 とった？" },
+      { q:"What does Tom want to do next month?", ev:5, choices:["Eat his grandma's apple pie.","Play soccer with his coach.","Buy a new ball.","Go to school with Dad."], answer:0, ja:"トムは 来月 何を したい？" },
     ],
   },
   {
@@ -133,9 +133,11 @@ const READING = [
       "今では、ミカは いつも ひもを しっかり 持っています。",
     ],
     qs:[
-      { q:"When does Mika walk Choco?", choices:["After dinner.","Every morning before school.","Only on Sundays.","At night."], answer:1, ja:"ミカは いつ チョコを さんぽさせる？" },
-      { q:"Where did Mika find Choco?", choices:["At school.","In her house.","Under a big tree.","At the station."], answer:2, ja:"ミカは どこで チョコを 見つけた？" },
-      { q:"What does Mika do now?", choices:["She runs with Choco.","She holds his leash carefully.","She goes to the pond every day.","She walks Choco at night."], answer:1, ja:"ミカは 今 どうしている？" },
+      { q:"When does Mika walk Choco?", ev:2, choices:["After dinner.","Every morning before school.","Only on Sundays.","At night."], answer:1, ja:"ミカは いつ チョコを さんぽさせる？" },
+      { q:"Where did Mika find Choco?", ev:5, choices:["At school.","In her house.","Under a big tree.","At the station."], answer:2, ja:"ミカは どこで チョコを 見つけた？" },
+      { q:"What color is Choco?", ev:1, choices:["Black.","White.","Brown.","Gray."], answer:2, ja:"チョコは 何色？" },
+      { q:"How long did Mika look for Choco?", ev:4, choices:["For ten minutes.","For an hour.","For a day.","For two hours."], answer:1, ja:"ミカは どのくらい チョコを さがした？" },
+      { q:"What does Mika do now?", ev:6, choices:["She runs with Choco.","She holds his leash carefully.","She goes to the pond every day.","She walks Choco at night."], answer:1, ja:"ミカは 今 どうしている？" },
     ],
   },
   {
@@ -157,9 +159,11 @@ const READING = [
       "さめは 海に とって とても 大切です。",
     ],
     qs:[
-      { q:"How many kinds of sharks are there?", choices:["About 50.","About 100.","More than 500.","Only one."], answer:2, ja:"さめは 何しゅるい いる？" },
-      { q:"What happens when a shark's old tooth falls out?", choices:["The shark stops eating.","A new tooth grows.","The shark swims fast.","The shark goes to the beach."], answer:1, ja:"さめの 古い 歯が ぬけると どうなる？" },
-      { q:"Which is true?", choices:["All sharks are very big.","Most sharks don't attack people.","Sharks live in rivers.","Sharks have no teeth."], answer:1, ja:"正しいのは どれ？" },
+      { q:"How many kinds of sharks are there?", ev:1, choices:["About 50.","About 100.","More than 500.","Only one."], answer:2, ja:"さめは 何しゅるい いる？" },
+      { q:"What happens when a shark's old tooth falls out?", ev:3, choices:["The shark stops eating.","A new tooth grows.","The shark swims fast.","The shark goes to the beach."], answer:1, ja:"さめの 古い 歯が ぬけると どうなる？" },
+      { q:"How long are some small sharks?", ev:2, choices:["About 2 centimeters.","About 20 centimeters.","About 2 meters.","About 20 meters."], answer:1, ja:"小さい さめは どのくらいの 長さ？" },
+      { q:"Where do sharks live?", ev:0, choices:["In the sea.","In the mountains.","In the sky.","In the desert."], answer:0, ja:"さめは どこに 住んでいる？" },
+      { q:"Which is true?", ev:4, choices:["All sharks are very big.","Most sharks don't attack people.","Sharks live in rivers.","Sharks have no teeth."], answer:1, ja:"正しいのは どれ？" },
     ],
   },
 ];
