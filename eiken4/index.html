@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v3.0</title>
+<title>えいけん4きゅう v3.1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -152,6 +152,9 @@ button{font-family:inherit}
 .mis .rw{margin-left:auto;font-size:13px;color:#d06a00;white-space:nowrap}
 .mis.done{color:#aaa;text-decoration:line-through}
 .battle{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#2b2d6e,#5b3fa8);border-radius:20px;padding:10px 12px;margin-bottom:10px;color:#fff;position:relative;overflow:hidden}
+#battle{position:sticky;top:0;z-index:5}
+.battle.mini{padding:6px 10px}.battle.mini .bemo{font-size:34px}
+.passage{position:relative}
 .bside{text-align:center;min-width:84px}
 .bemo{font-size:52px;line-height:1.1;display:inline-block;transition:transform .15s}
 .bname{font-size:12px;font-weight:800;opacity:.9}
@@ -191,7 +194,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v3.0</div>
+    <div class="ver" id="ver">v3.1</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -2088,8 +2091,8 @@ const NAKAMA = [
 // なかまが来るマス：3, 8, 15, 25, 35 …（はじめは 早く来る）
 function friendAt(i){ return i === 0 ? 3 : i === 1 ? 8 : 15 + 10*(i-2); }
 const DAILY_GOAL = 3;
-// ヒーロー（なかま）が来る🏆：20, 60, 100, 140 …
-function heroAt(i){ return 20 + 40*i; }
+// ヒーロー（なかま）が来る🏆：20, 60, 110, 170, 240 …（だんだん 間が ひろがる）
+function heroAt(i){ return 20 + 30*i + 5*i*(i+1); }
 // モンスター（オリジナル。ヒーローの絵文字とは かぶらないもの）
 const MONSTERS = {
   quiz:   [["👾","モジモジン"],["🦠","ツブツブン"],["🌵","トゲトゲン"]],
@@ -2133,7 +2136,8 @@ try { RAW = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch(e){}
 S = Object.assign(freshState(), RAW);
 if (RAW.steps != null && RAW.trophies == null){ // v2 からの ひきつぎ：マス×10 を🏆に、なかまは そのまま ヒーローに
   let n = 0; while (n < NAKAMA.length && friendAt(n) <= RAW.steps) n++;
-  S.trophies = Math.round(RAW.steps * 10); S.heroes = n;
+  S.heroes = n;
+  S.trophies = Math.max(n ? heroAt(n - 1) : 0, Math.min(Math.round(RAW.steps * 10), heroAt(n) - 5));
 }
 function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
 save();
@@ -2290,7 +2294,7 @@ function renderHome(){
   $("roadI").style.width = allDone ? "100%" : Math.min(100, (S.trophies - prev) / (next - prev) * 100) + "%";
   $("roadNext").textContent = allDone ? "👑" : NAKAMA[fc][0];
   $("roadNext").classList.toggle("lock", !allDone);
-  $("roadTxt").textContent = allDone ? "ヒーローが ぜんいん そろったよ！すごい！" : `あと 🏆${next - S.trophies} で あたらしい ヒーローが くるよ！`;
+  $("roadTxt").textContent = allDone ? "ヒーローが ぜんいん そろったよ！すごい！" : `あと 🏆${next - S.trophies} で あたらしい ヒーローが くるよ！` + ((S.wins || {}).boss ? `　👑×${S.wins.boss}` : "");
   const ms = todayMis();
   $("misList").innerHTML = ms.ids.map(id => { const m = MISSIONS.find(x => x.id === id), d = ms.done.includes(id);
     return `<div class="mis${d ? " done" : ""}"><span class="ck">${d ? "✅" : "⬜"}</span>${esc(m.t)}<span class="rw">🏆+${MIS_REWARD}</span></div>`; }).join("");
@@ -2378,7 +2382,7 @@ function startRound(mode, cat){
   if (mode !== "card"){ // カードは「じゅんび」なので バトルなし
     const list = MONSTERS[mode], w = (S.wins || {})[mode] || 0;
     R.mon = list[w % list.length]; R.lv = Math.floor(w / list.length) + 1;
-    R.maxHp = Math.ceil(queue.length * 2 * 0.8); R.hp = R.maxHp; // 1回目の正解＝2、やりなおし＝1 ダメージ
+    R.maxHp = queue.length * 2 - 1; R.hp = R.maxHp; // 1回目の正解＝2、やりなおし・ヒント＝1。ぜんぶ正解なら さいごの問題で とどめ
   }
   show("play");
   renderBattle();
@@ -2388,19 +2392,22 @@ function startRound(mode, cat){
 function renderBattle(){
   if (!R.mon){ $("battle").innerHTML = ""; return; }
   const h = myHero(), g = R.chain % 3;
-  $("battle").innerHTML = `<div class="battle" id="bt">
+  $("battle").innerHTML = `<div class="battle${R.mode === "boss" ? " mini" : ""}" id="bt">
     <div class="bside"><span class="bemo" id="bHero">${h[0]}</span><div class="bname">${esc(h[1])}</div></div>
     <div class="bmid"><div class="vs">VS</div><div class="hp"><i id="hpI" style="width:${R.hp / R.maxHp * 100}%"></i></div>
       <div class="gauge" title="ひっさつ ゲージ">${[0,1,2].map(k => `<span class="${k < g ? "" : "off"}">⚡</span>`).join("")}</div></div>
     <div class="bside"><span class="bemo" id="bMon">${R.hp > 0 ? R.mon[0] : "💫"}</span><div class="bname">${R.hp > 0 ? esc(R.mon[1]) + " Lv." + R.lv : "たおした！"}</div></div></div>`;
 }
-function battleHit(ok, retry){
+function battleHit(ok, retry, q){
   if (!R.mon) return "";
   let note = "";
+  const weak = retry || R.hinted; // やりなおし・ヒントを見た ときは 小ダメージ
+  retry = weak;
   if (ok){
-    let dmg = retry ? 1 : 2;
-    if (!retry){ R.chain++; if (R.chain % 3 === 0){ dmg *= 2; note = "⚡ ひっさつ！ "; } } else R.chain = 0;
-    R.troph += retry ? 1 : 2;
+    const dmg = weak ? 1 : 2;
+    if (!weak){ R.chain++; if (R.chain % 3 === 0){ R.troph += 2; note = "⚡ ひっさつ！ 🏆+2 "; } } else R.chain = 0;
+    R.troph += weak ? 1 : 2;
+    if (!weak && q && (q.d.lv === "4" || q.d.lv === "idiom")){ R.troph += 1; note += "4きゅう ボーナス🏆+1 "; }
     const wasAlive = R.hp > 0;
     R.hp = Math.max(0, R.hp - dmg);
     renderBattle();
@@ -2409,6 +2416,7 @@ function battleHit(ok, retry){
     const d = document.createElement("div"); d.className = "dmg"; d.textContent = "-" + dmg; d.style.right = "40px"; d.style.top = "10px";
     $("bt").appendChild(d);
     if (note) tone(1568, .05, .3, "sawtooth", .08);
+    if (wasAlive && R.hp === 0) confetti(40);
     note += !wasAlive ? `ボーナス 🏆+${retry ? 1 : 2}` : R.hp === 0 ? `${R.mon[1]}を たおした！ 🏆+${retry ? 1 : 2}` : `🏆+${retry ? 1 : 2}`;
   } else {
     R.chain = 0; renderBattle();
@@ -2444,7 +2452,7 @@ function exHtml(d){
 }
 function renderQ(){
   const q = R.queue[R.i];
-  R.answered = false;
+  R.answered = false; R.hinted = false;
   const title = R.mode === "grammar" && R.cat ? GCATS.find(c => c.id === R.cat).name : MODE_NAME[R.mode];
   $("qhead").textContent = `${title}　${R.i + 1} / ${R.queue.length}` + (q.retry ? "　🔁 やりなおし" : "");
   $("barI").style.width = (R.i / R.queue.length * 100) + "%";
@@ -2454,19 +2462,19 @@ function renderQ(){
 
   if (q.kind === "read"){
     const p = d.p, order = shuffle(d.choices.map((c,i)=>i)), correct = order.indexOf(d.answer);
-    A.innerHTML = `<div class="card"><div class="pkind">${esc(p.kind)}</div>
-      <div class="passage" id="psg">${p.text.map((l,k) => `<div class="pl" id="pl${k}">${esc(l)}</div><div class="pj">${esc(p.ja[k] || "")}</div>`).join("")}</div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="hint" id="jaB">🇯🇵 日本語も 見る</button><button class="hint" id="readB">🔊 読んでもらう</button></div></div>
-      <div class="card qmain" style="padding:12px"><div class="qsent" style="font-size:19px">${esc(d.q)}</div>
-      <button class="hint" id="hintB">💡 ヒント（日本語）</button><div class="hintx" id="hintX">${esc(d.ja)}</div></div>
+    A.innerHTML = `<div class="card qmain" style="padding:12px"><div class="qsub">🔍 この しつもんの 答えを 文の中から さがそう</div><div class="qsent" style="font-size:19px">${esc(d.q)}</div>
+      <button class="hint" id="hintB">💡 ヒント（日本語）<small style="font-size:11px">（ダメージ1に なるよ）</small></button><div class="hintx" id="hintX">${esc(d.ja)}</div></div>
+      <div class="card"><div class="pkind">${esc(p.kind)}</div>
+      <div class="passage" id="psg" style="max-height:38vh">${p.text.map((l,k) => `<div class="pl" id="pl${k}">${esc(l)}</div><div class="pj">${esc(p.ja[k] || "")}</div>`).join("")}</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="hint" id="jaB" style="display:none">🇯🇵 日本語も 見る</button><button class="hint" id="readB">🔊 読んでもらう</button></div></div>
       <div class="chs one">${order.map((oi,i)=>`<button class="big ch small" data-i="${i}"><span class="no">(${i+1})</span>${esc(d.choices[oi])}</button>`).join("")}</div>`;
     $("jaB").onclick = () => $("psg").classList.toggle("showja");
     $("readB").onclick = () => say(p.text);
     $("hintB").onclick = () => $("hintX").classList.toggle("on");
-    const evLine = () => { const el = $("pl" + d.ev); if (el){ el.classList.add("ev"); el.scrollIntoView({ behavior:"smooth", block:"nearest" }); } };
+    const evLine = () => { $("jaB").style.display = ""; const el = $("pl" + d.ev), box = $("psg"); if (el){ el.classList.add("ev"); box.scrollTop = Math.max(0, el.offsetTop - 30); } };
     bindChoices(correct,
-      () => { evLine(); return ["せいかい！", `${esc(d.choices[d.answer])}<br><span class="tip">📖 光っている 文に 答えが あるよ</span>`, ""]; },
-      () => { evLine(); return ["おしい！", `こたえは「${esc(d.choices[d.answer])}」だよ。<br><span class="tip">📖 光っている 文を 読んでみよう</span>`, ""]; });
+      () => { evLine(); return ["せいかい！", `${esc(d.choices[d.answer])}<br><span class="tip">📖 ここに 答えが あるよ：<b>${esc(p.text[d.ev])}</b></span>`, ""]; },
+      () => { evLine(); return ["おしい！", `こたえは「${esc(d.choices[d.answer])}」だよ。<br><span class="tip">📖 ここに 答えが あるよ：<b>${esc(p.text[d.ev])}</b></span>`, ""]; });
     return;
   }
 
@@ -2529,7 +2537,7 @@ function renderQ(){
     const sent = esc(d.q).replace("( )", '<span class="blank">　</span>');
     const full = d.q.replace("( )", d.choices[d.answer]);
     const isG = q.kind === "grammar";
-    const hint = `<button class="hint" id="hintB">💡 ヒント（日本語）</button><div class="hintx" id="hintX">${esc(d.ja)}</div>`;
+    const hint = `<button class="hint" id="hintB">💡 ヒント（日本語）<small style="font-size:11px">（ダメージ1に なるよ）</small></button><div class="hintx" id="hintX">${esc(d.ja)}</div>`;
     A.innerHTML = `<div class="card qmain"><div class="qsent">${sent}</div>${hint}</div>
       <div class="chs${isG ? " one" : ""}">${order.map((oi,i)=>`<button class="big ch" data-i="${i}">${isG ? `<span class="no">(${i+1})</span>` : ""}${esc(d.choices[oi])}</button>`).join("")}</div>`;
     $("hintB").onclick = () => $("hintX").classList.toggle("on");
@@ -2622,7 +2630,7 @@ function answer(ok, title, desc, speak){
   R.answered = true;
   const q = R.queue[R.i];
   record(q, R.mode, ok);
-  if (ok){ sfx.ok(); confetti(24); q.retry ? R.retryOk++ : R.firstOk++; }
+  if (ok){ sfx.ok(); if (!R.mon) confetti(24); q.retry ? R.retryOk++ : R.firstOk++; }
   else {
     sfx.ng();
     if (!R.again.has(q.key)){ // 数問あとに もう一度（やりなおし）
@@ -2631,7 +2639,7 @@ function answer(ok, title, desc, speak){
     }
   }
   if (speak) setTimeout(() => say(speak), 350);
-  const bnote = battleHit(ok, !!q.retry);
+  const bnote = battleHit(ok, !!q.retry, q);
   const cheers = ["やったね！","すごい！","かんぺき！","その ちょうし！","天才！"];
   $("fbarea").innerHTML = `<div class="fb ${ok?"ok":"ng"}"><div class="t">${ok?"⭕ "+title+" "+cheers[Math.floor(Math.random()*cheers.length)]:"🌱 "+title}</div>${bnote ? `<div class="d" style="color:#5b3fa8">${esc(bnote)}</div>` : ""}<div class="d">${desc||""}</div></div>
     <button class="big next" id="nextBtn">${R.i + 1 < R.queue.length ? "つぎへ ▶" : "けっかを見る 🎉"}</button>`;
@@ -2641,7 +2649,7 @@ function answer(ok, title, desc, speak){
 function finishRound(){
   const card = R.mode === "card";
   const win = !!R.mon && R.hp <= 0;
-  let gained = card ? 0 : R.troph + (win ? 5 : 0) + (win && R.mode === "boss" ? 5 : 0);
+  let gained = card ? 0 : R.troph + (win ? 5 : 0) + (win && R.mode === "boss" ? 15 : 0);
   S.wins = S.wins || {}; if (win) S.wins[R.mode] = (S.wins[R.mode] || 0) + 1;
   if (R.mode === "boss"){ S.readPlays = S.readPlays || {}; const tt = R.queue[0].d.p.title; S.readPlays[tt] = (S.readPlays[tt] || 0) + 1; }
   // 今日のミッション
@@ -2656,6 +2664,7 @@ function finishRound(){
   if (goalNow) S.stamps++;
   S.trophies += gained;
   const newHeroes = unlockHeroes();
+  if (newHeroes.length) S.hero = S.heroes - 1; // 来たばかりの ヒーローが あいぼうに なる
   const usedTicket = updateStreak();
   save();
   const first = R.queue.filter(q => !q.retry).length, retryN = R.queue.length - first;
@@ -2665,7 +2674,7 @@ function finishRound(){
   let fh = gained ? `<div style="font-size:30px;font-weight:900;color:#d06a00;margin:6px 0">🏆 +${gained}</div>` : "";
   if (!card && !win) fh += `<div class="qsub">1回目で 正かいすると 大ダメージだよ。つぎは かてる！</div>`;
   misNow.forEach(m => fh += `<div class="qsub" style="color:#38b26b;font-size:15px">📋 ミッション たっせい：${esc(m.t)}（🏆+${MIS_REWARD}）</div>`);
-  newHeroes.forEach(f => fh += `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が ヒーローに なった！</b><div class="qsub">ヒーローずかんで いっしょに たたかう ヒーローに えらべるよ</div></div>`);
+  newHeroes.forEach(f => fh += `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が ヒーローに なった！</b><div class="qsub">つぎから いっしょに たたかうよ！（ヒーローずかんで かえられる）</div></div>`);
   if (goalNow) fh += `<div class="newf"><span class="e">🎖️</span><b style="font-size:20px">ミッション ぜんぶ たっせい！ スタンプ ${S.stamps}こめ</b></div>`;
   if (retryN && R.retryOk === retryN) fh += `<div class="qsub" style="color:#38b26b;font-size:16px">🔁 やりなおしは ぜんぶ できた！ すごい！</div>`;
   $("resFriend").innerHTML = fh;
@@ -2691,7 +2700,7 @@ function renderGMenu(){
 /* ---------- ずかん ---------- */
 function renderZukan(){
   const n = friendCount();
-  $("zTxt").textContent = `${n} / ${NAKAMA.length} ひき あつまったよ。タップすると いっしょに たたかう ヒーローに なるよ`;
+  $("zTxt").textContent = `${n} / ${NAKAMA.length} ひき あつまったよ。タップすると いっしょに たたかう ヒーローに なるよ` + ((S.wins || {}).boss ? `　👑 ボスメダル ×${S.wins.boss}` : "");
   $("zGrid").innerHTML = NAKAMA.map((f,i)=> i < n
     ? `<div class="zc${S.hero === i ? " pick" : ""}"><button data-h="${i}"><div class="e">${f[0]}</div><div class="n">${esc(f[1])}${S.hero === i ? "<br>⚔️ いっしょに" : ""}</div></button></div>`
     : `<div class="zc lock"><div class="e">${f[0]}</div><div class="n">🏆${heroAt(i)}</div></div>`).join("");
@@ -2751,6 +2760,8 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
 });
 $("weakBtn").onclick = () => startRound("weak");
 $("bossBtn").onclick = () => startRound("boss");
+// ヒントを 見てから 正解したら 小ダメージ（日本語だけで 答えないように）
+$("qarea").addEventListener("click", e => { if (e.target.closest("#hintB") && R && !R.answered) R.hinted = true; });
 $("againBtn").onclick = () => startRound(R.mode, R.cat);
 $("homeBtn").onclick = () => { renderHome(); show("home"); };
 $("backBtn").onclick = () => {
