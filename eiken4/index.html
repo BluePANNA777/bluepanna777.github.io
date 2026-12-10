@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v2.1</title>
+<title>えいけん4きゅう v2.2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -37,6 +37,8 @@ button{font-family:inherit}
 .sq.done{background:#ffe3a3}
 .sq.now{background:#ffd166;box-shadow:0 0 0 3px #ff9f1c inset;animation:bob 1.2s infinite}
 .sq.goal{background:#e5d4ff}
+.sq.half::after{content:"½";position:absolute;right:4px;bottom:2px;font-size:12px;font-weight:900;color:#d06a00}
+.sq.half{background:linear-gradient(90deg,#ffe3a3 50%,#ffd166 50%)}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .maptxt{text-align:center;font-size:14px;font-weight:700;color:#7a5cff}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -148,7 +150,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v2.1</div>
+    <div class="ver" id="ver">v2.2</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -1639,19 +1641,19 @@ const DATA = [
   { type:"order", ja:"あなたはピアノがひけますか。", words:["Can","you","play","the","piano"], answer:"Can you play the piano?" },
   { type:"order", ja:"今日は何曜日ですか。", words:["What","day","is","it","today"], answer:"What day is it today?" },
   { type:"order", ja:"わたしの母は先生です。", words:["My","mother","is","a","teacher"], answer:"My mother is a teacher." },
-  { type:"order", ja:"あしたは雨がふるでしょう。", words:["It","will","rain","tomorrow"], answer:"It will rain tomorrow." },
+  { type:"order", ja:"あしたは雨がふるでしょう。", words:["It","will","rain","tomorrow"], answer:"It will rain tomorrow.", alt:["Tomorrow it will rain."] },
   { type:"order", ja:"いっしょに公園へ行きましょう。", words:["Let's","go","to","the","park","together"], answer:"Let's go to the park together.", alt:["Let's go together to the park."] },
-  { type:"order", ja:"わたしはきのう、おじさんの家に行きました。", words:["I","visited","my","uncle","yesterday"], answer:"I visited my uncle yesterday." },
-  { type:"order", ja:"かれは今、本を読んでいます。", words:["He","is","reading","a","book","now"], answer:"He is reading a book now." },
+  { type:"order", ja:"わたしはきのう、おじさんの家に行きました。", words:["I","visited","my","uncle","yesterday"], answer:"I visited my uncle yesterday.", alt:["Yesterday I visited my uncle."] },
+  { type:"order", ja:"かれは今、本を読んでいます。", words:["He","is","reading","a","book","now"], answer:"He is reading a book now.", alt:["Now he is reading a book."] },
   { type:"order", ja:"これはだれのかばんですか。", words:["Whose","bag","is","this"], answer:"Whose bag is this?" },
-  { type:"order", ja:"わたしはこの夏、北海道に行くつもりです。", words:["I","am","going","to","visit","Hokkaido","this","summer"], answer:"I am going to visit Hokkaido this summer." },
+  { type:"order", ja:"わたしはこの夏、北海道に行くつもりです。", words:["I","am","going","to","visit","Hokkaido","this","summer"], answer:"I am going to visit Hokkaido this summer.", alt:["This summer I am going to visit Hokkaido."] },
   { type:"order", ja:"あなたは何時にねますか。", words:["What","time","do","you","go","to","bed"], answer:"What time do you go to bed?" },
   { type:"order", ja:"ケンはわたしよりせが高いです。", words:["Ken","is","taller","than","me"], answer:"Ken is taller than me." },
   { type:"order", ja:"写真をとってもいいですか。", words:["May","I","take","a","picture"], answer:"May I take a picture?" },
   { type:"order", ja:"わたしはえい語を勉強しなければなりません。", words:["I","have","to","study","English"], answer:"I have to study English." },
   { type:"order", ja:"まどをあけてくれますか。", words:["Can","you","open","the","window"], answer:"Can you open the window?" },
 
-  { type:"order", ja:"わたしは自転車で学校へ行きます。", words:["I","go","to","school","by","bike"], answer:"I go to school by bike." },
+  { type:"order", ja:"わたしは自転車で学校へ行きます。", words:["I","go","to","school","by","bike"], answer:"I go to school by bike.", alt:["By bike I go to school."] },
   { type:"order", ja:"あなたはどんな動物がすきですか。", words:["What","animal","do","you","like"], answer:"What animal do you like?" },
   { type:"order", ja:"わたしのいちばんすきなスポーツは野球です。", words:["My","favorite","sport","is","baseball"], answer:"My favorite sport is baseball." },
   { type:"order", ja:"きのうは とても寒かったです。", words:["It","was","very","cold","yesterday"], answer:"It was very cold yesterday.", alt:["Yesterday it was very cold."] },
@@ -1660,8 +1662,8 @@ const DATA = [
   { type:"order", ja:"あなたは何をしているのですか。", words:["What","are","you","doing"], answer:"What are you doing?" },
   { type:"order", ja:"この本は あの本より おもしろいです。", words:["This","book","is","more","interesting","than","that","one"], answer:"This book is more interesting than that one." },
   { type:"order", ja:"わたしは しょうらい 先生になりたいです。", words:["I","want","to","be","a","teacher","in","the","future"], answer:"I want to be a teacher in the future.", alt:["In the future I want to be a teacher."] },
-  { type:"order", ja:"雨がふっていたので、わたしは家にいました。", words:["I","stayed","home","because","it","was","raining"], answer:"I stayed home because it was raining." },
-  { type:"order", ja:"わたしたちは そのとき テニスをしていました。", words:["We","were","playing","tennis","then"], answer:"We were playing tennis then." },
+  { type:"order", ja:"雨がふっていたので、わたしは家にいました。", words:["I","stayed","home","because","it","was","raining"], answer:"I stayed home because it was raining.", alt:["Because it was raining I stayed home."] },
+  { type:"order", ja:"わたしたちは そのとき テニスをしていました。", words:["We","were","playing","tennis","then"], answer:"We were playing tennis then.", alt:["Then we were playing tennis."] },
   { type:"order", ja:"ここで写真をとってはいけません。", words:["You","must","not","take","pictures","here"], answer:"You must not take pictures here." },
   { type:"order", ja:"わたしは本を読むのが すきです。", words:["I","like","reading","books"], answer:"I like reading books." },
   { type:"order", ja:"駅まで どのくらい 時間がかかりますか。", words:["How","long","does","it","take","to","get","to","the","station"], answer:"How long does it take to get to the station?" },
@@ -1693,7 +1695,7 @@ const DATA = [
   { type:"talk", lines:["A: Which do you want, tea or coffee?"], choices:["Yes, I do.","It's mine.","Tea, please.","Here you are."], answer:2, ja:"A: おちゃとコーヒー、どっちがいい？ B: おちゃを おねがいします。" },
   { type:"talk", lines:["A: Excuse me. Where is the station?"], choices:["It's ten o'clock.","I'm a student.","That's too bad.","Go straight and turn left."], answer:3, ja:"A: すみません。駅は どこですか。 B: まっすぐ行って、左にまがってください。" },
   { type:"talk", lines:["A: Shall we play tennis after school?"], choices:["Sorry, I have to go home early.","I'm fine, thank you.","It's Ken's.","Last week."], answer:0, ja:"A: 学校のあと テニスをしない？ B: ごめん、早く家に帰らないといけないんだ。" },
-  { type:"talk", lines:["A: Whose umbrella is this?","B: I don't know.","A: Please ask Mr. Brown."], choices:["It's rainy.","OK, I will.","Yes, he is.","Twice."], answer:1, ja:"A: これは だれのかさ？ B: わからないよ。 A: ブラウン先生に聞いてみて。 B: わかった、そうするね。" },
+  { type:"talk", lines:["A: Whose umbrella is this?","B: I don't know.","A: Please ask Mr. Brown."], choices:["It's rainy.","OK, I will.","Yes, he is.","Twice."], answer:1, ja:"A: これは だれのかさ？ B: わからないよ。 A: ブラウンさんに聞いてみて。 B: わかった、そうするね。" },
   { type:"talk", lines:["A: Happy birthday, Lisa! This is for you."], choices:["You're welcome.","I'm sorry.","Thank you! Can I open it?","Nice to meet you."], answer:2, ja:"A: リサ、たんじょうび おめでとう！ これ、どうぞ。 B: ありがとう！ あけてもいい？" },
   { type:"talk", lines:["A: What did you do last weekend?"], choices:["I'm going to swim.","Every Sunday.","I'm fine.","I went camping with my family."], answer:3, ja:"A: この前の しゅうまつは 何をしたの？ B: 家族と キャンプに行ったよ。" },
   { type:"talk", lines:["A: Can you help me with my homework?"], choices:["Sure. What is it?","It's sunny.","No, it isn't.","At seven."], answer:0, ja:"A: しゅくだいを 手つだってくれる？ B: いいよ。どれ？" },
@@ -1717,12 +1719,12 @@ const DATA = [
   { type:"listen", say:["How did you come here?","By train."], q:"何で 来た？", choices:[["🚌","バス"],["🚲","自転車"],["🚗","車"],["🚃","電車"]], answer:3 },
   { type:"listen", say:"I bought some apples and bananas.", q:"何を 買った？", choices:[["🍎🍌","りんごと バナナ"],["🍎🍊","りんごと オレンジ"],["🍌🍇","バナナと ぶどう"],["🍓🍌","いちごと バナナ"]], answer:0 },
   { type:"listen", say:["What's the weather like in Tokyo?","It's snowing."], q:"東京の 天気は？", choices:[["☔","雨"],["⛄","雪"],["☀️","はれ"],["☁️","くもり"]], answer:1 },
-  { type:"listen", say:"Ken is the tallest in his class.", q:"クラスで いちばん せが高いのは？", choices:[["👧","ユミ"],["🧒","トム"],["👦","ケン"],["👨","先生"]], answer:2 },
+  { type:"listen", say:"Ken is taller than Tom, but Yumi is the tallest.", q:"3人の中で いちばん せが高いのは？", choices:[["👦","ケン"],["🧒","トム"],["👧","ユミ"],["🙂","3人とも 同じ"]], answer:2 },
   { type:"listen", say:["Do you want to go to the zoo or the aquarium?","The aquarium!"], q:"どこへ 行きたい？", choices:[["🦒","どうぶつ園"],["🏞️","公園"],["📚","としょかん"],["🐠","すいぞくかん"]], answer:3 },
   { type:"listen", say:"I'm going to visit my grandmother tomorrow.", q:"あした だれに 会いに行く？", choices:[["👵","おばあちゃん"],["👴","おじいちゃん"],["👩","お母さん"],["🧑‍🏫","先生"]], answer:0 },
   { type:"listen", say:"We had curry for dinner.", q:"ばんごはんは 何だった？", choices:[["🍕","ピザ"],["🍛","カレー"],["🍝","スパゲッティ"],["🍣","すし"]], answer:1 },
   { type:"listen", say:["Whose bag is this?","It's my father's."], q:"だれの かばん？", choices:[["👧","お姉さん"],["👩","お母さん"],["👨","お父さん"],["👦","お兄さん"]], answer:2 },
-  { type:"listen", say:"My birthday is in December.", q:"たんじょうびは 何月？", choices:[["🎏","5月"],["🌸","4月"],["🎃","10月"],["🎄","12月"]], answer:3 },
+  { type:"listen", say:"My birthday is in December.", q:"たんじょうびは 何月？", choices:[["🗓️","5月"],["🗓️","4月"],["🗓️","10月"],["🗓️","12月"]], answer:3 },
   { type:"listen", say:"I usually walk to school, but today I took the bus.", q:"今日は 何で 学校へ 行った？", choices:[["🚌","バス"],["🚶","歩いて"],["🚲","自転車"],["🚃","電車"]], answer:0 },
   { type:"listen", say:["What are you doing, Mike?","I'm washing the dishes."], q:"マイクは 何を している？", choices:[["🍳","りょうり"],["🍽️","おさらあらい"],["📺","テレビを見る"],["📖","本を読む"]], answer:1 },
   { type:"listen", say:"It's sunny now, but it will rain in the afternoon.", q:"午後の 天気は？", choices:[["☀️","はれ"],["⛄","雪"],["☔","雨"],["🌬️","風が強い"]], answer:2 },
@@ -1829,10 +1831,10 @@ const GRAMMAR = [
   { cat:"wantlike", q:"Would you like ( ) with us?", choices:["come","to come","coming","came"], answer:1, ja:"いっしょに来ませんか。", tip:"Would you like to 〜? で「〜しませんか」。" },
   { cat:"wantlike", q:"We started ( ) English last year.", choices:["learn","learning","learned","learns"], answer:1, ja:"わたしたちは去年、えい語を習いはじめました。", tip:"start 〜ing で「〜しはじめる」。" },
   // ---- つなぐことば ----
-  { cat:"conj", q:"I was watching TV ( ) my mother came home.", choices:["when","than","of","to"], answer:0, ja:"母が帰ってきたとき、わたしはテレビを見ていました。", tip:"when は「〜のとき」。" },
+  { cat:"conj", q:"I was watching TV ( ) my mother came home.", choices:["when","so","than","to"], answer:0, ja:"母が帰ってきたとき、わたしはテレビを見ていました。", tip:"when は「〜のとき」。" },
   { cat:"conj", q:"I can't go out ( ) I have a cold.", choices:["so","because","than","or"], answer:1, ja:"かぜをひいているので、出かけられません。", tip:"because は「〜なので」（りゆう）。" },
   { cat:"conj", q:"( ) it rains tomorrow, we will stay home.", choices:["So","If","But","Than"], answer:1, ja:"もし あした雨がふったら、家にいます。", tip:"if は「もし〜なら」。" },
-  { cat:"conj", q:"I like summer ( ) I can swim in the sea.", choices:["because","than","of","or"], answer:0, ja:"海で泳げるので、わたしは夏がすきです。", tip:"すきな りゆうを言うので because。" },
+  { cat:"conj", q:"I like summer ( ) I can swim in the sea.", choices:["because","than","but","or"], answer:0, ja:"海で泳げるので、わたしは夏がすきです。", tip:"すきな りゆうを言うので because。" },
   { cat:"conj", q:"Call me ( ) you get to the station.", choices:["when","because","but","so"], answer:0, ja:"駅に着いたら 電話してね。", tip:"when は「〜したら・〜のとき」。" },
   { cat:"conj", q:"( ) you are hungry, you can eat this bread.", choices:["If","Than","But","So"], answer:0, ja:"おなかがすいていたら、このパンを食べていいよ。", tip:"if は「もし〜なら」。" },
   { cat:"conj", q:"Why are you happy? — ( ) I got a present.", choices:["Because","If","When","So"], answer:0, ja:"どうして うれしいの？ — プレゼントをもらったからだよ。", tip:"Why（どうして）には Because で答える。" },
@@ -2023,14 +2025,15 @@ function renderHome(){
     const goal = i === len - 1;
     let cls = "sq", ic = "";
     if (i < pos) { cls += " done"; ic = "⭐"; }
-    if (i === pos) { cls += " now"; ic = "🧒"; }
+    if (i === pos) { cls += " now" + (S.steps % 1 ? " half" : ""); ic = "🧒"; }
     if (goal && i !== pos) { cls += " goal"; ic = "🎁"; }
     h += `<div class="${cls}">${ic}</div>`;
   }
   $("map").innerHTML = h;
   $("mapTxt").textContent = allDone ? "なかまが ぜんいん そろったよ！すごい！" : `あと ${leftText(next - S.steps)}で あたらしい なかまが くるよ！`;
   const tn = todayCount();
-  $("goalV").textContent = "⭐".repeat(Math.min(tn, DAILY_GOAL)) + "☆".repeat(Math.max(0, DAILY_GOAL - tn));
+  const full = Math.min(Math.floor(tn), DAILY_GOAL), hasHalf = tn < DAILY_GOAL && tn % 1 !== 0;
+  $("goalV").textContent = "⭐".repeat(full) + (hasHalf ? "✨" : "") + "☆".repeat(Math.max(0, DAILY_GOAL - full - (hasHalf ? 1 : 0)));
   $("goalL").textContent = tn >= DAILY_GOAL ? `🎖️ たっせい！ ×${S.stamps}` : `🎯 今日のめあて ${tn}/${DAILY_GOAL}`;
   const cnt = { all:VOCAB.length, "5":0, "4":0, idiom:0 };
   VOCAB.forEach(v => cnt[v.lv]++);
@@ -2074,8 +2077,11 @@ function buildRound(mode, cat){
   if (mode === "grammar") cands = GRAMMAR.filter(g => !cat || g.cat === cat).map(g => dq(g, "grammar"));
   if (mode === "order") cands = DATA.filter(d => d.type === "order").map(d => dq(d, "order"));
   if (mode === "talk") cands = DATA.filter(d => d.type === "talk").map(d => dq(d, "talk"));
-  if (mode === "listen") cands = listenPool().map(v => vq(v, "lword"))
-                                 .concat(DATA.filter(d => d.type === "listen").map(d => dq(d, "lsent")));
+  if (mode === "listen") { // 単語3問 ＋ 文・会話2問
+    const w = pick(listenPool().map(v => vq(v, "lword")), Q_PER_ROUND - 2);
+    const s = pick(DATA.filter(d => d.type === "listen").map(d => dq(d, "lsent")), 2);
+    return shuffle(w.concat(s));
+  }
   return shuffle(pick(cands, Q_PER_ROUND));
 }
 function record(q, mode, ok){ // まちがい → ラウンド中に もう一度 → 正かいしたら あした → 正かいが つづくと 1・2・4・7・14日後
@@ -2102,6 +2108,7 @@ function startRound(mode, cat){
   const queue = buildRound(mode, cat);
   if (!queue.length){ toast(mode === "weak" ? "にがては まだないよ！ ほかの モードで れんしゅうしよう" : "問題が ないよ"); return; }
   if (mode === "listen" && !("speechSynthesis" in window)){ toast("この きかいでは 音が 出せないみたい。おうちの人に きいてね"); return; }
+  if (mode === "listen" && !speechSynthesis.getVoices().length) toast("音が 出ないときは、おうちの人に 音りょうや せっていを 見てもらってね");
   R = { mode, cat, queue, i:0, firstOk:0, retryOk:0, again:new Set(), answered:false };
   show("play");
   renderQ();
@@ -2117,9 +2124,12 @@ function jaOverlap(a, b){
     return (s.length >= 2 || /[\u4e00-\u9fff]/.test(s)) && l.includes(s);
   }));
 }
+// 日本語では かぶらないが いみが にている組
+const SYN = [["test","exam"],["learn","study"],["big","large"],["small","little"],["shop","store"],["hard","difficult"],["happy","glad"],["listen","hear"],["look","see","watch"],["speak","talk","say","tell"],["start","begin"],["finish","end"],["kid","child"],["mom","mother","mum","mommy"],["dad","father","daddy"],["grandma","grandmother"],["grandpa","grandfather"],["bike","bicycle"],["plane","airplane"],["phone","telephone"],["tv","television"],["movie","cinema"],["autumn","fall"]];
+function synonym(a, b){ const x = a.en.toLowerCase(), y = b.en.toLowerCase(); return SYN.some(g => g.includes(x) && g.includes(y)); }
 function distractors(d, n, field){
   // 同じしゅるい（たんご は同じ品詞）から、いみ も 英語 もちがう ものを えらぶ
-  const same = VOCAB.filter(v => v !== d && v.type === d.type && v.ja !== d.ja && v.en.toLowerCase() !== d.en.toLowerCase() && !jaOverlap(v, d));
+  const same = VOCAB.filter(v => v !== d && v.type === d.type && v.ja !== d.ja && v.en.toLowerCase() !== d.en.toLowerCase() && !jaOverlap(v, d) && !synonym(v, d));
   let pool = d.type === "word" ? same.filter(v => v.pos === d.pos) : same;
   if (pool.length < n) pool = same;
   const out = [], seen = new Set([d[field]]);
@@ -2244,8 +2254,10 @@ function renderQ(){
     const chosen = [];
     A.innerHTML = `<div class="card qmain"><div class="qja" style="font-size:21px">${esc(d.ja)}</div><div class="qsub">えい語に ならべよう</div>
       <div class="slots" id="slots"></div></div><div class="pool" id="pool"></div>
-      <div class="row2" style="margin-top:12px"><button class="big m4" id="undo" style="font-size:16px">↩️ ひとつもどす</button><button class="big m3" id="checkB" disabled>✅ こたえあわせ</button></div>`;
-    const okList = [d.answer].concat(d.alt || []).map(s => s.replace(/[.?!]$/, "").toLowerCase()); // 大文字・小文字は くらべない
+      <div style="text-align:center;margin-top:12px"><button class="hint" id="undo">↩️ ひとつもどす</button></div>
+      <button class="big next m3" id="checkB" disabled style="margin-top:20px;background:linear-gradient(135deg,#7ed957,#38b26b)">✅ こたえあわせ</button>`;
+    const goodList = [d.answer].concat(d.alt || []);
+    const okList = goodList.map(s => s.replace(/[.?!]$/, "").toLowerCase()); // 大文字・小文字は くらべない
     const draw = () => {
       $("slots").innerHTML = chosen.map((p,k)=>`<button class="wb in" data-k="${k}">${esc(p.w)}</button>`).join("") + (end ? `<span class="punct">${esc(end)}</span>` : "");
       $("pool").innerHTML = pool.map((p,k)=>`<button class="wb${chosen.includes(p)?" used":""}" data-k="${k}">${esc(p.w)}</button>`).join("");
@@ -2258,10 +2270,11 @@ function renderQ(){
     };
     $("checkB").onclick = () => {
       if (R.answered || chosen.length !== pool.length) return;
-      const mine = chosen.map(c=>c.w).join(" "), ok = okList.includes(mine.toLowerCase());
+      const mine = chosen.map(c=>c.w).join(" "), hit = okList.indexOf(mine.toLowerCase()), ok = hit >= 0;
+      const good = ok ? goodList[hit] : d.answer;
       $("slots").classList.add(ok ? "okb" : "ngb");
       $("checkB").disabled = true;
-      ok ? answer(true, "せいかい！", esc(mine + end), mine + end)
+      ok ? answer(true, "せいかい！", esc(good), good)
          : answer(false, "おしい！", `こたえは<br><b>${esc(d.answer)}</b><br>だよ。あとで もう1回 出すね。`, d.answer);
     };
     $("undo").onclick = () => { if (R.answered || !chosen.length) return; chosen.pop(); draw(); };
@@ -2308,8 +2321,9 @@ function finishRound(){
   const half = R.mode === "card"; // カードは じこしんこくなので はんマス
   S.steps += half ? 0.5 : 1;
   if (!S.today || S.today.d !== dayNum()) S.today = { d:dayNum(), n:0 };
-  S.today.n++;
-  const goalNow = S.today.n === DAILY_GOAL;
+  const prevN = S.today.n;
+  S.today.n += half ? 0.5 : 1; // カードは めあても 0.5回
+  const goalNow = prevN < DAILY_GOAL && S.today.n >= DAILY_GOAL;
   if (goalNow) S.stamps++;
   const usedTicket = updateStreak();
   save();
@@ -2325,7 +2339,8 @@ function finishRound(){
     fh += `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が なかまに なった！</b></div>`;
   }
   if (goalNow) fh += `<div class="newf"><span class="e">🎖️</span><b style="font-size:20px">今日のめあて たっせい！ スタンプ ${S.stamps}こめ</b></div>`;
-  else if (S.today.n < DAILY_GOAL) fh += `<div class="qsub">🎯 今日のめあて あと ${DAILY_GOAL - S.today.n}回</div>`;
+  else if (S.today.n < DAILY_GOAL) fh += `<div class="qsub">🎯 今日のめあて あと ${String(DAILY_GOAL - S.today.n).replace(".5", "回と はんぶん").replace(/^(\d+)$/, "$1回")}</div>`;
+  if (retryN && R.retryOk === retryN) fh += `<div class="qsub" style="color:#38b26b;font-size:16px">🔁 やりなおしは ぜんぶ できた！ すごい！</div>`;
   $("resFriend").innerHTML = fh;
   $("resMap").textContent = after >= NAKAMA.length ? "なかまが ぜんいん そろったよ！" : `🧒 ${half ? "はんマス" : "1マス"} すすんだ！ あと ${leftText(friendAt(after) - S.steps)}で なかまが くるよ`;
   show("result");
