@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""eiken4/data/*.csv を読みこんで、eiken4/index.html の中の単語・熟語データを入れかえる。
+"""eiken4/data/*.csv と reading.js を読みこんで、eiken4/index.html の中の単語・熟語・長文データを入れかえる。
 
 使い方（リポジトリのいちばん上で）:
     python3 eiken4/tools/build_data.py
@@ -110,6 +110,12 @@ def main():
     new, n = re.subn(r"// @@VOCAB_START.*?// @@VOCAB_END", lambda m: block, html, flags=re.S)
     if n != 1:
         raise SystemExit("index.html に @@VOCAB_START / @@VOCAB_END が見つかりません")
+    # 長文（ボスせん）: data/reading.js をそのまま入れる
+    reading = (ROOT / "data" / "reading.js").read_text(encoding="utf-8").strip()
+    rblock = "// @@READING_START（tools/build_data.py が data/reading.js から自動で入れます）\n" + reading + "\n// @@READING_END"
+    new, n = re.subn(r"// @@READING_START.*?// @@READING_END", lambda m: rblock, new, flags=re.S)
+    if n != 1:
+        raise SystemExit("index.html に @@READING_START / @@READING_END が見つかりません")
     HTML.write_text(new, encoding="utf-8")
     print(f"たんご {len(words)} 語（{sum(1 for w in words if w[3]=='5')} 5級 / {sum(1 for w in words if w[3]=='4')} 4級）, "
           f"じゅくご {len(idioms)} 個, 絵文字つき {sum(1 for w in words if w[6])} 語")

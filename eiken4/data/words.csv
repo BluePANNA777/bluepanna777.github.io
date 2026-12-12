@@ -41,7 +41,7 @@ not,〜ない,ふくし,5,I do not like dogs.,わたしはいぬがすきでは�
 when,いつ、〜するとき,ふくし,5,When is your birthday?,あなたのたんじょうびはいつですか。
 so,だから、とても,せつぞくし,5,"It is cold, so I wear a coat.",さむいので、わたしはコートを着ます。
 there,そこに、あそこに,ふくし,5,There is a cat under the table.,テーブルの下にねこがいます。
-has,持っている（haveの三にんしょう）,どうし,5,He has a new bike.,かれは新しいじてんしゃを持っています。
+has,持っている（he・she などのときの have）,どうし,5,He has a new bike.,かれは新しいじてんしゃを持っています。
 all,すべての、みんな,げんていし,5,All the students are here.,せいと全員がここにいます。
 about,〜について、およそ,ぜんちし,5,Tell me about your school.,あなたの学校について教えて。
 but,しかし、でも,せつぞくし,5,"I like cats, but I don't have one.",わたしはねこがすきですが、かっていません。
@@ -59,7 +59,7 @@ who,だれ,だいめいし,5,Who is that man?,あの男の人はだれですか�
 school,学校,めいし,5,I go to school every day.,わたしは毎日学校へ行きます。
 new,新しい,けいようし,5,I have a new bag.,わたしは新しいかばんを持っています。
 see,見る、会う,どうし,5,I see a big bird.,わたしは大きい鳥が見えます。
-does,する（doの三にんしょう）,どうし,5,Does he like soccer?,かれはサッカーがすきですか。
+does,する（he・she などのときの do）,どうし,5,Does he like soccer?,かれはサッカーがすきですか。
 day,日、1日,めいし,5,Today is a sunny day.,きょうははれた日です。
 up,上へ、起きて,ふくし,5,Please stand up.,立ってください。
 just,ちょうど、ほんの,ふくし,5,"Just a minute, please.",ちょっとまってください。
@@ -152,7 +152,7 @@ always,いつも,ふくし,5,I always get up at six.,わたしはいつも6時�
 room,へや,めいし,5,My room is small.,わたしのへやは小さいです。
 out,外へ、外に,ふくし,5,Let's go out.,外へ出かけましょう。
 free,ひまな、むりょうの,けいようし,5,Are you free tomorrow?,あしたはひまですか。
-watch,見る、とけい,どうし,5,I watch TV after dinner.,わたしはばんごはんのあとテレビを見ます。
+watch,見る、（めいしで）うでどけい,どうし,5,I watch TV after dinner.,わたしはばんごはんのあとテレビを見ます。
 night,夜,めいし,5,I read a book at night.,わたしは夜に本を読みます。
 car,車,めいし,5,My father has a red car.,わたしの父は赤い車を持っています。
 thank,かんしゃする,どうし,5,Thank you for your help.,手つだってくれてありがとう。
@@ -494,7 +494,7 @@ vegetable,やさい,めいし,5,I eat vegetables every day.,わたしは毎日�
 short,みじかい、せがひくい,けいようし,5,My hair is short.,わたしのかみはみじかいです。
 interesting,おもしろい、きょうみぶかい,けいようし,5,This book is interesting.,この本はおもしろいです。
 learn,まなぶ、ならう,どうし,5,I learn English at school.,わたしは学校でえいごをならいます。
-miss,〜さん（女の人）、のがす,めいし,5,Miss Sato is my teacher.,さとう先生はわたしの先生です。
+miss,〜さん（女の人）、のがす,めいし,5,Miss Sato is very kind.,さとうさん（女の人）は とてもやさしいです。
 child,子ども,めいし,5,The child is playing.,その子どもはあそんでいます。
 alone,ひとりで,ふくし,5,I don't like to be alone.,わたしはひとりでいるのがすきではありません。
 off,はなれて、（スイッチを）切って,ふくし,5,Please turn off the TV.,テレビをけしてください。
@@ -599,7 +599,7 @@ jam,ジャム,めいし,5,I put jam on bread.,わたしはパンにジャムを�
 windy,風がつよい,けいようし,5,It is windy today.,きょうは風がつよいです。
 fork,フォーク,めいし,5,I eat with a fork.,わたしはフォークで食べます。
 strawberry,いちご,めいし,5,I like strawberries.,わたしはいちごがすきです。
-fry,いためる、あげる,どうし,5,I fry an egg.,わたしはたまごをやきます。
+fry,いためる、あげる、（たまごを）やく,どうし,5,I fry an egg.,わたしはたまごをやきます。
 hiking,ハイキング,めいし,5,I go hiking.,わたしはハイキングに行きます。
 violin,バイオリン,めいし,5,I play the violin.,わたしはバイオリンをひきます。
 scissors,はさみ,めいし,5,I use scissors.,わたしははさみをつかいます。
@@ -627,7 +627,7 @@ wonderful,すばらしい,けいようし,4,We had a wonderful time.,わたし�
 mrs,〜さん（けっこんしている女の人）,めいし,4,Mrs. Sato is my teacher.,さとう先生はわたしの先生です。
 spend,（時間を）すごす、（お金を）つかう,どうし,4,I spend time with my family.,わたしはかぞくと時間をすごします。
 real,ほんとうの,けいようし,4,Is this a real shark?,これはほんもの（本物）のさめですか。
-set,セット、おく,めいし,4,Please set the table.,テーブルのじゅんびをしてください。
+set,おく、じゅんびする、（めいしで）セット,どうし,4,Please set the table.,テーブルのじゅんびをしてください。
 foot,足、とほ（on foot）,めいし,4,I go to school on foot.,わたしは歩いて学校へ行きます。
 group,グループ,めいし,4,We work in a group.,わたしたちはグループでやります。
 glass,コップ、ガラス,めいし,4,I drink a glass of milk.,わたしはぎゅうにゅうを1ぱい飲みます。
@@ -1103,7 +1103,7 @@ garbage,ごみ,めいし,4,Please take out the garbage.,ごみを出してくだ
 cinema,えいがかん,めいし,4,We go to the cinema.,わたしたちはえいがかんへ行きます。
 couch,ソファー,めいし,4,I sit on the couch.,わたしはソファーにすわります。
 grammar,ぶんぽう,めいし,4,I study grammar.,わたしはぶんぽうをべんきょうします。
-rat,ねずみ（大きめの）,めいし,4,The rat is small.,そのねずみは小さいです。
+rat,ねずみ,めいし,4,The rat is small.,そのねずみは小さいです。
 rock,いわ、ロック（音楽）,めいし,4,The rock is big.,そのいわは大きいです。
 shy,はずかしがりの,けいようし,4,She is shy.,かのじょははずかしがりやです。
 recently,さいきん,ふくし,4,I recently read this book.,わたしはさいきんこの本を読みました。
