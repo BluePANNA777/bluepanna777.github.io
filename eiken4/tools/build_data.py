@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "index.html"
 
 # 9さい向けに合わないので入れない単語（暴力・たばこ・恋愛・商品名）
-EXCLUDE = {"war", "kill", "spy", "fight", "smoke", "smoking", "girlfriend", "boyfriend", "coke"}
+EXCLUDE = {"war", "kill", "spy", "fight", "smoke", "smoking", "girlfriend", "boyfriend", "coke", "fat", "max"}  # fat：子どもが きずつくかも / max：名前で まぎらわしい
 
 # カードやリスニングで使う絵文字（ない単語は品詞のマークを出す）
 EMOJI = {

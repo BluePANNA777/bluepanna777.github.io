@@ -13,12 +13,12 @@ on,〜の上に、〜に,ぜんちし,5,The pen is on the desk.,ペンはつく�
 of,〜の,ぜんちし,5,This is a picture of my family.,これはわたしのかぞくのしゃしんです。
 at,〜で、〜に（場所・時）,ぜんちし,5,I get up at six.,わたしは6時に起きます。
 for,〜のために、〜の間,ぜんちし,5,This present is for you.,このプレゼントはあなたのためです。
-that,あれ、あの、〜ということ,だいめいし,5,That is my bike.,あれはわたしのじてんしゃです。
+that,あれ、あの、それ,だいめいし,5,That is my bike.,あれはわたしのじてんしゃです。
 are,〜です、〜である（beどうし）,どうし,5,They are my friends.,かれらはわたしの友だちです。
 this,これ、この,だいめいし,5,This is my new bag.,これはわたしの新しいかばんです。
 have,持っている、（食事を）とる,どうし,5,I have two brothers.,わたしには兄とおとうとがいます。
 he,かれ、あの男の子,だいめいし,5,He is a soccer player.,かれはサッカーせんしゅです。
-my,わたしの,げんていし,5,My name is Shion.,わたしのなまえはしおんです。
+my,わたしの,げんていし,5,My name is Ken.,わたしのなまえはけんです。
 your,あなたの,げんていし,5,Is this your pencil?,これはあなたのえんぴつですか。
 with,〜といっしょに、〜で,ぜんちし,5,I play tennis with my friend.,わたしは友だちとテニスをします。
 do,する,どうし,5,I do my homework after dinner.,わたしはばんごはんのあとにしゅくだいをします。
@@ -75,7 +75,7 @@ here,ここに、ここで,ふくし,5,"Come here, please.",ここへ来てく�
 question,しつもん、問題,めいし,5,May I ask a question?,しつもんしてもいいですか。
 too,〜もまた、〜すぎる,ふくし,5,"I like tuna, too.",わたしもまぐろがすきです。
 old,年をとった、古い,けいようし,5,My grandfather is old.,わたしのおじいちゃんは年をとっています。
-right,みぎ、正しい,けいようし,5,Turn right at the corner.,かどをみぎにまがってください。
+right,みぎ、正しい,けいようし,5,Your answer is right.,あなたの答えは 正しいです。
 many,たくさんの,げんていし,5,There are many books in the library.,としょかんにはたくさんの本があります。
 take,とる、持っていく,どうし,5,Please take this bag.,このかばんを持っていってください。
 home,家、うちへ,めいし,5,I go home at five.,わたしは5時に家に帰ります。
@@ -85,7 +85,7 @@ please,どうぞ、おねがいします,ふくし,5,Please sit down.,どうぞ�
 know,知っている,どうし,5,I know his name.,わたしはかれのなまえを知っています。
 every,まい〜、すべての,げんていし,5,I read a book every night.,わたしはまいばん本を読みます。
 them,かれらを、それらを,だいめいし,5,I like them very much.,わたしはそれらが大すきです。
-mr,〜さん（男の人）,めいし,5,Mr. Tanaka is my teacher.,田中さんはわたしの先生です。
+Mr.,〜さん（男の人）,めいし,5,Mr. Tanaka is my teacher.,田中さんはわたしの先生です。
 man,男の人,めいし,5,That man is my uncle.,あの男の人はわたしのおじです。
 game,ゲーム、しあい,めいし,5,Let's play a game.,ゲームをしましょう。
 let,〜させる,どうし,5,Let me see your picture.,あなたのえを見せて。
@@ -94,7 +94,7 @@ girl,女の子,めいし,5,The girl is my sister.,その女の子はわたしの
 two,2,すうし,5,I have two cats.,わたしはねこを2ひきかっています。
 well,じょうずに、元気で,ふくし,5,She sings very well.,かのじょはとてもじょうずに歌います。
 book,本,めいし,5,I read a book in the library.,わたしはとしょかんで本を読みます。
-over,〜の上に、〜をこえて,ぜんちし,5,The picture is over the desk.,えはつくえの上にあります。
+over,〜の上を、〜をこえて,ぜんちし,5,The bird flew over the house.,鳥が 家の上を とんでいきました。
 house,家,めいし,5,My house is near the park.,わたしの家は公園の近くにあります。
 him,かれを、かれに,だいめいし,5,I know him.,わたしはかれを知っています。
 then,そのとき、それから,ふくし,5,"I ate lunch, and then I studied.",わたしはひるごはんを食べて、それからべんきょうしました。
@@ -141,8 +141,8 @@ listen,聞く,どうし,5,Listen to the teacher.,先生の話を聞いて。
 mom,お母さん、ママ,めいし,5,"Mom, I'm home!",お母さん、ただいま！
 music,音楽,めいし,5,I like music.,わたしは音楽がすきです。
 buy,買う,どうし,5,I want to buy a book.,わたしは本を買いたいです。
-english,えいご,めいし,5,I study English on Tuesdays.,わたしはかようびにえいごをべんきょうします。
-nice,すてきな、やさしい,けいようし,5,Nice to meet you.,はじめまして。
+English,えいご,めいし,5,I study English on Tuesdays.,わたしはかようびにえいごをべんきょうします。
+nice,すてきな、やさしい,けいようし,5,It's a nice day today.,今日は いい天気ですね。
 father,（自分の）父、お父さん,めいし,5,My father likes sushi.,わたしの父はすしがすきです。
 party,パーティー,めいし,5,We have a party on Sunday.,わたしたちはにちようびにパーティーをします。
 park,公園,めいし,5,I play in the park.,わたしは公園であそびます。
@@ -193,7 +193,7 @@ early,はやい、はやく,けいようし,5,I get up early every day.,わた�
 near,〜の近くに,ぜんちし,5,My house is near the station.,わたしの家はえきの近くです。
 stop,とまる、やめる,どうし,5,The bus stops here.,バスはここに止まります。
 reading,どくしょ、読むこと,めいし,5,I like reading books.,わたしは本を読むことがすきです。
-saturday,どようび,めいし,5,I play soccer on Saturday.,わたしはどようびにサッカーをします。
+Saturday,どようび,めいし,5,I play soccer on Saturday.,わたしはどようびにサッカーをします。
 usually,ふだん、たいてい,ふくし,5,I usually walk to school.,わたしはたいてい歩いて学校へ行きます。
 sorry,ごめんなさい、ざんねんな,けいようし,5,"I'm sorry, I'm late.",ごめんなさい、おくれました。
 down,下へ,ふくし,5,Please sit down.,すわってください。
@@ -220,7 +220,7 @@ clean,そうじする、きれいな,どうし,5,I clean my room on Sunday.,わ�
 leave,出る、出発する,どうし,5,I leave home at seven.,わたしは7時に家を出ます。
 tv,テレビ,めいし,5,I watch TV after dinner.,わたしはばんごはんのあとテレビを見ます。
 six,6,すうし,5,I get up at six.,わたしは6時に起きます。
-sunday,にちようび,めいし,5,I visit my grandma on Sunday.,わたしはにちようびにおばあちゃんの家に行きます。
+Sunday,にちようび,めいし,5,I visit my grandma on Sunday.,わたしはにちようびにおばあちゃんの家に行きます。
 player,せんしゅ,めいし,5,He is a good baseball player.,かれはじょうずなやきゅうせんしゅです。
 dinner,ゆうはん、ばんごはん,めいし,5,We eat dinner at eight.,わたしたちは8時にばんごはんを食べます。
 happy,うれしい、しあわせな,けいようし,5,I am happy today.,わたしはきょううれしいです。
@@ -238,9 +238,9 @@ lunch,ちゅうしょく、ひるごはん,めいし,5,I eat lunch at school.,�
 computer,コンピューター,めいし,5,I use a computer at school.,わたしは学校でコンピューターをつかいます。
 photo,しゃしん,めいし,5,This is a photo of my family.,これはわたしのかぞくのしゃしんです。
 hospital,びょういん,めいし,5,My mother works at a hospital.,わたしの母はびょういんではたらいています。
-friday,きんようび,めいし,5,I have English class on Friday.,わたしはきんようびにえいごのじゅぎょうがあります。
+Friday,きんようび,めいし,5,I have English class on Friday.,わたしはきんようびにえいごのじゅぎょうがあります。
 beautiful,うつくしい、きれいな,けいようし,5,The flowers are beautiful.,花はきれいです。
-america,アメリカ,めいし,5,My friend lives in America.,わたしの友だちはアメリカに住んでいます。
+America,アメリカ,めいし,5,My friend lives in America.,わたしの友だちはアメリカに住んでいます。
 answer,答える、答え,どうし,5,Please answer the question.,しつもんに答えてください。
 college,大学,めいし,5,My sister is in college.,わたしの姉は大学に行っています。
 brown,茶色の、茶色,けいようし,5,I have a brown bag.,わたしは茶色のかばんを持っています。
@@ -251,7 +251,7 @@ light,ひかり、かるい,めいし,5,The light is on.,電気がついてい�
 mine,わたしのもの,だいめいし,5,This book is mine.,この本はわたしのものです。
 table,テーブル,めいし,5,The book is on the table.,本はテーブルの上にあります。
 weekend,しゅうまつ,めいし,5,What do you do on the weekend?,しゅうまつは何をしますか。
-april,4月,めいし,5,My birthday is in April.,わたしのたんじょうびは4月です。
+April,4月,めいし,5,My birthday is in April.,わたしのたんじょうびは4月です。
 enjoy,楽しむ,どうし,5,I enjoy playing soccer.,わたしはサッカーを楽しんでいます。
 shop,みせ、買いものをする,めいし,5,I buy bread at the shop.,わたしはみせでパンを買います。
 welcome,ようこそ、いらっしゃいませ,かんどうし,5,Welcome to my house.,わたしの家へようこそ。
@@ -268,7 +268,7 @@ station,えき,めいし,5,The station is near my house.,えきはわたしの�
 restaurant,レストラン,めいし,5,We eat dinner at a restaurant.,わたしたちはレストランでばんごはんを食べます。
 because,〜なので、なぜなら,せつぞくし,5,I like summer because I can swim.,およげるので、わたしは夏がすきです。
 beach,かいがん、はま,めいし,5,We go to the beach in summer.,わたしたちは夏にかいがんへ行きます。
-chinese,ちゅうごくの、ちゅうごくご,けいようし,5,I like Chinese food.,わたしはちゅうごくりょうりがすきです。
+Chinese,ちゅうごくの、ちゅうごくご,けいようし,5,I like Chinese food.,わたしはちゅうごくりょうりがすきです。
 paper,かみ,めいし,5,Please write your name on this paper.,このかみにあなたのなまえを書いてください。
 doctor,おいしゃさん,めいし,5,I want to be a doctor.,わたしはおいしゃさんになりたいです。
 share,わけあう、いっしょに使う,どうし,5,Let's share this cake.,このケーキをわけましょう。
@@ -280,20 +280,20 @@ excuse,ゆるす（Excuse me. すみません）,どうし,5,"Excuse me, where i
 speak,話す,どうし,5,Can you speak English?,えいごを話せますか。
 animal,どうぶつ,めいし,5,My favorite animal is a shark.,わたしの大すきなどうぶつはさめです。
 coffee,コーヒー,めいし,5,My father drinks coffee.,わたしの父はコーヒーを飲みます。
-australia,オーストラリア,めいし,5,I want to go to Australia.,わたしはオーストラリアへ行きたいです。
+Australia,オーストラリア,めいし,5,I want to go to Australia.,わたしはオーストラリアへ行きたいです。
 why,なぜ、どうして,ふくし,5,Why are you late?,どうしておくれたの？
 dance,おどる、ダンス,どうし,5,I like to dance.,わたしはおどることがすきです。
 ten,10,すうし,5,I have ten pencils.,わたしはえんぴつを10本持っています。
 wall,かべ,めいし,5,There is a picture on the wall.,かべにえがあります。
 tree,木,めいし,5,There is a big tree in the park.,公園に大きい木があります。
 sit,すわる,どうし,5,Please sit down.,すわってください。
-monday,げつようび,めいし,5,I have a test on Monday.,わたしはげつようびにテストがあります。
+Monday,げつようび,めいし,5,I have a test on Monday.,わたしはげつようびにテストがあります。
 chair,いす,めいし,5,Please sit on this chair.,このいすにすわってください。
 bird,鳥,めいし,5,A bird is in the tree.,木に鳥がいます。
 soccer,サッカー,めいし,5,I play soccer after school.,わたしはほうかごにサッカーをします。
 winter,冬,めいし,5,It is cold in winter.,冬はさむいです。
 other,ほかの,けいようし,5,Do you have any other pens?,ほかにペンはありますか。
-french,フランスの、フランスご,けいようし,5,I want to learn French.,わたしはフランスごをならいたいです。
+French,フランスの、フランスご,けいようし,5,I want to learn French.,わたしはフランスごをならいたいです。
 should,〜すべきだ,じょどうし,5,You should study hard.,あなたはいっしょうけんめいべんきょうすべきです。
 white,白い、白,けいようし,5,I have a white shirt.,わたしは白いシャツを持っています。
 floor,ゆか、〜かい,めいし,5,The ball is on the floor.,ボールはゆかの上にあります。
@@ -301,7 +301,7 @@ sale,セール、はんばい,めいし,5,The shop has a sale today.,そのみ�
 minute,分,めいし,5,Please wait a minute.,ちょっとまってください。
 bike,じてんしゃ,めいし,5,I ride my bike to the park.,わたしはじてんしゃで公園へ行きます。
 weather,天気,めいし,5,How is the weather today?,きょうの天気はどうですか。
-wednesday,すいようび,めいし,5,I have English class on Wednesday.,わたしはすいようびにえいごのじゅぎょうがあります。
+Wednesday,すいようび,めいし,5,I have English class on Wednesday.,わたしはすいようびにえいごのじゅぎょうがあります。
 case,ばあい,めいし,5,"In that case, let's go home.",そのばあいは、家に帰りましょう。
 rain,雨、雨がふる,めいし,5,It will rain tomorrow.,あしたは雨がふるでしょう。
 team,チーム,めいし,5,Our team won the game.,わたしたちのチームはしあいにかちました。
@@ -318,7 +318,7 @@ shopping,買いもの,めいし,5,I go shopping with my mom.,わたしはお母�
 tall,せが高い、高い,けいようし,5,My brother is tall.,わたしの兄はせが高いです。
 three,3,すうし,5,I have three books.,わたしは本を3さそもっています。
 lesson,じゅぎょう、レッスン,めいし,5,We have an English lesson today.,きょうはえいごのじゅぎょうがあります。
-september,9月,めいし,5,School starts in September.,学校は9月にはじまります。
+September,9月,めいし,5,School starts in September.,学校は9月にはじまります。
 fruit,くだもの,めいし,5,I eat fruit every day.,わたしは毎日くだものを食べます。
 wow,わあ,かんどうし,5,"Wow, this cake is delicious!",わあ、このケーキはおいしい！
 say,言う,どうし,5,Please say it again.,もういちど言ってください。
@@ -357,9 +357,9 @@ place,場所、おく,めいし,5,This is a nice place.,ここはいい場所で
 easy,かんたんな、やさしい,けいようし,5,This question is easy.,このもんだいはかんたんです。
 hold,もつ、にぎる,どうし,5,Please hold my hand.,わたしの手をにぎって。
 guitar,ギター,めいし,5,I play the guitar.,わたしはギターをひきます。
-london,ロンドン,めいし,5,I want to visit London.,わたしはロンドンへ行きたいです。
+London,ロンドン,めいし,5,I want to visit London.,わたしはロンドンへ行きたいです。
 chicken,にわとり、チキン,めいし,5,I like chicken.,わたしはチキンがすきです。
-october,10月,めいし,5,My birthday is in October.,わたしのたんじょうびは10月です。
+October,10月,めいし,5,My birthday is in October.,わたしのたんじょうびは10月です。
 again,また、もういちど,ふくし,5,Please say it again.,もういちど言ってください。
 leg,足、あし,めいし,5,My leg hurts.,足がいたいです。
 chocolate,チョコレート,めいし,5,I like chocolate.,わたしはチョコレートがすきです。
@@ -379,7 +379,7 @@ ticket,きっぷ、チケット,めいし,5,I have a train ticket.,わたしは�
 painting,かいが、え,めいし,5,This painting is beautiful.,このえはきれいです。
 both,両方の、どちらも,げんていし,5,Both of my brothers like soccer.,わたしの兄とおとうとは2人ともサッカーがすきです。
 angry,おこった,けいようし,5,My mother is angry.,わたしの母はおこっています。
-italy,イタリア,めいし,5,I want to go to Italy.,わたしはイタリアへ行きたいです。
+Italy,イタリア,めいし,5,I want to go to Italy.,わたしはイタリアへ行きたいです。
 twelve,12,すうし,5,There are twelve months in a year.,1年は12か月です。
 thing,もの、こと,めいし,5,What is this thing?,これは何ですか。
 cute,かわいい,けいようし,5,The baby is cute.,あかちゃんはかわいいです。
@@ -391,8 +391,8 @@ swimming,すいえい,めいし,5,I like swimming.,わたしはすいえいが�
 better,よりよい,けいようし,5,I am better at soccer than tennis.,わたしはテニスよりサッカーのほうがじょうずです。
 left,ひだりの、出発した,けいようし,5,Turn left at the corner.,かどをひだりにまがってください。
 if,もし〜なら,せつぞくし,5,"If it is sunny, let's go to the park.",もしはれたら、公園へ行きましょう。
-march,3月,めいし,5,My birthday is in March.,わたしのたんじょうびは3月です。
-thursday,もくようび,めいし,5,I have music class on Thursday.,わたしはもくようびに音楽のじゅぎょうがあります。
+March,3月,めいし,5,My birthday is in March.,わたしのたんじょうびは3月です。
+Thursday,もくようび,めいし,5,I have music class on Thursday.,わたしはもくようびに音楽のじゅぎょうがあります。
 another,もうひとつの、べつの,げんていし,5,Can I have another cookie?,クッキーをもう1まいもらってもいいですか。
 must,〜しなければならない,じょどうし,5,You must do your homework.,あなたはしゅくだいをしなければなりません。
 times,〜回、〜倍,めいし,5,I practice three times a week.,わたしは週に3回れんしゅうします。
@@ -415,7 +415,7 @@ end,おわり,めいし,5,The movie ends at nine.,えいがは9時におわり�
 show,見せる、ショー,どうし,5,Please show me your picture.,あなたのえを見せてください。
 later,あとで,ふくし,5,See you later.,またね。
 different,ちがう、べつの,けいようし,5,We are in different classes.,わたしたちはちがうクラスです。
-november,11月,めいし,5,My birthday is in November.,わたしのたんじょうびは11月です。
+November,11月,めいし,5,My birthday is in November.,わたしのたんじょうびは11月です。
 hard,むずかしい、いっしょうけんめいに,けいようし,5,This question is hard.,このもんだいはむずかしいです。
 keep,もちつづける、とっておく,どうし,5,Please keep this book.,この本をとっておいてください。
 hungry,おなかがすいた,けいようし,5,I am hungry.,わたしはおなかがすきました。
@@ -503,7 +503,7 @@ subject,きょうか、かもく,めいし,5,What is your favorite subject?,大�
 never,けっして〜ない,ふくし,5,I never eat natto.,わたしはけっしてなっとうを食べません。
 happen,おこる,どうし,5,What happened?,何があったの？
 program,ばんぐみ、プログラム,めいし,5,I watch a TV program.,わたしはテレビばんぐみを見ます。
-canadian,カナダの、カナダ人,けいようし,5,My friend is Canadian.,わたしの友だちはカナダ人です。
+Canadian,カナダの、カナダ人,けいようし,5,My friend is Canadian.,わたしの友だちはカナダ人です。
 green,みどりの、みどり,けいようし,5,The tree is green.,その木はみどりです。
 break,こわす、やすみ,どうし,5,Let's take a break.,ひとやすみしましょう。
 ball,ボール,めいし,5,I throw the ball.,わたしはボールをなげます。
@@ -511,10 +511,10 @@ knife,ナイフ,めいし,5,Please use a knife carefully.,ナイフはちゅう�
 difficult,むずかしい,けいようし,5,This question is difficult.,このもんだいはむずかしいです。
 life,生活、いのち,めいし,5,I like my school life.,わたしは学校の生活がすきです。
 world,せかい,めいし,5,I want to see the world.,わたしはせかいを見たいです。
-july,7月,めいし,5,My birthday is in July.,わたしのたんじょうびは7月です。
+July,7月,めいし,5,My birthday is in July.,わたしのたんじょうびは7月です。
 join,さんかする、入る,どうし,5,I want to join the soccer club.,わたしはサッカーぶに入りたいです。
 sugar,さとう,めいし,5,I don't put sugar in my tea.,わたしはおちゃにさとうを入れません。
-canada,カナダ,めいし,5,I want to go to Canada.,わたしはカナダへ行きたいです。
+Canada,カナダ,めいし,5,I want to go to Canada.,わたしはカナダへ行きたいです。
 cut,きる,どうし,5,Please cut the cake.,ケーキをきってください。
 moment,しゅんかん、ちょっと（a moment）,めいし,5,"Just a moment, please.",ちょっとまってください。
 drama,げき、ドラマ,めいし,5,I like drama.,わたしはドラマがすきです。
@@ -526,7 +526,7 @@ write,書く,どうし,5,I write my name.,わたしはじぶんのなまえを�
 all right,だいじょうぶ、いいよ,けいようし,5,Are you all right?,だいじょうぶですか。
 key,かぎ、キー,めいし,5,I can't find my key.,わたしはかぎが見つかりません。
 forget,わすれる,どうし,5,Don't forget your bag.,かばんをわすれないでね。
-china,ちゅうごく,めいし,5,I want to visit China.,わたしはちゅうごくへ行ってみたいです。
+China,ちゅうごく,めいし,5,I want to visit China.,わたしはちゅうごくへ行ってみたいです。
 sick,びょうきの,けいようし,5,I am sick today.,わたしはきょうびょうきです。
 event,イベント、できごと,めいし,5,We have a school event.,わたしたちは学校のイベントがあります。
 dark,くらい,けいようし,5,It is dark outside.,外はくらいです。
@@ -534,7 +534,7 @@ something,何か,だいめいし,5,I want something to drink.,わたしは何か
 newspaper,しんぶん,めいし,5,My father reads the newspaper.,わたしの父はしんぶんを読みます。
 same,おなじ,けいようし,5,We are in the same class.,わたしたちはおなじクラスです。
 finish,おえる、おわる,どうし,5,I finish my homework.,わたしはしゅくだいをおえます。
-december,12月,めいし,5,My birthday is in December.,わたしのたんじょうびは12月です。
+December,12月,めいし,5,My birthday is in December.,わたしのたんじょうびは12月です。
 bill,おかんじょう、さつ,めいし,5,"Can I have the bill, please?",おかんじょうをおねがいします。
 husband,おっと,めいし,5,Her husband is a doctor.,かのじょのおっと（だんなさん）はおいしゃさんです。
 between,〜のあいだに,ぜんちし,5,The bank is between the station and the park.,ぎんこうはえきと公園のあいだにあります。
@@ -547,10 +547,10 @@ band,バンド、がくたい,めいし,5,I am in the school band.,わたしは�
 own,じぶんの、もっている,けいようし,5,I have my own room.,わたしはじぶんのへやを持っています。
 store,みせ,めいし,5,I buy milk at the store.,わたしはみせでぎゅうにゅうを買います。
 color,色,めいし,5,What color do you like?,何色がすきですか。
-january,1月,めいし,5,My birthday is in January.,わたしのたんじょうびは1月です。
+January,1月,めいし,5,My birthday is in January.,わたしのたんじょうびは1月です。
 pink,ピンクの、ピンク,けいようし,5,I like pink.,わたしはピンクがすきです。
 cap,ぼうし（キャップ）,めいし,5,I wear a cap.,わたしはぼうしをかぶります。
-korean,かんこくの、かんこくご,けいようし,5,I like Korean food.,わたしはかんこくりょうりがすきです。
+Korean,かんこくの、かんこくご,けいようし,5,I like Korean food.,わたしはかんこくりょうりがすきです。
 cloudy,くもりの,けいようし,5,It is cloudy today.,きょうはくもりです。
 grape,ぶどう,めいし,5,I like grapes.,わたしはぶどうがすきです。
 eighty,80,すうし,5,My grandpa is eighty years old.,わたしのおじいちゃんは80さいです。
@@ -606,15 +606,15 @@ scissors,はさみ,めいし,5,I use scissors.,わたしははさみをつかい
 racket,ラケット,めいし,5,I have a tennis racket.,わたしはテニスのラケットを持っています。
 doghouse,いぬごや,めいし,5,The dog is in the doghouse.,いぬはいぬごやにいます。
 softball,ソフトボール,めいし,5,I play softball.,わたしはソフトボールをします。
-japanese,日本の、日本語、日本人,けいようし,4,I am Japanese.,わたしは日本人です。
+Japanese,日本の、日本語、日本人,けいようし,4,I am Japanese.,わたしは日本人です。
 ice,こおり,めいし,4,I put ice in my juice.,わたしはジュースにこおりを入れます。
 pick,えらぶ、つむ,どうし,4,Please pick a card.,カードを1まいえらんでください。
-japan,日本,めいし,4,I live in Japan.,わたしは日本に住んでいます。
+Japan,日本,めいし,4,I live in Japan.,わたしは日本に住んでいます。
 closed,しまっている,けいようし,4,The store is closed.,そのみせはしまっています。
 feel,かんじる,どうし,4,I feel happy.,わたしはうれしい気もちです。
 interested,きょうみがある,けいようし,4,I am interested in sharks.,わたしはさめにきょうみがあります。
-february,2月,めいし,4,My birthday is in February.,わたしのたんじょうびは2月です。
-france,フランス,めいし,4,I want to go to France.,わたしはフランスへ行きたいです。
+February,2月,めいし,4,My birthday is in February.,わたしのたんじょうびは2月です。
+France,フランス,めいし,4,I want to go to France.,わたしはフランスへ行きたいです。
 sports,スポーツ,めいし,4,I like sports.,わたしはスポーツがすきです。
 funny,おもしろい、おかしい,けいようし,4,This story is funny.,この話はおもしろいです。
 hill,おか,めいし,4,We walk up the hill.,わたしたちはおかをのぼります。
@@ -624,7 +624,7 @@ someone,だれか,だいめいし,4,Someone is at the door.,だれかがドア�
 choose,えらぶ,どうし,4,Please choose one.,ひとつえらんでください。
 kid,子ども,めいし,4,The kids are playing.,子どもたちがあそんでいます。
 wonderful,すばらしい,けいようし,4,We had a wonderful time.,わたしたちはすばらしい時間をすごしました。
-mrs,〜さん（けっこんしている女の人）,めいし,4,Mrs. Sato is my teacher.,さとう先生はわたしの先生です。
+Mrs.,〜さん（けっこんしている女の人）,めいし,4,Mrs. Sato is my teacher.,さとう先生はわたしの先生です。
 spend,（時間を）すごす、（お金を）つかう,どうし,4,I spend time with my family.,わたしはかぞくと時間をすごします。
 real,ほんとうの,けいようし,4,Is this a real shark?,これはほんもの（本物）のさめですか。
 set,おく、じゅんびする、（めいしで）セット,どうし,4,Please set the table.,テーブルのじゅんびをしてください。
@@ -646,7 +646,7 @@ map,地図,めいし,4,Please look at the map.,地図を見てください。
 mean,いみする,どうし,4,What does this word mean?,このたんごはどういういみですか。
 carry,はこぶ,どうし,4,I carry my bag.,わたしはかばんをはこびます。
 healthy,けんこうな、けんこうによい,けいようし,4,Vegetables are healthy.,やさいはけんこうによいです。
-tuesday,かようび,めいし,4,I have English class on Tuesday.,わたしはかようびにえいごのじゅぎょうがあります。
+Tuesday,かようび,めいし,4,I have English class on Tuesday.,わたしはかようびにえいごのじゅぎょうがあります。
 broken,こわれた,けいようし,4,My watch is broken.,わたしのとけいはこわれています。
 holiday,きゅうじつ、休み,めいし,4,I stay at home on holidays.,わたしは休みの日は家にいます。
 believe,しんじる,どうし,4,I believe you.,わたしはあなたをしんじます。
@@ -655,7 +655,7 @@ plane,ひこうき,めいし,4,I go to Osaka by plane.,わたしはひこうき�
 sky,空,めいし,4,The sky is blue.,空は青いです。
 line,せん、れつ,めいし,4,Please stand in line.,れつにならんでください。
 order,ちゅうもんする、じゅんばん,どうし,4,I order pizza.,わたしはピザをちゅうもんします。
-american,アメリカの、アメリカ人,けいようし,4,My friend is American.,わたしの友だちはアメリカ人です。
+American,アメリカの、アメリカ人,けいようし,4,My friend is American.,わたしの友だちはアメリカ人です。
 dear,しんあいなる（手紙の書き出し）,けいようし,4,"Dear Mom,",お母さんへ、
 tired,つかれた,けいようし,4,I am tired.,わたしはつかれました。
 famous,ゆうめいな,けいようし,4,This temple is famous.,このおてらはゆうめいです。
@@ -688,7 +688,7 @@ along,〜にそって,ぜんちし,4,We walk along the river.,わたしたちは
 anyone,だれでも、だれか,だいめいし,4,Is anyone here?,だれかいますか。
 matter,ことがら、もんだい,めいし,4,What's the matter?,どうしたの？
 remember,おぼえている、思い出す,どうし,4,I remember your name.,わたしはあなたのなまえをおぼえています。
-italian,イタリアの、イタリアご,けいようし,4,I like Italian food.,わたしはイタリアりょうりがすきです。
+Italian,イタリアの、イタリアご,けいようし,4,I like Italian food.,わたしはイタリアりょうりがすきです。
 excited,わくわくした、こうふんした,けいようし,4,I am excited.,わたしはわくわくしています。
 cloud,くも,めいし,4,The cloud looks like a shark.,そのくもはさめのように見えます。
 concert,コンサート,めいし,4,I go to a concert.,わたしはコンサートへ行きます。
@@ -696,10 +696,10 @@ quiet,しずかな,けいようし,4,Please be quiet.,しずかにしてくだ�
 medicine,くすり,めいし,4,I take medicine.,わたしはくすりを飲みます。
 sport,スポーツ,めいし,4,What sport do you like?,どんなスポーツがすきですか。
 tea,おちゃ、こうちゃ,めいし,4,I drink tea.,わたしはおちゃを飲みます。
-spanish,スペインの、スペインご,けいようし,4,I want to learn Spanish.,わたしはスペインごをならいたいです。
+Spanish,スペインの、スペインご,けいようし,4,I want to learn Spanish.,わたしはスペインごをならいたいです。
 past,すぎた、〜すぎ,けいようし,4,It is ten past six.,6時10分です。
 clothes,ふく、ようふく,めいし,4,I buy new clothes.,わたしは新しいふくを買います。
-hello,こんにちは、もしもし,かんどうし,4,"Hello, I'm Shion.",こんにちは、しおんです。
+hello,こんにちは、もしもし,かんどうし,4,"Hello, I'm Ken.",こんにちは、けんです。
 kick,ける,どうし,4,I kick the ball.,わたしはボールをけります。
 due,よていの（due to 〜のために）,けいようし,4,My homework is due tomorrow.,わたしのしゅくだいはあしたまでです。
 warm,あたたかい,けいようし,4,It is warm today.,きょうはあたたかいです。
@@ -739,10 +739,10 @@ cry,なく,どうし,4,The baby is crying.,あかちゃんがないています�
 temple,おてら,めいし,4,We visit a temple in Kyoto.,わたしたちはきょうとでおてらに行きます。
 site,サイト、ばしょ,めいし,4,This is a good site.,これはいいサイトです。
 strong,つよい,けいようし,4,My father is strong.,わたしの父はつよいです。
-june,6月,めいし,4,My birthday is in June.,わたしのたんじょうびは6月です。
+June,6月,めいし,4,My birthday is in June.,わたしのたんじょうびは6月です。
 period,じかん、きかん,めいし,4,We have six class periods a day.,わたしたちは1日に6時間じゅぎょうがあります。
 above,〜の上に,ぜんちし,4,The picture is above the desk.,えはつくえの上にあります。
-personal,こじんの,けいようし,4,This is my personal bag.,これはわたしのじぶんのかばんです。
+personal,こじんの,けいようし,4,This is my personal computer.,これは わたしだけが つかう コンピューターです。
 meal,しょくじ,めいし,4,We eat a meal together.,わたしたちはいっしょにしょくじをします。
 inside,〜の中に、中で,ぜんちし,4,The cat is inside the box.,ねこははこの中にいます。
 star,星,めいし,4,I can see many stars.,たくさんの星が見えます。
@@ -771,7 +771,7 @@ character,とうじょうじんぶつ、文字,めいし,4,Who is your favorite 
 football,フットボール、アメリカンフットボール,めいし,4,I play football.,わたしはフットボールをします。
 vote,とうひょうする,どうし,4,We vote for the class leader.,わたしたちはクラスのリーダーにとうひょうします。
 grandmother,（自分の）そぼ、おばあちゃん,めいし,4,My grandmother is kind.,わたしのおばあちゃんはやさしいです。
-august,8月,めいし,4,My birthday is in August.,わたしのたんじょうびは8月です。
+August,8月,めいし,4,My birthday is in August.,わたしのたんじょうびは8月です。
 language,げんご、ことば,めいし,4,English is a language.,えいごはげんごのひとつです。
 stage,ぶたい、ステージ,めいし,4,She sings on the stage.,かのじょはぶたいで歌います。
 egg,たまご,めいし,4,I eat an egg.,わたしはたまごを食べます。
@@ -847,7 +847,7 @@ address,じゅうしょ,めいし,4,What is your address?,あなたのじゅう�
 luck,うん,めいし,4,Good luck!,がんばってね！
 rich,お金もちの、ゆたかな,けいようし,4,He is rich.,かれはお金もちです。
 taxi,タクシー,めいし,4,I go by taxi.,わたしはタクシーで行きます。
-tokyo,とうきょう,めいし,4,I want to go to Tokyo.,わたしはとうきょうへ行きたいです。
+Tokyo,とうきょう,めいし,4,I want to go to Tokyo.,わたしはとうきょうへ行きたいです。
 machine,きかい,めいし,4,This machine is new.,このきかいは新しいです。
 spot,ばしょ、てん,めいし,4,This is a good spot.,ここはいい場所です。
 since,〜から、〜いらい,ぜんちし,4,I have lived here since 2020.,わたしは2020年からここに住んでいます。
@@ -939,7 +939,7 @@ laugh,わらう,どうし,4,We laugh together.,わたしたちはいっしょに
 milk,ぎゅうにゅう,めいし,4,I drink milk.,わたしはぎゅうにゅうを飲みます。
 shelf,たな,めいし,4,The book is on the shelf.,本はたなの上にあります。
 actor,はいゆう,めいし,4,He is an actor.,かれははいゆうです。
-korea,かんこく,めいし,4,I want to go to Korea.,わたしはかんこくへ行きたいです。
+Korea,かんこく,めいし,4,I want to go to Korea.,わたしはかんこくへ行きたいです。
 musician,おんがくか,めいし,4,She is a musician.,かのじょはおんがくかです。
 fill,いっぱいにする、（ようしに）書きこむ,どうし,4,Please fill in your name.,なまえを書きこんでください。
 smile,ほほえむ、えがお,どうし,4,Please smile.,わらってください。
@@ -1066,7 +1066,7 @@ celebration,おいわい,めいし,4,We have a celebration.,わたしたちは�
 fifty,50,すうし,4,I have fifty cards.,わたしはカードを50まいもっています。
 jet,ジェットき,めいし,4,The jet is fast.,ジェットきははやいです。
 writing,書くこと、さくぶん,めいし,4,I like writing.,わたしは書くことがすきです。
-osaka,おおさか,めいし,4,I live in Osaka.,わたしはおおさかに住んでいます。
+Osaka,おおさか,めいし,4,I live in Osaka.,わたしはおおさかに住んでいます。
 follow,ついていく、したがう,どうし,4,Please follow me.,わたしについてきてください。
 opera,オペラ,めいし,4,I watch an opera.,わたしはオペラを見ます。
 fall,おちる、秋（アメリカ）,どうし,4,Don't fall.,ころばないで。
@@ -1113,7 +1113,7 @@ blank,空らん、白紙の,けいようし,4,Please fill in the blank.,空ら�
 hurry,いそぐ,どうし,4,Please hurry.,いそいでください。
 pig,ぶた,めいし,4,The pig is pink.,そのぶたはピンクです。
 cross,わたる、よこぎる,どうし,4,Please cross the street carefully.,ちゅういして通りをわたってください。
-kyoto,きょうと,めいし,4,I want to go to Kyoto.,わたしはきょうとへ行きたいです。
+Kyoto,きょうと,めいし,4,I want to go to Kyoto.,わたしはきょうとへ行きたいです。
 dining room,しょくどう,めいし,4,We eat in the dining room.,わたしたちはしょくどうで食べます。
 jewelry,ほうせき、アクセサリー,めいし,4,She likes jewelry.,かのじょはアクセサリーがすきです。
 drum,たいこ、ドラム,めいし,4,I play the drums.,わたしはドラムをたたきます。
@@ -1214,6 +1214,6 @@ melon,メロン,めいし,4,I like melon.,わたしはメロンがすきです�
 blackboard,こくばん,めいし,4,Please look at the blackboard.,こくばんを見てください。
 chorus,がっしょう,めいし,4,I am in the chorus.,わたしはがっしょうぶに入っています。
 cheesecake,チーズケーキ,めいし,4,I like cheesecake.,わたしはチーズケーキがすきです。
-england,イギリス,めいし,4,He is from England.,かれはイギリスから来ました。
+England,イギリス,めいし,4,He is from England.,かれはイギリスから来ました。
 paintbrush,えふで,めいし,4,I paint with a paintbrush.,わたしはえふででえをかきます。
 eleventh,11番目の,けいようし,4,November is the eleventh month.,11月は11番目の月です。
