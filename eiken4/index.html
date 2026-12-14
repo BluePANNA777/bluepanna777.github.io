@@ -2263,8 +2263,8 @@ const SKEY = "eiken4_v1";
 // スタンプ帳：log＝もらった スタンプ（1こ＝1マス）。day＝がんばりスタンプを もらった日、scoreDay＝点数スタンプを もらった日
 function freshSB(){ return { log:[], day:null, scoreDay:null, last:{}, hist:[] }; }
 // ごほうびチケット：defs＝おうちの人が きめる チケット。kind "stamp"＝スタンプと こうかん、"gift"＝おうちの人が わたす
-function freshTK(){ return { seq:0, spent:0, owned:[], defs:[
-  { id:"d1", kind:"stamp", name:"500円チケット", memo:"", need:5 },
+function freshTK(){ return { v:2, seq:0, spent:0, owned:[], defs:[
+  { id:"d1", kind:"stamp", name:"500円チケット", memo:"", need:10 },
   { id:"d2", kind:"gift",  name:"もぎテストで もくひょう点 → 1000円チケット", memo:"", need:0 },
   { id:"d3", kind:"gift",  name:"ごうかく！ → 2000円チケット", memo:"（2000〜3000円は おうちの人が きめてね）", need:0 },
 ] }; }
@@ -2290,7 +2290,13 @@ if (!Array.isArray(S.horder)){ // 🦈🐟🧀 は、いまの ヒーローの�
 const missingH = [...ALL_HEROES.keys()].filter(i => !S.horder.includes(i));
 if (missingH.length){ const n = Math.min(S.heroes || 0, S.horder.length); missingH.forEach((h,k) => S.horder.splice(Math.min(n + 1 + 2*k, S.horder.length), 0, h)); }
 NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
-S.sb = Object.assign(freshSB(), S.sb || {}); S.tk = Object.assign(freshTK(), S.tk || {});
+S.sb = Object.assign(freshSB(), S.sb || {});
+if (S.tk && !S.tk.v){ // 12/14 家族の決定：500円チケットは スタンプ10こ。おうちの人が かえていない（さいしょの まま）なら 10こに そろえる（1回だけ）
+  const d1 = (S.tk.defs || []).find(d => d.id === "d1");
+  if (d1 && d1.kind === "stamp" && d1.name === "500円チケット" && d1.need === 5 && !d1.memo) d1.need = 10;
+  S.tk.v = 2;
+}
+S.tk = Object.assign(freshTK(), S.tk || {});
 function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
 save();
 
