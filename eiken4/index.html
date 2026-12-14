@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v3.2</title>
+<title>えいけん4きゅう v3.3</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -184,6 +184,30 @@ button{font-family:inherit}
 .m8{background:linear-gradient(135deg,#ffb347,#c0392b)}
 .zc.pick{outline:4px solid #ff9f1c}
 .zc button{width:100%;min-height:48px;border:none;background:transparent;font-family:inherit;cursor:pointer}
+/* v3.3 スタンプ帳・ごほうびチケット */
+.sbhead{text-align:center;background:linear-gradient(135deg,#fff7d6,#ffe1ec)}
+.sbnum{font-size:40px;font-weight:900;color:#e0457b}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.st{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;border:3px solid #e0457b;color:#e0457b;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 2px 6px rgba(224,69,123,.25)}
+.st small{font-size:9px;font-weight:800;line-height:1}
+.st.score{border-color:#5b3fa8;color:#5b3fa8}
+.st.empty{border:3px dashed #e3d5dc;box-shadow:none;color:#ddd;font-size:16px}
+.st.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(2.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+.tkt{position:relative;background:linear-gradient(135deg,#fff3c4,#ffd166);border-radius:14px;padding:12px 14px;margin:10px 0;border:2px dashed #d08a00;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.tkt::before,.tkt::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#f6f7fb}
+.tkt::before{left:-11px}.tkt::after{right:-11px}
+.tkt .tn{font-size:18px;font-weight:900;color:#7a4b00}
+.tkt .tm{font-size:12px;color:#8a6a2a;font-weight:700}
+.tkt.used{background:linear-gradient(135deg,#eee,#ddd);border-color:#aaa}
+.tkt.used .tn{color:#777}
+.sumi{position:absolute;right:16px;top:8px;border:3px solid #e03131;color:#e03131;border-radius:8px;padding:0 6px;font-size:22px;font-weight:900;transform:rotate(-12deg);background:rgba(255,255,255,.7);line-height:1.2;text-align:center}
+.sumi small{display:block;font-size:10px}
+.tkt button{min-height:48px;margin-top:8px}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.ovl .card{width:100%;max-width:380px}
+.pin{width:100%;font-size:15px;padding:8px;border:2px solid #e6e9f2;border-radius:10px;font-family:inherit;margin:3px 0}
+.drow{border:1px solid #eee;border-radius:12px;padding:8px;margin:8px 0}
 /* confetti */
 .cf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:99;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -194,7 +218,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v3.2</div>
+    <div class="ver" id="ver">v3.3</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -230,6 +254,7 @@ button{font-family:inherit}
     <button class="big wide m8" id="bossBtn">👑 ボスせん（長文）</button>
     <button class="big wide m7" id="weakBtn">🌱 にがて れんしゅう <span id="weakN"></span></button>
     <button class="big wide zbtn" id="zukanBtn">🦸 ヒーローずかん</button>
+    <button class="big wide m8" id="sbookBtn" style="background:linear-gradient(135deg,#ff8fb1,#e0457b)">📒 スタンプ帳・ごほうびチケット</button>
   </section>
 
   <!-- ぶんぽう メニュー -->
@@ -268,6 +293,9 @@ button{font-family:inherit}
     <div class="card" style="text-align:center"><div class="pt">🦸 ヒーローずかん</div><div class="qsub" id="zTxt"></div></div>
     <div class="zg" id="zGrid"></div>
   </section>
+
+  <!-- スタンプ帳 -->
+  <section class="scr" id="sbook"><div id="sbBody"></div></section>
 
   <!-- おうちの人 -->
   <section class="scr" id="parent">
@@ -2178,7 +2206,15 @@ GRAMMAR.forEach(g => g.type = "grammar");
 
 /* ---------- 保存 ---------- */
 const SKEY = "eiken4_v1";
-function freshState(){ return { items:{}, modes:{}, gcat:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0, level:"all", today:{ d:null, n:0 }, stamps:0, trophies:0, heroes:0, hero:-1, wins:{}, mis:{ d:null, ids:[], done:[] }, readPlays:{} }; }
+// スタンプ帳：log＝もらった スタンプ（1こ＝1マス）。day＝がんばりスタンプを もらった日、scoreDay＝点数スタンプを もらった日
+function freshSB(){ return { log:[], day:null, scoreDay:null, last:{}, hist:[] }; }
+// ごほうびチケット：defs＝おうちの人が きめる チケット。kind "stamp"＝スタンプと こうかん、"gift"＝おうちの人が わたす
+function freshTK(){ return { seq:0, spent:0, owned:[], defs:[
+  { id:"d1", kind:"stamp", name:"500円チケット", memo:"", need:5 },
+  { id:"d2", kind:"gift",  name:"もぎテストで もくひょう点 → 1000円チケット", memo:"", need:0 },
+  { id:"d3", kind:"gift",  name:"ごうかく！ → 2000円チケット", memo:"（2000〜3000円は おうちの人が きめてね）", need:0 },
+] }; }
+function freshState(){ return { items:{}, modes:{}, gcat:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0, level:"all", today:{ d:null, n:0 }, stamps:0, trophies:0, heroes:0, hero:-1, wins:{}, mis:{ d:null, ids:[], done:[] }, readPlays:{}, sb:freshSB(), tk:freshTK() }; }
 let S;
 let RAW = {};
 try { RAW = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch(e){}
@@ -2197,6 +2233,7 @@ if (!Array.isArray(S.horder)){ // 🦈🐟🧀 は、いまの ヒーローの�
   S.horder = o;
 }
 NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
+S.sb = Object.assign(freshSB(), S.sb || {}); S.tk = Object.assign(freshTK(), S.tk || {});
 function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
 save();
 
@@ -2475,6 +2512,35 @@ function startRound(mode, cat){
   renderQ();
 }
 // 日本語のいみが かぶる語（moon「月」と month「〜か月」など）は、まちがいの選択肢にしない
+function ymd(d=new Date()){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function md(s){ return s ? +s.slice(5,7) + "/" + +s.slice(8,10) : ""; }
+function stampTotal(){ return S.sb.log.reduce((a,x) => a + x.n, 0); }
+function stampLeft(){ return stampTotal() - S.tk.spent; }
+const SCORE_MODES = ["honban"]; // 点数スタンプの モード（ミニ通しが できたら ここに 足す）
+// ラウンドの おわりに スタンプを 出す。ズル・れんだ よけ：1日1回ずつ・負けでは ふえない
+function giveStamps(win, first){
+  const got = [], today = dayNum();
+  if (R.mode !== "card" && win && S.sb.day !== today){
+    S.sb.day = today; S.sb.log.push({ d:ymd(), k:"day", n:1, note:MODE_NAME[R.mode] });
+    got.push("⭐ がんばりスタンプ +1（今日の ぶん）");
+  }
+  if (SCORE_MODES.includes(R.mode)){
+    const sc = R.clean || 0, last = S.sb.last[R.mode];
+    // わざと 0点を とってから ふつうに やる ズル よけ：前回が 半分より 下なら、半分 以上 とれた 一番 さいきんの 回と くらべる
+    const good = S.sb.hist.filter(h => h.m === R.mode && h.sc * 2 >= h.max).pop();
+    const prev = last == null ? null : (last * 2 < first && good) ? good.sc : last;
+    S.sb.hist.push({ d:ymd(), m:R.mode, sc, max:first }); S.sb.hist = S.sb.hist.slice(-40);
+    if (prev == null) got.push(`🎧 今回は ${sc}/${first}。つぎに この点を こえたら スタンプ 2こ！`);
+    else if (sc > prev && sc * 2 >= first && S.sb.scoreDay !== today){
+      S.sb.scoreDay = today; S.sb.log.push({ d:ymd(), k:"score", n:2, note:`${MODE_NAME[R.mode]} ${prev}→${sc}/${first}` });
+      got.push(`🎧 前回の ${prev}点を こえた！ ${sc}/${first}　点数スタンプ +2`);
+    } else if (sc > prev && S.sb.scoreDay === today) got.push(`🎧 ${sc}/${first}！ 点数スタンプは 1日1回。また あした！`);
+    else got.push(`🎧 今回は ${sc}/${first}（前回 ${prev}）。前回を こえたら スタンプ 2こ！`);
+    S.sb.last[R.mode] = sc;
+  }
+  return got;
+}
+function canTrade(){ return S.tk.defs.some(d => d.kind === "stamp" && d.need > 0 && stampLeft() >= d.need); }
 function renderBattle(){
   if (!R.mon){ $("battle").innerHTML = ""; return; }
   const h = myHero(), g = R.chain % 3;
@@ -2752,7 +2818,7 @@ function answer(ok, title, desc, speak){
   R.answered = true;
   const q = R.queue[R.i];
   record(q, R.mode, ok);
-  if (ok){ sfx.ok(); if (!R.mon) confetti(24); q.retry ? R.retryOk++ : R.firstOk++; }
+  if (ok){ sfx.ok(); if (!R.mon) confetti(24); q.retry ? R.retryOk++ : R.firstOk++; if (!q.retry && !R.hinted) R.clean = (R.clean || 0) + 1; }
   else {
     sfx.ng();
     if (!R.again.has(q.key)){ // 数問あとに もう一度（やりなおし）
@@ -2788,6 +2854,7 @@ function finishRound(){
   const newHeroes = unlockHeroes();
   if (newHeroes.length) S.hero = S.heroes - 1; // 来たばかりの ヒーローが あいぼうに なる
   const usedTicket = updateStreak();
+  const stampNow = giveStamps(win, R.queue.filter(q => !q.retry).length);
   save();
   const first = R.queue.filter(q => !q.retry).length, retryN = R.queue.length - first;
   $("resTitle").textContent = card ? "じゅんび かんりょう！" : win ? `${R.mon[1]}に かった！` : `${R.mon[1]}に にげられた…`;
@@ -2799,8 +2866,10 @@ function finishRound(){
   if (askOwari) fh += `<button class="big wide m5" id="owariBtn" style="margin-top:10px">🎧 さいごに リスニング 3もん！${ms.done.includes("owari") ? "" : `<small style="font-size:12px">（ミッション）</small>`}</button>`;
   misNow.forEach(m => fh += `<div class="qsub" style="color:#38b26b;font-size:15px">📋 ミッション たっせい：${esc(m.t)}（🏆+${MIS_REWARD}）</div>`);
   newHeroes.forEach(f => fh += `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が ヒーローに なった！</b><div class="qsub">つぎから いっしょに たたかうよ！（ヒーローずかんで かえられる）</div></div>`);
-  if (goalNow) fh += `<div class="newf"><span class="e">🎖️</span><b style="font-size:20px">ミッション ぜんぶ たっせい！ スタンプ ${S.stamps}こめ</b></div>`;
+  if (goalNow) fh += `<div class="newf"><span class="e">🎖️</span><b style="font-size:20px">ミッション ぜんぶ たっせい！ 🎖️メダル ${S.stamps}こめ</b></div>`;
   if (retryN && R.retryOk === retryN) fh += `<div class="qsub" style="color:#38b26b;font-size:16px">🔁 やりなおしは ぜんぶ できた！ すごい！</div>`;
+  stampNow.forEach(s => fh += `<div class="qsub" style="color:#e0457b;font-size:16px;font-weight:900">${esc(s)}</div>`);
+  if (canTrade()) fh += `<div class="qsub" style="color:#e0457b">📒 スタンプ帳で チケットと こうかん できるよ！</div>`;
   $("resFriend").innerHTML = fh;
   const fc = friendCount();
   $("resMap").textContent = fc >= NAKAMA.length ? "ヒーローが ぜんいん そろったよ！" : `あと 🏆${heroAt(fc) - S.trophies} で あたらしい ヒーローが くるよ`;
@@ -2832,6 +2901,65 @@ function renderZukan(){
   $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); });
 }
 
+/* ---------- スタンプ帳 ---------- */
+function parentCheck(what, ok){ // おうちの人だけが 答えられる 計算で かくにん
+  const a = 12 + Math.floor(Math.random()*18), b = 12 + Math.floor(Math.random()*8);
+  const o = document.createElement("div"); o.className = "ovl";
+  o.innerHTML = `<div class="card"><div class="pt">🔒 おうちの人と いっしょに</div><div class="note">${esc(what)}<br>おうちの人が、つぎの 計算の 答えを 入れてください。</div>
+    <div class="qja" style="text-align:center;margin-top:10px">${a} × ${b} ＝ ？</div>
+    <input class="pin" id="pcIn" type="number" inputmode="numeric" autocomplete="off" style="font-size:26px;text-align:center">
+    <button class="big m2" id="pcOk" style="width:100%">OK</button><button class="big" id="pcNo" style="width:100%;margin-top:8px;background:#aaa">やめる</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector("#pcNo").onclick = () => o.remove();
+  o.querySelector("#pcOk").onclick = () => {
+    if (+o.querySelector("#pcIn").value === a * b){ o.remove(); ok(); }
+    else { o.querySelector("#pcIn").value = ""; o.querySelector("#pcIn").placeholder = "ちがいます"; }
+  };
+}
+function sumiMark(x){ return x.bought ? `<div class="sumi"><ruby>済<rt>すみ</rt></ruby><small>${md(x.bought)}</small></div>` : ""; }
+function renderSBook(newN = 0){
+  const total = stampTotal(), left = stampLeft();
+  const cells = [];
+  S.sb.log.forEach(x => { for (let i=0;i<x.n;i++) cells.push(x); });
+  const mine = cells.slice(S.tk.spent); // まだ つかっていない スタンプ
+  const needs = S.tk.defs.filter(d => d.kind === "stamp" && d.need > 0).map(d => d.need);
+  const bigger = needs.filter(n => n > left), goal = bigger.length ? Math.min(...bigger) : left; // つぎの チケットまでの マスを 見せる
+  const slots = Math.max(goal, left, 5), rnd = i => ((i * 37) % 17) - 8;
+  let g = "";
+  for (let i=0;i<slots;i++){
+    const x = mine[i];
+    g += x ? `<div class="st${x.k === "score" ? " score" : ""}${i >= left - newN ? " new" : ""}" style="--r:${rnd(i)}deg">${x.k === "score" ? "🎧" : "⭐"}<small>${md(x.d)}</small></div>`
+           : `<div class="st empty">${i + 1}</div>`;
+  }
+  const shop = S.tk.defs.map(d => d.kind === "stamp"
+    ? `<div class="tkt"><div class="tn">🎟️ ${esc(d.name)}</div>${d.memo ? `<div class="tm">${esc(d.memo)}</div>` : ""}<div class="tm">スタンプ ${d.need}こで こうかん</div>
+       <button class="big m2" data-trade="${esc(d.id)}" ${left >= d.need && d.need > 0 ? "" : "disabled"} style="width:100%">${left >= d.need && d.need > 0 ? "🎉 こうかんする" : `あと ${Math.max(0, d.need - left)}こ`}</button></div>`
+    : `<div class="tkt"><div class="tn">🎯 ${esc(d.name)}</div>${d.memo ? `<div class="tm">${esc(d.memo)}</div>` : ""}<div class="tm">できたら おうちの人が わたしてくれるよ</div></div>`).join("");
+  const have = S.tk.owned.filter(x => !x.used), done = S.tk.owned.filter(x => x.used).slice().reverse();
+  const haveH = have.length ? have.map(x => `<div class="tkt"><div class="tn">🎫 ${esc(x.name)}</div>${x.memo ? `<div class="tm">${esc(x.memo)}</div>` : ""}<div class="tm">もらった日：${md(x.got)}</div>${sumiMark(x)}
+       <button class="big m5" data-use="${x.id}" style="width:100%">🔒 おうちの人と つかう</button></div>`).join("")
+    : `<div class="note">まだ ないよ。スタンプを ためて こうかんしよう！</div>`;
+  const doneH = done.length ? done.map(x => `<div class="tkt used"><div class="tn">✅ ${esc(x.name)}</div><div class="tm">もらった日：${md(x.got)}　つかった日：${md(x.used)}</div>${sumiMark(x)}</div>`).join("") : `<div class="note">まだ ないよ。</div>`;
+  $("sbBody").innerHTML = `
+    <div class="card sbhead"><div class="pt">📒 スタンプ帳</div><div class="sbnum">${left}</div><div class="qsub">つかえる スタンプ（これまで ぜんぶで ${total}こ）</div>
+      <div class="note" style="text-align:left">⭐ がんばりスタンプ：その日に バトルで 1回 かったら 1こ（1日1こ）<br>🎧 点数スタンプ：本番リスニングで 前回の 自分の点を こえたら 2こ（1日1回）</div>
+      <div class="sgrid">${g}</div></div>
+    <div class="card"><div class="pt">🎟️ ごほうびチケット</div>${shop}</div>
+    <div class="card"><div class="pt">🎫 もっている チケット</div>${haveH}</div>
+    <div class="card"><div class="pt">📦 つかった チケット</div>${doneH}</div>`;
+  $("sbBody").querySelectorAll("[data-trade]").forEach(b => b.onclick = () => {
+    const d = S.tk.defs.find(x => x.id === b.dataset.trade);
+    if (!d || stampLeft() < d.need) return;
+    if (!confirm(`スタンプ ${d.need}こで「${d.name}」と こうかんする？`)) return;
+    S.tk.spent += d.need; S.tk.owned.push({ id:++S.tk.seq, name:d.name, memo:d.memo, got:ymd(), used:null, bought:null, from:"stamp" });
+    save(); sfx.fanfare(); confetti(60); renderSBook(); toast("🎫 チケットを ゲット！ おうちの人に 見せてね");
+  });
+  $("sbBody").querySelectorAll("[data-use]").forEach(b => b.onclick = () => {
+    const x = S.tk.owned.find(o => o.id === +b.dataset.use); if (!x) return;
+    parentCheck(`「${x.name}」を つかいます。`, () => { x.used = ymd(); save(); sfx.fanfare(); renderSBook(); toast("✅ つかったよ！ きろくしました"); });
+  });
+}
+
 /* ---------- おうちの人 ---------- */
 let gateAns = 0;
 function openParent(){
@@ -2847,6 +2975,56 @@ function rateRow(name, s){
   const n = s.c + s.w, p = n ? Math.round(s.c / n * 100) : 0;
   return `<div class="pr" style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(name)}</span><b>${n ? p + "%" : "—"}<span class="note">（${n}問）</span></b></div><div class="pbar"><i style="width:${p}%"></i></div></div>`;
 }
+function parentTicketsHTML(){
+  const defs = S.tk.defs.map(d => `<div class="drow" data-def="${esc(d.id)}">
+      <input class="pin" data-f="name" maxlength="40" value="${esc(d.name)}" placeholder="チケットの 名前（例：500円チケット、ゲームの名前 など）">
+      <input class="pin" data-f="memo" maxlength="60" value="${esc(d.memo || "")}" placeholder="メモ（自由に）">
+      <select class="pin" data-f="kind"><option value="stamp"${d.kind === "stamp" ? " selected" : ""}>スタンプと こうかん</option><option value="gift"${d.kind === "gift" ? " selected" : ""}>おうちの人が わたす（もぎテスト・ごうかく など）</option></select>
+      <label class="note">ひつような スタンプ <input class="pin" data-f="need" type="number" min="1" max="99" value="${d.need || 5}" style="width:80px"> こ（スタンプと こうかん のとき）</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="big m2" data-act="save" style="flex:1;min-width:90px">ほぞん</button>
+        ${d.kind === "gift" ? `<button class="big m5" data-act="give" style="flex:1;min-width:90px">🎁 わたす</button>` : ""}
+        <button class="big" data-act="del" style="flex:1;min-width:90px;background:#aaa">けす</button></div></div>`).join("");
+  const st = x => x.bought ? `済（買った）${md(x.bought)}` : x.used ? `つかった ${md(x.used)}` : "もっている";
+  const own = S.tk.owned.slice().reverse().map(x => `<div class="drow"><b>${esc(x.name)}</b><div class="note">もらった ${md(x.got)} ／ ${st(x)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${x.used ? "" : `<button class="big m5" data-own="${x.id}" data-act="use" style="flex:1;min-width:110px">つかった にする</button>`}
+      ${x.bought ? "" : `<button class="big m8" data-own="${x.id}" data-act="buy" style="flex:1;min-width:110px">買った（済）にする</button>`}</div></div>`).join("") || `<div class="note">まだ ありません。</div>`;
+  const sumi = S.tk.owned.filter(x => x.bought);
+  const sumiH = sumi.length ? sumi.map(x => `<div class="pr"><span>${esc(x.name)}</span><b>済 ${x.bought}</b></div>`).join("") : `<div class="note">まだ ありません。</div>`;
+  const logH = S.sb.log.slice(-15).reverse().map(x => `<div class="pr"><span>${x.k === "score" ? "🎧" : "⭐"} ${esc(x.note || "")}</span><b>${md(x.d)} +${x.n}</b></div>`).join("") || `<div class="note">まだ ありません。</div>`;
+  const histH = S.sb.hist.slice(-10).reverse().map(h => `<div class="pr"><span>${esc(MODE_NAME[h.m] || h.m)}</span><b>${md(h.d)}　${h.sc}/${h.max}</b></div>`).join("") || `<div class="note">まだ ありません。</div>`;
+  return `<div class="card"><div class="pt">🎟️ ごほうびチケットの せってい</div>
+      <div class="note">名前・メモ・ひつような スタンプの数は 自由に かえられます。アプリの中で お金の やりとりや 買いものは しません（きろくだけです）。データは この きかいの中だけに 保存されます。</div>
+      ${defs}<button class="big m3" id="tkAdd" style="width:100%">＋ チケットを ふやす</button></div>
+    <div class="card"><div class="pt">🧾 チケットの きろく</div>${own}</div>
+    <div class="card"><div class="pt">✅ 済（買った）の チケット</div>${sumiH}</div>
+    <div class="card"><div class="pt">📒 スタンプの きろく（さいきん）</div><div class="pr"><span>つかえる／これまで</span><b>${stampLeft()}／${stampTotal()} こ</b></div>${logH}</div>
+    <div class="card"><div class="pt">🎧 本番リスニングの 点（ヒントなし・1回目で 正解した数）</div>${histH}</div>`;
+}
+function bindParentTickets(){
+  $("pbody").querySelectorAll("[data-def]").forEach(row => {
+    const d = S.tk.defs.find(x => x.id === row.dataset.def); if (!d) return;
+    const f = k => row.querySelector(`[data-f="${k}"]`);
+    row.querySelector('[data-act="save"]').onclick = () => {
+      d.name = f("name").value.trim().slice(0, 40) || "ごほうびチケット"; d.memo = f("memo").value.trim().slice(0, 60);
+      d.kind = f("kind").value === "gift" ? "gift" : "stamp"; d.need = Math.min(99, Math.max(1, Math.round(+f("need").value || 5)));
+      save(); renderParent(); toast("ほぞんしました");
+    };
+    const give = row.querySelector('[data-act="give"]');
+    if (give) give.onclick = () => { if (!confirm(`「${d.name}」を 子どもに わたしますか？`)) return;
+      S.tk.owned.push({ id:++S.tk.seq, name:d.name, memo:d.memo, got:ymd(), used:null, bought:null, from:"gift" }); save(); renderParent(); toast("🎁 わたしました（スタンプ帳に 入りました）"); };
+    row.querySelector('[data-act="del"]').onclick = () => { if (!confirm(`「${d.name}」の せっていを けしますか？（もう わたした チケットは のこります）`)) return;
+      S.tk.defs = S.tk.defs.filter(x => x !== d); save(); renderParent(); };
+  });
+  $("tkAdd").onclick = () => { S.tk.defs.push({ id:"d" + Date.now(), kind:"stamp", name:"ごほうびチケット", memo:"", need:5 }); save(); renderParent(); };
+  $("pbody").querySelectorAll("[data-own]").forEach(b => b.onclick = () => {
+    const x = S.tk.owned.find(o => o.id === +b.dataset.own); if (!x) return;
+    if (b.dataset.act === "use"){ x.used = ymd(); }
+    else { if (!confirm(`「${x.name}」を 買った（済）に しますか？`)) return; x.bought = ymd(); if (!x.used) x.used = x.bought; }
+    save(); renderParent();
+  });
+}
 function renderParent(){
   const modes = Object.keys(MODE_NAME).map(m => rateRow(MODE_NAME[m], S.modes[m])).join("");
   const gcats = GCATS.map(c => rateRow(c.sub, S.gcat[c.id])).join("");
@@ -2860,7 +3038,7 @@ function renderParent(){
       <div class="pr"><span>学習した日数</span><b>${S.dates.length} 日</b></div>
       <div class="pr"><span>いまの れんぞく日数</span><b>${shownStreak()} 日</b></div>
       <div class="pr"><span>トロフィー</span><b>🏆 ${S.trophies}</b></div>
-      <div class="pr"><span>ミッション全部たっせい スタンプ</span><b>${S.stamps} こ</b></div>
+      <div class="pr"><span>ミッション全部たっせい 🎖️メダル</span><b>${S.stamps} こ</b></div>
       <div class="pr"><span>ボスせん（長文）の 勝ち</span><b>${(S.wins || {}).boss || 0} 回</b></div>
       <div class="pr"><span>答えた問題の数</span><b>${S.total} 問</b></div>
       <div class="pr"><span>出てきた ことば／ほぼ おぼえた</span><b>${seenW}／${doneW}（全${VOCAB.length}）</b></div>
@@ -2870,9 +3048,11 @@ function renderParent(){
     <div class="card"><div class="pt">✅ モードべつ せいかいの わりあい</div>${modes}</div>
     <div class="card"><div class="pt">📐 ぶんぽう べつ せいかいの わりあい</div>${gcats}</div>
     <div class="card"><div class="pt">🌱 苦手な問題 トップ10</div>${weakH}</div>
+    ${parentTicketsHTML()}
     <div class="card"><div class="pt">🗑️ データ</div>
       <div class="note">この きかいの ブラウザに 保存しています。リセットすると もとに もどせません。</div>
       <button class="big reset" id="resetBtn">学習データを リセット</button></div>`;
+  bindParentTickets();
   $("resetBtn").onclick = () => {
     if (confirm("学習データを すべて消します。よろしいですか？") && confirm("ほんとうに 消しますか？ もとに もどせません。")){ S = freshState(); save(); renderParent(); }
   };
@@ -2898,6 +3078,7 @@ $("backBtn").onclick = () => {
   renderHome(); show("home");
 };
 $("zukanBtn").onclick = () => { renderZukan(); show("zukan"); };
+$("sbookBtn").onclick = () => { renderSBook(); show("sbook"); };
 $("gearBtn").onclick = openParent;
 $("gateBtn").onclick = () => {
   if (+$("gateIn").value === gateAns){ $("gate").style.display = "none"; $("pbody").style.display = "block"; renderParent(); }
