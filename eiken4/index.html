@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v3.4</title>
+<title>えいけん4きゅう v3.5</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -132,6 +132,12 @@ button{font-family:inherit}
 .zc .e{font-size:44px}
 .zc .n{font-size:13px;font-weight:800;color:#555}
 .zc.lock .e{filter:grayscale(1) brightness(0);opacity:.15}
+.zc.dim .e{filter:grayscale(1);opacity:.45}.zc.dim .n{color:#aaa}
+.zc.can{outline:3px dashed #ff9f1c;animation:canpick 1.2s infinite}
+@keyframes canpick{50%{transform:scale(1.05)}}
+.zh{font-weight:900;color:#5b3fa8;margin:14px 2px 8px}
+.pbig{font-size:64px;line-height:1.1}
+.pickban{background:linear-gradient(135deg,#fff3c4,#ffd166);border-radius:14px;padding:10px;font-weight:900;color:#7a4b00;margin-top:8px}
 /* parent */
 .pt{font-size:18px;font-weight:900;color:#555;margin-bottom:8px}
 .pr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
@@ -218,7 +224,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v3.4</div>
+    <div class="ver" id="ver">v3.5</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -233,6 +239,8 @@ button{font-family:inherit}
       <div class="maptxt">🏆 ごほうびロード</div>
       <div class="road"><span class="rnext" id="heroNow">🧒</span><div class="rbar"><i id="roadI"></i></div><span class="rnext lock" id="roadNext">❓</span></div>
       <div class="maptxt" id="roadTxt"></div>
+      <button class="big wide m8" id="pickBtn" style="display:none;margin-top:8px">🎁 ヒーローを えらぶ！</button>
+      <button class="hint" id="partnerBtn" style="width:100%"></button>
     </div>
     <div class="card">
       <div class="maptxt">📋 今日のミッション <span id="misStamp"></span></div>
@@ -291,7 +299,7 @@ button{font-family:inherit}
   <!-- ずかん -->
   <section class="scr" id="zukan">
     <div class="card" style="text-align:center"><div class="pt">🦸 ヒーローずかん</div><div class="qsub" id="zTxt"></div></div>
-    <div class="zg" id="zGrid"></div>
+    <div id="zGrid"></div>
   </section>
 
   <!-- スタンプ帳 -->
@@ -2429,7 +2437,15 @@ function show(id){
 }
 function friendCount(){ return Math.min(S.heroes || 0, NAKAMA.length); } // ヒーロー（なかま）の数
 function myHero(){ return S.hero >= 0 && S.hero < friendCount() ? NAKAMA[S.hero] : ["🧒","きみ"]; }
-function unlockHeroes(){ const got = []; while (S.heroes < NAKAMA.length && S.trophies >= heroAt(S.heroes)){ got.push(NAKAMA[S.heroes]); S.heroes++; } return got; }
+// 🏆が たまると「ヒーローを 1人 えらべる」回数（S.picks）が ふえる。子どもが まだの ヒーローから 自分で えらぶ
+function unlockHeroes(){ S.picks = S.picks || 0; let got = 0; while (S.heroes + S.picks < NAKAMA.length && S.trophies >= heroAt(S.heroes + S.picks)){ S.picks++; got++; } return got; }
+function pickHero(pos){ // pos：NAKAMA の なんばんめ（まだの ヒーロー）。もっている ヒーローの すぐ うしろに うつして なかまにする
+  if (!S.picks || pos < S.heroes || pos >= NAKAMA.length) return false;
+  const [h] = S.horder.splice(pos, 1); S.horder.splice(S.heroes, 0, h);
+  NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
+  S.heroes++; S.picks--; S.hero = S.heroes - 1; // えらんだ ヒーローが あいぼうに なる
+  save(); return true;
+}
 function seeded(n){ let x = n * 9301 + 49297; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
 function todayMis(){
   const t = dayNum();
@@ -2453,13 +2469,17 @@ function renderHome(){
   $("ticketV").textContent = ta ? "🎫" : "✔️";
   $("ticketL").textContent = ta ? "おやすみチケット あり" : "今週はつかったよ";
   $("trophyV").textContent = S.trophies;
-  const fc = friendCount(), allDone = fc >= NAKAMA.length;
-  const prev = fc === 0 ? 0 : heroAt(fc - 1), next = heroAt(fc);
+  unlockHeroes();
+  const fc = friendCount(), pk = S.picks || 0, k = fc + pk, allDone = k >= NAKAMA.length;
+  const prev = k === 0 ? 0 : heroAt(k - 1), next = heroAt(k);
   $("heroNow").textContent = myHero()[0];
+  $("pickBtn").style.display = pk ? "block" : "none";
+  $("pickBtn").textContent = `🎁 ヒーローを ${pk > 1 ? pk + "人 " : ""}えらぶ！`;
+  $("partnerBtn").textContent = `⚔️ あいぼう：${myHero().join(" ")}（タップで かえる）`;
   $("roadI").style.width = allDone ? "100%" : Math.min(100, (S.trophies - prev) / (next - prev) * 100) + "%";
-  $("roadNext").textContent = allDone ? "👑" : NAKAMA[fc][0];
-  $("roadNext").classList.toggle("lock", !allDone);
-  $("roadTxt").textContent = allDone ? "ヒーローが ぜんいん そろったよ！すごい！" : `あと 🏆${next - S.trophies} で あたらしい ヒーローが くるよ！` + ((S.wins || {}).boss ? `　👑×${S.wins.boss}` : "");
+  $("roadNext").textContent = allDone && !pk ? "👑" : "🎁";
+  $("roadNext").classList.toggle("lock", false);
+  $("roadTxt").textContent = (pk ? "🎁 ヒーローを えらべるよ！ 下の ボタンを おしてね" : allDone ? "ヒーローが ぜんいん そろったよ！すごい！" : `あと 🏆${next - S.trophies} で ヒーローを 1人 えらべるよ！`) + ((S.wins || {}).boss ? `　👑×${S.wins.boss}` : "");
   const ms = todayMis();
   $("misList").innerHTML = ms.ids.map(id => { const m = MISSIONS.find(x => x.id === id), d = ms.done.includes(id);
     return `<div class="mis${d ? " done" : ""}"><span class="ck">${d ? "✅" : "⬜"}</span>${esc(m.t)}<span class="rw">🏆+${MIS_REWARD}</span></div>`; }).join("");
@@ -2942,8 +2962,7 @@ function finishRound(){
   const goalNow = misNow.length > 0 && ms.done.length >= 3;
   if (goalNow) S.stamps++;
   S.trophies += gained;
-  const newHeroes = unlockHeroes();
-  if (newHeroes.length) S.hero = S.heroes - 1; // 来たばかりの ヒーローが あいぼうに なる
+  const newPicks = unlockHeroes();
   const usedTicket = updateStreak();
   const stampNow = giveStamps(win, R.queue.filter(q => !q.retry).length);
   save();
@@ -2958,12 +2977,13 @@ function finishRound(){
   const askOwari = !["listen", "honban", "owari"].includes(R.mode);
   if (askOwari) fh += `<button class="big wide m5" id="owariBtn" style="margin-top:10px">🎧 さいごに リスニング 3もん！${ms.done.includes("owari") ? "" : `<small style="font-size:12px">（ミッション）</small>`}</button>`;
   misNow.forEach(m => fh += `<div class="qsub" style="color:#38b26b;font-size:15px">📋 ミッション たっせい：${esc(m.t)}（🏆+${MIS_REWARD}）</div>`);
-  newHeroes.forEach(f => fh += `<div class="newf"><span class="e">${f[0]}</span><b style="font-size:20px">${esc(f[1])} が ヒーローに なった！</b><div class="qsub">つぎから いっしょに たたかうよ！（ヒーローずかんで かえられる）</div></div>`);
+  if (newPicks) fh += `<div class="newf"><span class="e">🎁</span><b style="font-size:20px">ヒーローを ${newPicks > 1 ? newPicks + "人 " : "1人 "}えらべるよ！</b><div class="qsub">すきな ヒーローを 自分で えらんで なかまに しよう</div><button class="big m8" id="goPick" style="width:100%;margin-top:8px">🎁 えらびに いく</button></div>`;
   if (goalNow) fh += `<div class="newf"><span class="e">🎖️</span><b style="font-size:20px">ミッション ぜんぶ たっせい！ 🎖️メダル ${S.stamps}こめ</b></div>`;
   if (retryN && R.retryOk === retryN) fh += `<div class="qsub" style="color:#38b26b;font-size:16px">🔁 やりなおしは ぜんぶ できた！ すごい！</div>`;
   stampNow.forEach(s => fh += `<div class="qsub" style="color:#e0457b;font-size:16px;font-weight:900">${esc(s)}</div>`);
   if (canTrade()) fh += `<div class="qsub" style="color:#e0457b">📒 スタンプ帳で チケットと こうかん できるよ！</div>`;
   $("resFriend").innerHTML = fh;
+  if ($("goPick")) $("goPick").onclick = () => { renderZukan(); show("zukan"); };
   const fc = friendCount();
   $("resMap").textContent = fc >= NAKAMA.length ? "ヒーローが ぜんいん そろったよ！" : `あと 🏆${heroAt(fc) - S.trophies} で あたらしい ヒーローが くるよ`;
   show("result");
@@ -2986,12 +3006,27 @@ function renderGMenu(){
 
 /* ---------- ずかん ---------- */
 function renderZukan(){
-  const n = friendCount();
-  $("zTxt").textContent = `${n} / ${NAKAMA.length} ひき あつまったよ。タップすると いっしょに たたかう ヒーローに なるよ` + ((S.wins || {}).boss ? `　👑 ボスメダル ×${S.wins.boss}` : "");
-  $("zGrid").innerHTML = NAKAMA.map((f,i)=> i < n
-    ? `<div class="zc${S.hero === i ? " pick" : ""}"><button data-h="${i}"><div class="e">${f[0]}</div><div class="n">${esc(f[1])}${S.hero === i ? "<br>⚔️ いっしょに" : ""}</div></button></div>`
-    : `<div class="zc lock"><div class="e">${f[0]}</div><div class="n">🏆${heroAt(i)}</div></div>`).join("");
-  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); });
+  unlockHeroes();
+  const n = friendCount(), pk = S.picks || 0, me = myHero(), k = n + pk;
+  $("zTxt").innerHTML = `<div class="qsub">⚔️ いま いっしょに たたかう ヒーロー</div><div class="pbig">${me[0]}</div><b>${esc(me[1])}</b>
+    <div class="qsub">「もっている ヒーロー」を タップすると あいぼうが かわるよ</div>`
+    + (pk ? `<div class="pickban">🎁 ヒーローを ${pk}人 えらべるよ！<br>下の「まだの ヒーロー」から すきな ヒーローを タップしてね</div>`
+          : k < NAKAMA.length ? `<div class="qsub">あと 🏆${heroAt(k) - S.trophies} で、まだの ヒーローから 1人 えらべるよ</div>` : "")
+    + ((S.wins || {}).boss ? `<div class="qsub">👑 ボスメダル ×${S.wins.boss}</div>` : "");
+  const owned = [["🧒","きみ", -1]].concat(NAKAMA.slice(0, n).map((f,i) => [f[0], f[1], i]));
+  const rest = NAKAMA.map((f,i) => [f[0], f[1], i]).slice(n);
+  const ownH = owned.map(([e,nm,i]) => `<div class="zc${S.hero === i || (i === -1 && me[0] === "🧒") ? " pick" : ""}"><button data-h="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}${S.hero === i || (i === -1 && me[0] === "🧒") ? "<br>⚔️ いっしょに" : ""}</div></button></div>`).join("");
+  const restH = rest.map(([e,nm,i]) => pk
+    ? `<div class="zc can"><button data-p="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}<br>🎁 えらぶ</div></button></div>`
+    : `<div class="zc dim"><div class="e">${e}</div><div class="n">${esc(nm)}</div></div>`).join("");
+  $("zGrid").innerHTML = (pk && rest.length ? `<div class="zh">🎁 まだの ヒーロー（えらべるよ！）</div><div class="zg">${restH}</div>` : "")
+    + `<div class="zh">🦸 もっている ヒーロー（${n} / ${NAKAMA.length}）</div><div class="zg">${ownH}</div>`
+    + (!pk && rest.length ? `<div class="zh">🔒 まだの ヒーロー</div><div class="zg">${restH}</div>` : "");
+  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); toast(`⚔️ ${myHero().join(" ")} と いっしょに たたかうよ`); });
+  $("zGrid").querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    const f = NAKAMA[+b.dataset.p]; if (!f || !confirm(`${f[1]} を なかまに する？`)) return;
+    if (pickHero(+b.dataset.p)){ sfx.fanfare(); confetti(50); renderZukan(); window.scrollTo(0, 0); toast(`🎉 ${f[1]} が なかまに なった！ いっしょに たたかうよ`); }
+  });
 }
 
 /* ---------- スタンプ帳 ---------- */
@@ -3172,6 +3207,7 @@ $("backBtn").onclick = () => {
 };
 $("zukanBtn").onclick = () => { renderZukan(); show("zukan"); };
 $("sbookBtn").onclick = () => { renderSBook(); show("sbook"); };
+$("pickBtn").onclick = $("partnerBtn").onclick = () => { renderZukan(); show("zukan"); };
 $("gearBtn").onclick = openParent;
 $("gateBtn").onclick = () => {
   if (+$("gateIn").value === gateAns){ $("gate").style.display = "none"; $("pbody").style.display = "block"; renderParent(); }
