@@ -2203,7 +2203,10 @@ const ALL_HEROES = [
   ["🐵","モンタ"],["🐻","クマゴロウ"],["🦉","ホーホー"],["🐢","カメキチ"],["🐬","イルル"],
   ["🦄","ユニ"],["🦋","ヒラリ"],["🐙","タコスケ"],["🦖","ザウル"],["🐲","リュウタ"],
   ["🦈","サメゾー"],["🐟","マグロウ"],["🧀","チーズン"],
+  // サッカーの ヒーロー（オリジナル。じっさいの 選手・チームとは かんけい ありません）
+  ["⚽","シュートン（ストライカー）"],["🧤","ガッチリ（キーパー）"],["👟","スイスイ（ドリブラー）"],["🛡️","カベオ（ディフェンダー）"],
 ];
+const SOCCER = ["⚽","🧤","👟","🛡️"];
 let NAKAMA = ALL_HEROES.slice(0, 20); // じっさいの ならびは ほぞんデータを 読んだあとに きめる（S.horder）
 // なかまが来るマス：3, 8, 15, 25, 35 …（はじめは 早く来る）
 function friendAt(i){ return i === 0 ? 3 : i === 1 ? 8 : 15 + 10*(i-2); }
@@ -2275,6 +2278,9 @@ if (!Array.isArray(S.horder)){ // 🦈🐟🧀 は、いまの ヒーローの�
   o.splice(n, 0, 20); o.splice(Math.min(n + 2, o.length), 0, 21); o.splice(Math.min(n + 4, o.length), 0, 22);
   S.horder = o;
 }
+// あとから ふえた ヒーロー（サッカーなど）は、いまの ヒーローの「2つあと」から 1つおきに 入れる
+const missingH = [...ALL_HEROES.keys()].filter(i => !S.horder.includes(i));
+if (missingH.length){ const n = Math.min(S.heroes || 0, S.horder.length); missingH.forEach((h,k) => S.horder.splice(Math.min(n + 1 + 2*k, S.horder.length), 0, h)); }
 NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
 S.sb = Object.assign(freshSB(), S.sb || {}); S.tk = Object.assign(freshTK(), S.tk || {});
 function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
@@ -2627,6 +2633,7 @@ function battleHit(ok, retry, q){
     $("bt").appendChild(d);
     if (note) tone(1568, .05, .3, "sawtooth", .08);
     if (wasAlive && R.hp === 0) confetti(40);
+    if (wasAlive && R.hp === 0 && SOCCER.includes(myHero()[0])) note += "⚽ ゴーーール！ ";
     note += !wasAlive ? `ボーナス 🏆+${retry ? 1 : 2}` : R.hp === 0 ? `${R.mon[1]}を たおした！ 🏆+${retry ? 1 : 2}` : `🏆+${retry ? 1 : 2}`;
   } else {
     R.chain = 0; renderBattle();
