@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v3.5</title>
+<title>えいけん4きゅう v3.6</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -132,6 +132,9 @@ button{font-family:inherit}
 .zc .e{font-size:44px}
 .zc .n{font-size:13px;font-weight:800;color:#555}
 .zc.lock .e{filter:grayscale(1) brightness(0);opacity:.15}
+.hsv{width:1em;height:1em;display:inline-block;vertical-align:middle;overflow:visible}
+.rolebadge{display:inline-block;font-size:11px;font-weight:900;border-radius:8px;padding:0 6px;margin-top:2px;color:#fff}
+.rb-atk{background:#ff6b3d}.rb-def{background:#1f9e93}.rb-heal{background:#38b26b}
 .zc.dim .e{filter:grayscale(1);opacity:.45}.zc.dim .n{color:#aaa}
 .zc.can{outline:3px dashed #ff9f1c;animation:canpick 1.2s infinite}
 @keyframes canpick{50%{transform:scale(1.05)}}
@@ -224,7 +227,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v3.5</div>
+    <div class="ver" id="ver">v3.6</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -2215,6 +2218,48 @@ const ALL_HEROES = [
   ["⚽","シュートン（ストライカー）"],["🧤","ガッチリ（キーパー）"],["👟","スイスイ（ドリブラー）"],["🛡️","カベオ（ディフェンダー）"],
 ];
 const SOCCER = ["⚽","🧤","👟","🛡️"];
+/* 役わりつき ヒーロー（ぜんぶ オリジナル。名前は アプリの 単語データに ある 英単語から）
+   [ことばの 代わりの 絵文字, 表示名, 絵のID, 役わり, 英単語, ひっさつわざ] */
+const ROLE_HEROES = [
+  ["🚀","ジェット（Jet）","jet","atk","Jet","ジェット・ダッシュ"],
+  ["🥁","ドラム（Drum）","drum","atk","Drum","ドラム・ドーン"],
+  ["🏰","ウォール（Wall）","wall","def","Wall","ウォール・ガード"],
+  ["⛰️","ストーン（Stone）","stone","def","Stone","ストーン・ブロック"],
+  ["🌧️","レイン（Rain）","rain","heal","Rain","レイン・シャワー"],
+  ["☀️","サン（Sun）","sun","heal","Sun","サン・ライト"],
+];
+ALL_HEROES.push(...ROLE_HEROES);
+const ROLE = { atk:["⚔️","こうげき","ひっさつで ダメージ アップ"], def:["🛡️","まもり","1回目の まちがいで ⚡ゲージが へらない"], heal:["💚","かいふく","まちがえた あとの せいかいで ⚡ゲージ +1"] };
+const OL = 'stroke="#2b2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const EYES = (y=48) => `<ellipse cx="40" cy="${y}" rx="7" ry="8" fill="#fff" ${OL}/><ellipse cx="60" cy="${y}" rx="7" ry="8" fill="#fff" ${OL}/><circle cx="41" cy="${y+1}" r="3.5" fill="#2b2140"/><circle cx="61" cy="${y+1}" r="3.5" fill="#2b2140"/>`;
+const SMILE = `<path d="M42 63 Q50 70 58 63" fill="none" ${OL}/>`;
+const LEGS = c => `<rect x="30" y="76" width="14" height="17" rx="6" fill="${c}" ${OL}/><rect x="56" y="76" width="14" height="17" rx="6" fill="${c}" ${OL}/>`;
+const HSVG = {
+  jet: `<svg class="hsv" viewBox="0 0 100 100"><path d="M30 92 L37 100 L44 92Z M56 92 L63 100 L70 92Z" fill="#ffd23f" ${OL}/>${LEGS("#ff6b3d")}
+    <ellipse cx="50" cy="56" rx="31" ry="30" fill="#ff6b3d" ${OL}/><path d="M38 28 L50 8 L62 28Z" fill="#ffd23f" ${OL}/>
+    <ellipse cx="50" cy="68" rx="16" ry="11" fill="#ffd6a5"/><rect x="20" y="38" width="60" height="20" rx="10" fill="#3dd6ff" ${OL}/>
+    <circle cx="38" cy="48" r="4" fill="#fff"/><circle cx="62" cy="48" r="4" fill="#fff"/>${SMILE}</svg>`,
+  drum: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#8a5cf6")}<ellipse cx="50" cy="54" rx="31" ry="30" fill="#8a5cf6" ${OL}/>
+    ${EYES(42)}<path d="M33 31 L45 35 M67 31 L55 35" ${OL}/><path d="M44 54 Q50 59 56 54" fill="none" ${OL}/>
+    <rect x="31" y="62" width="38" height="20" rx="4" fill="#ff4d6d" ${OL}/><ellipse cx="50" cy="62" rx="19" ry="6" fill="#fff" ${OL}/>
+    <path d="M14 36 L30 58 M86 36 L70 58" ${OL}/><circle cx="14" cy="35" r="5" fill="#ffd23f" ${OL}/><circle cx="86" cy="35" r="5" fill="#ffd23f" ${OL}/></svg>`,
+  wall: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#1f9e93")}<circle cx="12" cy="62" r="9" fill="#1f9e93" ${OL}/><circle cx="88" cy="62" r="9" fill="#1f9e93" ${OL}/>
+    <rect x="17" y="24" width="66" height="58" rx="14" fill="#2ec4b6" ${OL}/><path d="M17 62 H83 M40 62 V82 M62 62 V82" fill="none" stroke="#1f9e93" stroke-width="4"/>
+    <rect x="25" y="36" width="50" height="16" rx="8" fill="#2b2140"/><rect x="33" y="41" width="10" height="6" rx="3" fill="#7dffef"/><rect x="57" y="41" width="10" height="6" rx="3" fill="#7dffef"/></svg>`,
+  stone: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#8d7f6f")}<path d="M22 50 Q20 26 46 24 Q76 20 80 46 Q86 74 58 84 Q30 88 22 70 Q16 60 22 50Z" fill="#a8998a" ${OL}/>
+    <path d="M44 22 Q48 12 54 20 Q60 12 62 24" fill="#4caf50" ${OL}/><path d="M66 60 L72 66 L68 72" fill="none" stroke="#7a6b5c" stroke-width="3"/>
+    ${EYES(48)}<path d="M31 37 L46 41 M69 37 L54 41" ${OL}/><path d="M43 66 H57" ${OL}/></svg>`,
+  rain: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#3a9bf0")}<path d="M50 24 C34 44 20 56 22 70 A28 22 0 0 0 78 70 C80 56 66 44 50 24Z" fill="#5ab8ff" ${OL}/>
+    <path d="M28 28 a10 10 0 0 1 14 -10 a12 12 0 0 1 22 2 a9 9 0 0 1 10 12 Z" fill="#fff" ${OL}/>
+    ${EYES(54)}${`<path d="M43 67 Q50 73 57 67" fill="none" ${OL}/>`}<rect x="44" y="76" width="12" height="4" rx="2" fill="#38b26b"/><rect x="48" y="72" width="4" height="12" rx="2" fill="#38b26b"/>
+    <path d="M14 46 q3 6 0 8 q-3 -2 0 -8Z M86 40 q3 6 0 8 q-3 -2 0 -8Z" fill="#5ab8ff" ${OL}/></svg>`,
+  sun: `<svg class="hsv" viewBox="0 0 100 100">${[0,45,90,135,180,225,270,315].map(a => `<path d="M50 6 L57 20 L43 20Z" fill="#ff9f1c" ${OL} transform="rotate(${a} 50 52)"/>`).join("")}${LEGS("#f4b400")}
+    <circle cx="50" cy="52" r="30" fill="#ffd23f" ${OL}/>${EYES(46)}<circle cx="32" cy="60" r="5" fill="#ff8fa3"/><circle cx="68" cy="60" r="5" fill="#ff8fa3"/>${SMILE}
+    <rect x="44" y="70" width="12" height="4" rx="2" fill="#38b26b"/><rect x="48" y="66" width="4" height="12" rx="2" fill="#38b26b"/></svg>`,
+};
+function heroIcon(h){ return h && h[2] && HSVG[h[2]] ? HSVG[h[2]] : esc(h ? h[0] : ""); }
+function roleBadge(h){ return h && h[3] ? `<span class="rolebadge rb-${h[3]}">${ROLE[h[3]][0]} ${ROLE[h[3]][1]}</span>` : ""; }
+function earned(){ return Math.max(0, (S.heroes || 0) - (S.bonus || 0)); } // プレゼントで もらった ヒーローは 🏆の 目安に 数えない
 let NAKAMA = ALL_HEROES.slice(0, 20); // じっさいの ならびは ほぞんデータを 読んだあとに きめる（S.horder）
 // なかまが来るマス：3, 8, 15, 25, 35 …（はじめは 早く来る）
 function friendAt(i){ return i === 0 ? 3 : i === 1 ? 8 : 15 + 10*(i-2); }
@@ -2444,7 +2489,15 @@ function show(id){
 function friendCount(){ return Math.min(S.heroes || 0, NAKAMA.length); } // ヒーロー（なかま）の数
 function myHero(){ return S.hero >= 0 && S.hero < friendCount() ? NAKAMA[S.hero] : ["🧒","きみ"]; }
 // 🏆が たまると「ヒーローを 1人 えらべる」回数（S.picks）が ふえる。子どもが まだの ヒーローから 自分で えらぶ
-function unlockHeroes(){ S.picks = S.picks || 0; let got = 0; while (S.heroes + S.picks < NAKAMA.length && S.trophies >= heroAt(S.heroes + S.picks)){ S.picks++; got++; } return got; }
+function unlockHeroes(){ S.picks = S.picks || 0; let got = 0; while (S.heroes + S.picks < NAKAMA.length && S.trophies >= heroAt(earned() + S.picks)){ S.picks++; got++; } return got; }
+function starterOpen(){ return !S.starterDone; } // さいしょに 1人 プレゼント（役わりつき ヒーローから）
+function pickStarter(pos){
+  const h = NAKAMA[pos]; if (!starterOpen() || pos < S.heroes || !h || !h[3]) return false;
+  const [x] = S.horder.splice(pos, 1); S.horder.splice(S.heroes, 0, x);
+  NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
+  S.heroes++; S.bonus = (S.bonus || 0) + 1; S.starterDone = true; S.hero = S.heroes - 1;
+  save(); return true;
+}
 function pickHero(pos){ // pos：NAKAMA の なんばんめ（まだの ヒーロー）。もっている ヒーローの すぐ うしろに うつして なかまにする
   if (!S.picks || pos < S.heroes || pos >= NAKAMA.length) return false;
   const [h] = S.horder.splice(pos, 1); S.horder.splice(S.heroes, 0, h);
@@ -2476,12 +2529,13 @@ function renderHome(){
   $("ticketL").textContent = ta ? "おやすみチケット あり" : "今週はつかったよ";
   $("trophyV").textContent = S.trophies;
   unlockHeroes();
-  const fc = friendCount(), pk = S.picks || 0, k = fc + pk, allDone = k >= NAKAMA.length;
+  const fc = friendCount(), pk = S.picks || 0, k = earned() + pk, allDone = fc + pk >= NAKAMA.length, st = starterOpen();
   const prev = k === 0 ? 0 : heroAt(k - 1), next = heroAt(k);
-  $("heroNow").textContent = myHero()[0];
-  $("pickBtn").style.display = pk ? "block" : "none";
-  $("pickBtn").textContent = `🎁 ヒーローを ${pk > 1 ? pk + "人 " : ""}えらぶ！`;
-  $("partnerBtn").textContent = `⚔️ あいぼう：${myHero().join(" ")}（タップで かえる）`;
+  const mh = myHero();
+  $("heroNow").innerHTML = heroIcon(mh);
+  $("pickBtn").style.display = pk || st ? "block" : "none";
+  $("pickBtn").textContent = st ? "🎁 プレゼント！ 新しい ヒーローを えらぶ" : `🎁 ヒーローを ${pk > 1 ? pk + "人 " : ""}えらぶ！`;
+  $("partnerBtn").innerHTML = `⚔️ あいぼう：<span style="font-size:24px">${heroIcon(mh)}</span> ${esc(mh[1])}（タップで かえる）`;
   $("roadI").style.width = allDone ? "100%" : Math.min(100, (S.trophies - prev) / (next - prev) * 100) + "%";
   $("roadNext").textContent = allDone && !pk ? "👑" : "🎁";
   $("roadNext").classList.toggle("lock", false);
@@ -2633,7 +2687,7 @@ function renderBattle(){
   if (!R.mon){ $("battle").innerHTML = ""; return; }
   const h = myHero(), g = R.chain % 3;
   $("battle").innerHTML = `<div class="battle${R.mode === "boss" ? " mini" : ""}" id="bt">
-    <div class="bside"><span class="bemo" id="bHero">${h[0]}</span><div class="bname">${esc(h[1])}</div></div>
+    <div class="bside"><span class="bemo" id="bHero">${heroIcon(h)}</span><div class="bname">${esc(h[1].replace(/（.*）/, ""))}</div></div>
     <div class="bmid"><div class="vs">VS</div><div class="hp"><i id="hpI" style="width:${R.hp / R.maxHp * 100}%"></i></div>
       <div class="gauge" title="ひっさつ ゲージ">${[0,1,2].map(k => `<span class="${k < g ? "" : "off"}">⚡</span>`).join("")}</div></div>
     <div class="bside"><span class="bemo" id="bMon">${R.hp > 0 ? R.mon[0] : "💫"}</span><div class="bname">${R.hp > 0 ? esc(R.mon[1]) + " Lv." + R.lv : "たおした！"}</div></div></div>`;
@@ -2643,9 +2697,17 @@ function battleHit(ok, retry, q){
   let note = "";
   const weak = retry || R.hinted; // やりなおし・ヒントを見た ときは 小ダメージ
   retry = weak;
+  const me = myHero(), role = me[3];
   if (ok){
-    const dmg = weak ? 1 : 2;
-    if (!weak){ R.chain++; if (R.chain % 3 === 0){ R.troph += 2; note = "⚡ ひっさつ！ 🏆+2 "; } } else R.chain = 0;
+    let dmg = weak ? 1 : 2, healed = false;
+    if (!weak) R.chain++; else if (!R.keepChain) R.chain = 0; // まもり役で ガードした ときは 答えなおしても ゲージが のこる
+    R.keepChain = false;
+    if (role === "heal" && R.justMissed){ R.chain++; healed = true; note += `💚 ${me[5]}！ ⚡ゲージ +1 `; } // かいふく役
+    R.justMissed = false;
+    if (R.chain > 0 && R.chain % 3 === 0 && (!weak || healed)){
+      R.troph += 2; note += "⚡ ひっさつ！ 🏆+2 ";
+      if (role === "atk"){ dmg += 2; note += `⚔️ ${me[5]}！ ダメージ アップ `; } // こうげき役
+    }
     R.troph += weak ? 1 : 2;
     if (!weak && q && (q.d.lv === "4" || q.d.lv === "idiom")){ R.troph += 1; note += "4きゅう ボーナス🏆+1 "; }
     const wasAlive = R.hp > 0, last = R.i >= R.queue.length - 1;
@@ -2662,11 +2724,16 @@ function battleHit(ok, retry, q){
     if (wasAlive && R.hp === 0 && SOCCER.includes(myHero()[0])) note += "⚽ ゴーーール！ ";
     note += !wasAlive ? `ボーナス 🏆+${retry ? 1 : 2}` : R.hp === 0 ? `${R.mon[1]}を たおした！ 🏆+${retry ? 1 : 2}` : `🏆+${retry ? 1 : 2}`;
   } else {
-    R.chain = 0; renderBattle();
+    note = battleMiss(); renderBattle();
     $("bMon").classList.add("angry");
-    note = `${R.mon[1]}に よけられた！ だいじょうぶ、つぎで あてよう`;
+    note += `${R.mon[1]}に よけられた！ だいじょうぶ、つぎで あてよう`;
   }
   return note;
+}
+function battleMiss(){ // まちがえた とき。まもり役は 1ラウンドに 1回 ⚡ゲージを まもる
+  const me = myHero(); R.justMissed = true;
+  if (me[3] === "def" && !R.guarded && R.chain > 0){ R.guarded = true; R.keepChain = true; return `🛡️ ${me[5]}！ ⚡ゲージは そのまま。`; }
+  R.chain = 0; return "";
 }
 function jaTokens(ja){ return ja.replace(/（[^）]*）|\([^)]*\)/g, "").split(/[、,・／\/]/).map(s => s.replace(/[〜~\s]/g, "")).filter(Boolean); }
 const TOK = new Map();
@@ -2910,8 +2977,9 @@ function bindChoices(correct, okFb, ngFb, exText){
       R.second = true; b.disabled = true; b.classList.add("ng");
       record(q, R.mode, false); missStep(false);
       sfx.ng();
-      if (R.mon){ R.chain = 0; renderBattle(); $("bMon").classList.add("angry"); }
-      $("fbarea").innerHTML = `<div class="fb ng"><div class="t">🌱 おしい！ もう1回 えらんでみよう</div>${R.mon ? `<div class="d" style="color:#5b3fa8">${esc(R.mon[1])}に よけられた！ つぎで あてよう</div>` : ""}</div>`;
+      let gn = "";
+      if (R.mon){ gn = battleMiss(); renderBattle(); $("bMon").classList.add("angry"); }
+      $("fbarea").innerHTML = `<div class="fb ng"><div class="t">🌱 おしい！ もう1回 えらんでみよう</div>${R.mon ? `<div class="d" style="color:#5b3fa8">${esc(gn)}${esc(R.mon[1])}に よけられた！ つぎで あてよう</div>` : ""}</div>`;
       return;
     }
     bs.forEach(x => x.disabled = true);
@@ -3013,24 +3081,35 @@ function renderGMenu(){
 /* ---------- ずかん ---------- */
 function renderZukan(){
   unlockHeroes();
-  const n = friendCount(), pk = S.picks || 0, me = myHero(), k = n + pk;
-  $("zTxt").innerHTML = `<div class="qsub">⚔️ いま いっしょに たたかう ヒーロー</div><div class="pbig">${me[0]}</div><b>${esc(me[1])}</b>
+  const n = friendCount(), pk = S.picks || 0, me = myHero(), k = earned() + pk, st = starterOpen();
+  $("zTxt").innerHTML = `<div class="qsub">⚔️ いま いっしょに たたかう ヒーロー</div><div class="pbig">${heroIcon(me)}</div><b>${esc(me[1])}</b><br>${roleBadge(me)}
+    ${me[3] ? `<div class="qsub">ひっさつわざ「${esc(me[5])}」：${ROLE[me[3]][2]}</div>` : ""}
     <div class="qsub">「もっている ヒーロー」を タップすると あいぼうが かわるよ</div>`
+    + (st ? `<div class="pickban">🎁 プレゼント！ 新しい ヒーローを 1人 えらべるよ<br><span style="font-weight:700;font-size:13px">⚔️ こうげき：${ROLE.atk[2]}<br>🛡️ まもり：${ROLE.def[2]}<br>💚 かいふく：${ROLE.heal[2]}</span></div>` : "")
     + (pk ? `<div class="pickban">🎁 ヒーローを ${pk}人 えらべるよ！<br>下の「まだの ヒーロー」から すきな ヒーローを タップしてね</div>`
-          : k < NAKAMA.length ? `<div class="qsub">あと 🏆${heroAt(k) - S.trophies} で、まだの ヒーローから 1人 えらべるよ</div>` : "")
+          : n + pk < NAKAMA.length ? `<div class="qsub">あと 🏆${heroAt(k) - S.trophies} で、まだの ヒーローから 1人 えらべるよ</div>` : "")
     + ((S.wins || {}).boss ? `<div class="qsub">👑 ボスメダル ×${S.wins.boss}</div>` : "");
-  const owned = [["🧒","きみ", -1]].concat(NAKAMA.slice(0, n).map((f,i) => [f[0], f[1], i]));
-  const rest = NAKAMA.map((f,i) => [f[0], f[1], i]).slice(n);
-  const ownH = owned.map(([e,nm,i]) => `<div class="zc${S.hero === i || (i === -1 && me[0] === "🧒") ? " pick" : ""}"><button data-h="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}${S.hero === i || (i === -1 && me[0] === "🧒") ? "<br>⚔️ いっしょに" : ""}</div></button></div>`).join("");
-  const restH = rest.map(([e,nm,i]) => pk
-    ? `<div class="zc can"><button data-p="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}<br>🎁 えらぶ</div></button></div>`
-    : `<div class="zc dim"><div class="e">${e}</div><div class="n">${esc(nm)}</div></div>`).join("");
-  $("zGrid").innerHTML = (pk && rest.length ? `<div class="zh">🎁 まだの ヒーロー（えらべるよ！）</div><div class="zg">${restH}</div>` : "")
+  const owned = [[["🧒","きみ"], -1]].concat(NAKAMA.slice(0, n).map((f,i) => [f, i]));
+  const rest = NAKAMA.map((f,i) => [f, i]).slice(n);
+  const isMe = i => S.hero === i || (i === -1 && me[1] === "きみ");
+  const ownH = owned.map(([f,i]) => `<div class="zc${isMe(i) ? " pick" : ""}"><button data-h="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}${f[3] ? "<br>" + roleBadge(f) : ""}${isMe(i) ? "<br>⚔️ いっしょに" : ""}</div></button></div>`).join("");
+  const restH = rest.map(([f,i]) => pk
+    ? `<div class="zc can"><button data-p="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}${f[3] ? "<br>" + roleBadge(f) : ""}<br>🎁 えらぶ</div></button></div>`
+    : `<div class="zc dim"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}${f[3] ? "<br>" + roleBadge(f) : ""}</div></div>`).join("");
+  const starH = rest.filter(([f]) => f[3]).map(([f,i]) => `<div class="zc can"><button data-s="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}<br>${roleBadge(f)}<br>🎁 えらぶ</div></button></div>`).join("");
+  $("zGrid").innerHTML = (st && starH ? `<div class="zh">🎁 プレゼント（1人 えらんでね）</div><div class="zg">${starH}</div>` : "")
+    + (pk && rest.length ? `<div class="zh">🎁 まだの ヒーロー（えらべるよ！）</div><div class="zg">${restH}</div>` : "")
     + `<div class="zh">🦸 もっている ヒーロー（${n} / ${NAKAMA.length}）</div><div class="zg">${ownH}</div>`
     + (!pk && rest.length ? `<div class="zh">🔒 まだの ヒーロー</div><div class="zg">${restH}</div>` : "");
-  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); toast(`⚔️ ${myHero().join(" ")} と いっしょに たたかうよ`); });
+  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); const h = myHero(); if (h[4]) say(h[4]); toast(`⚔️ ${h[1]} と いっしょに たたかうよ`); });
+  $("zGrid").querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    const f = NAKAMA[+b.dataset.s]; if (!f) return; say(f[4]);
+    if (!confirm(`${f[1]}（${ROLE[f[3]][1]}）を なかまに する？`)) return;
+    if (pickStarter(+b.dataset.s)){ sfx.fanfare(); confetti(50); renderZukan(); window.scrollTo(0, 0); toast(`🎉 ${f[1]} が なかまに なった！ いっしょに たたかうよ`); }
+  });
   $("zGrid").querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
-    const f = NAKAMA[+b.dataset.p]; if (!f || !confirm(`${f[1]} を なかまに する？`)) return;
+    const f = NAKAMA[+b.dataset.p]; if (!f) return; if (f[4]) say(f[4]);
+    if (!confirm(`${f[1]} を なかまに する？`)) return;
     if (pickHero(+b.dataset.p)){ sfx.fanfare(); confetti(50); renderZukan(); window.scrollTo(0, 0); toast(`🎉 ${f[1]} が なかまに なった！ いっしょに たたかうよ`); }
   });
 }
