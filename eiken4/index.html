@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>えいけん4きゅう v3.5</title>
+<title>えいけん4きゅう v3.7</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(160deg,#fff9e6 0%,#fff0f5 50%,#e8f4ff 100%);color:#333;min-height:100vh;overflow-x:hidden}
@@ -131,7 +131,19 @@ button{font-family:inherit}
 .zc{background:#fff;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.07)}
 .zc .e{font-size:44px}
 .zc .n{font-size:13px;font-weight:800;color:#555}
-.zc.lock .e{filter:grayscale(1) brightness(0);opacity:.15}
+.zc.lock .e{filter:grayscale(1) brightness(0);opacity:.3}.zc.lock .n{color:#aaa}
+.skn{display:inline-block}
+.zprog{height:16px;background:#eee;border-radius:9px;overflow:hidden;margin:6px 0}.zprog i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff9f1c)}
+.shopi{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed #eee}.shopi .e{font-size:40px;width:52px;text-align:center}
+.skbtns{display:flex;gap:6px;flex-wrap:wrap;flex:1}.skbtns button{flex:1;min-width:64px;min-height:56px;border:2px solid #eee;border-radius:12px;background:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.skbtns button .e2{font-size:26px;display:block}.skbtns button.on{border-color:#ff9f1c;background:#fff6e0}
+.coinbig{font-size:44px;font-weight:900;color:#d99a00}
+.st.fix{background:#e8fff0;border-color:#38b26b}
+.warnbar{background:#fff3c4;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;color:#7a4b00;margin-top:12px}
+.pin.code{font-size:12px;min-height:90px;width:100%;font-family:monospace}
+.hsv{width:1em;height:1em;display:inline-block;vertical-align:middle;overflow:visible}
+.rolebadge{display:inline-block;font-size:11px;font-weight:900;border-radius:8px;padding:0 6px;margin-top:2px;color:#fff}
+.rb-atk{background:#ff6b3d}.rb-def{background:#1f9e93}.rb-heal{background:#38b26b}
 .zc.dim .e{filter:grayscale(1);opacity:.45}.zc.dim .n{color:#aaa}
 .zc.can{outline:3px dashed #ff9f1c;animation:canpick 1.2s infinite}
 @keyframes canpick{50%{transform:scale(1.05)}}
@@ -224,7 +236,7 @@ button{font-family:inherit}
   <header>
     <button class="backb" id="backBtn" aria-label="ホームへ">🏠</button>
     <div class="ttl">えいけん4きゅう</div>
-    <div class="ver" id="ver">v3.5</div>
+    <div class="ver" id="ver">v3.7</div>
     <button class="gear" id="gearBtn" aria-label="おうちの人">⚙️</button>
   </header>
 
@@ -233,6 +245,7 @@ button{font-family:inherit}
     <div class="status">
       <div class="card"><div class="stv" id="streakV">0</div><div class="stl">🔥 日れんぞく</div></div>
       <div class="card"><div class="stv" id="trophyV">0</div><div class="stl">🏆 トロフィー</div></div>
+      <div class="card"><div class="stv" id="coinV">0</div><div class="stl">🪙 コイン</div></div>
       <div class="card"><div class="stv" id="ticketV">🎫</div><div class="stl" id="ticketL">おやすみチケット</div></div>
     </div>
     <div class="card">
@@ -261,8 +274,10 @@ button{font-family:inherit}
     <button class="big wide m5" id="honbanBtn">🎧 本番リスニング（英検の形）</button>
     <button class="big wide m8" id="bossBtn">👑 ボスせん（長文）</button>
     <button class="big wide m7" id="weakBtn">🌱 にがて れんしゅう <span id="weakN"></span></button>
-    <button class="big wide zbtn" id="zukanBtn">🦸 ヒーローずかん</button>
+    <button class="big wide zbtn" id="zukanBtn">🦸 ヒーローずかん <span id="zukanN"></span></button>
+    <button class="big wide m3" id="shopBtn">🪙 コインショップ <span id="shopN"></span></button>
     <button class="big wide m8" id="sbookBtn" style="background:linear-gradient(135deg,#ff8fb1,#e0457b)">📒 スタンプ帳・ごほうびチケット</button>
+    <div class="warnbar" id="addrWarn" style="display:none">⚠️ おうちの人へ：この アドレスで ひらくと、きろくが べつに なる ことが あります。⚙️ の「💾 きろくの ひきつぎ」を 見てください。</div>
   </section>
 
   <!-- ぶんぽう メニュー -->
@@ -304,6 +319,9 @@ button{font-family:inherit}
 
   <!-- スタンプ帳 -->
   <section class="scr" id="sbook"><div id="sbBody"></div></section>
+
+  <!-- コインショップ -->
+  <section class="scr" id="shop"><div id="shopBody"></div></section>
 
   <!-- おうちの人 -->
   <section class="scr" id="parent">
@@ -2215,6 +2233,53 @@ const ALL_HEROES = [
   ["⚽","シュートン（ストライカー）"],["🧤","ガッチリ（キーパー）"],["👟","スイスイ（ドリブラー）"],["🛡️","カベオ（ディフェンダー）"],
 ];
 const SOCCER = ["⚽","🧤","👟","🛡️"];
+/* 役わりつき ヒーロー（ぜんぶ オリジナル。名前は アプリの 単語データに ある 英単語から）
+   [ことばの 代わりの 絵文字, 表示名, 絵のID, 役わり, 英単語, ひっさつわざ] */
+const ROLE_HEROES = [
+  ["🚀","ジェット（Jet）","jet","atk","Jet","ジェット・ダッシュ"],
+  ["🥁","ドラム（Drum）","drum","atk","Drum","ドラム・ドーン"],
+  ["🏰","ウォール（Wall）","wall","def","Wall","ウォール・ガード"],
+  ["⛰️","ストーン（Stone）","stone","def","Stone","ストーン・ブロック"],
+  ["🌧️","レイン（Rain）","rain","heal","Rain","レイン・シャワー"],
+  ["☀️","サン（Sun）","sun","heal","Sun","サン・ライト"],
+];
+ALL_HEROES.push(...ROLE_HEROES);
+const ROLE = { atk:["⚔️","こうげき","ひっさつで ダメージ アップ"], def:["🛡️","まもり","1回目の まちがいで ⚡ゲージが へらない"], heal:["💚","かいふく","まちがえた あとの せいかいで ⚡ゲージ +1"] };
+const OL = 'stroke="#2b2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const EYES = (y=48) => `<ellipse cx="40" cy="${y}" rx="7" ry="8" fill="#fff" ${OL}/><ellipse cx="60" cy="${y}" rx="7" ry="8" fill="#fff" ${OL}/><circle cx="41" cy="${y+1}" r="3.5" fill="#2b2140"/><circle cx="61" cy="${y+1}" r="3.5" fill="#2b2140"/>`;
+const SMILE = `<path d="M42 63 Q50 70 58 63" fill="none" ${OL}/>`;
+const LEGS = c => `<rect x="30" y="76" width="14" height="17" rx="6" fill="${c}" ${OL}/><rect x="56" y="76" width="14" height="17" rx="6" fill="${c}" ${OL}/>`;
+const HSVG = {
+  jet: `<svg class="hsv" viewBox="0 0 100 100"><path d="M30 92 L37 100 L44 92Z M56 92 L63 100 L70 92Z" fill="#ffd23f" ${OL}/>${LEGS("#ff6b3d")}
+    <ellipse cx="50" cy="56" rx="31" ry="30" fill="#ff6b3d" ${OL}/><path d="M38 28 L50 8 L62 28Z" fill="#ffd23f" ${OL}/>
+    <ellipse cx="50" cy="68" rx="16" ry="11" fill="#ffd6a5"/><rect x="20" y="38" width="60" height="20" rx="10" fill="#3dd6ff" ${OL}/>
+    <circle cx="38" cy="48" r="4" fill="#fff"/><circle cx="62" cy="48" r="4" fill="#fff"/>${SMILE}</svg>`,
+  drum: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#8a5cf6")}<ellipse cx="50" cy="54" rx="31" ry="30" fill="#8a5cf6" ${OL}/>
+    ${EYES(42)}<path d="M33 31 L45 35 M67 31 L55 35" ${OL}/><path d="M44 54 Q50 59 56 54" fill="none" ${OL}/>
+    <rect x="31" y="62" width="38" height="20" rx="4" fill="#ff4d6d" ${OL}/><ellipse cx="50" cy="62" rx="19" ry="6" fill="#fff" ${OL}/>
+    <path d="M14 36 L30 58 M86 36 L70 58" ${OL}/><circle cx="14" cy="35" r="5" fill="#ffd23f" ${OL}/><circle cx="86" cy="35" r="5" fill="#ffd23f" ${OL}/></svg>`,
+  wall: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#1f9e93")}<circle cx="12" cy="62" r="9" fill="#1f9e93" ${OL}/><circle cx="88" cy="62" r="9" fill="#1f9e93" ${OL}/>
+    <rect x="17" y="24" width="66" height="58" rx="14" fill="#2ec4b6" ${OL}/><path d="M17 62 H83 M40 62 V82 M62 62 V82" fill="none" stroke="#1f9e93" stroke-width="4"/>
+    <rect x="25" y="36" width="50" height="16" rx="8" fill="#2b2140"/><rect x="33" y="41" width="10" height="6" rx="3" fill="#7dffef"/><rect x="57" y="41" width="10" height="6" rx="3" fill="#7dffef"/></svg>`,
+  stone: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#8d7f6f")}<path d="M22 50 Q20 26 46 24 Q76 20 80 46 Q86 74 58 84 Q30 88 22 70 Q16 60 22 50Z" fill="#a8998a" ${OL}/>
+    <path d="M44 22 Q48 12 54 20 Q60 12 62 24" fill="#4caf50" ${OL}/><path d="M66 60 L72 66 L68 72" fill="none" stroke="#7a6b5c" stroke-width="3"/>
+    ${EYES(48)}<path d="M31 37 L46 41 M69 37 L54 41" ${OL}/><path d="M43 66 H57" ${OL}/></svg>`,
+  rain: `<svg class="hsv" viewBox="0 0 100 100">${LEGS("#3a9bf0")}<path d="M50 24 C34 44 20 56 22 70 A28 22 0 0 0 78 70 C80 56 66 44 50 24Z" fill="#5ab8ff" ${OL}/>
+    <path d="M28 28 a10 10 0 0 1 14 -10 a12 12 0 0 1 22 2 a9 9 0 0 1 10 12 Z" fill="#fff" ${OL}/>
+    ${EYES(54)}${`<path d="M43 67 Q50 73 57 67" fill="none" ${OL}/>`}<rect x="44" y="76" width="12" height="4" rx="2" fill="#38b26b"/><rect x="48" y="72" width="4" height="12" rx="2" fill="#38b26b"/>
+    <path d="M14 46 q3 6 0 8 q-3 -2 0 -8Z M86 40 q3 6 0 8 q-3 -2 0 -8Z" fill="#5ab8ff" ${OL}/></svg>`,
+  sun: `<svg class="hsv" viewBox="0 0 100 100">${[0,45,90,135,180,225,270,315].map(a => `<path d="M50 6 L57 20 L43 20Z" fill="#ff9f1c" ${OL} transform="rotate(${a} 50 52)"/>`).join("")}${LEGS("#f4b400")}
+    <circle cx="50" cy="52" r="30" fill="#ffd23f" ${OL}/>${EYES(46)}<circle cx="32" cy="60" r="5" fill="#ff8fa3"/><circle cx="68" cy="60" r="5" fill="#ff8fa3"/>${SMILE}
+    <rect x="44" y="70" width="12" height="4" rx="2" fill="#38b26b"/><rect x="48" y="66" width="4" height="12" rx="2" fill="#38b26b"/></svg>`,
+};
+// いろちがい（コインで かう）。絵は おなじで 色だけ かえる
+const SKINS = { 1:{ n:"いろ1", f:"hue-rotate(120deg)" }, 2:{ n:"いろ2", f:"hue-rotate(240deg)" }, 3:{ n:"きんいろ", f:"sepia(1) saturate(3) brightness(1.08)" } };
+const SKIN_COST = 30;
+function heroBase(h){ return h && h[2] && HSVG[h[2]] ? HSVG[h[2]] : esc(h ? h[0] : ""); }
+function skinOf(h){ const i = ALL_HEROES.indexOf(h), s = i >= 0 && S && S.skin ? S.skin[i] : null; return s && SKINS[s.on] ? s.on : 0; }
+function heroIcon(h, sk){ const on = sk == null ? skinOf(h) : sk; return on ? `<span class="skn" style="filter:${SKINS[on].f}">${heroBase(h)}</span>` : heroBase(h); }
+function roleBadge(h){ return h && h[3] ? `<span class="rolebadge rb-${h[3]}">${ROLE[h[3]][0]} ${ROLE[h[3]][1]}</span>` : ""; }
+function earned(){ return Math.max(0, (S.heroes || 0) - (S.bonus || 0)); } // プレゼントで もらった ヒーローは 🏆の 目安に 数えない
 let NAKAMA = ALL_HEROES.slice(0, 20); // じっさいの ならびは ほぞんデータを 読んだあとに きめる（S.horder）
 // なかまが来るマス：3, 8, 15, 25, 35 …（はじめは 早く来る）
 function friendAt(i){ return i === 0 ? 3 : i === 1 ? 8 : 15 + 10*(i-2); }
@@ -2269,9 +2334,21 @@ function freshTK(){ return { v:2, seq:0, spent:0, owned:[], defs:[
   { id:"d3", kind:"gift",  name:"ごうかく！ → 2000円チケット", memo:"（2000〜3000円は おうちの人が きめてね）", need:0 },
 ] }; }
 function freshState(){ return { items:{}, modes:{}, gcat:{}, steps:0, dates:[], streak:0, last:null, ticketWeek:null, total:0, level:"all", today:{ d:null, n:0 }, stamps:0, trophies:0, heroes:0, hero:-1, wins:{}, mis:{ d:null, ids:[], done:[] }, readPlays:{}, sb:freshSB(), tk:freshTK() }; }
+const APPV = "3.7";
 let S;
-let RAW = {};
-try { RAW = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch(e){}
+let RAW = {}, STORE_OK = true;
+// きろくを けさない しくみ：
+// ・ほぞんの 名前（SKEY）は ずっと かえない。あたらしい バージョンでも 前の データを そのまま 読んで つけたす（マイグレーション）
+// ・バージョンが かわった ときは、前の データを まるごと SKEY_bak に のこす（もどせる）
+// ・読めない データが あっても 上書きで けさず、SKEY_broken_… に のこす
+let RAWSTR = null;
+try { RAWSTR = localStorage.getItem(SKEY); } catch(e){ STORE_OK = false; }
+if (RAWSTR){
+  try { RAW = JSON.parse(RAWSTR) || {}; if (typeof RAW !== "object") throw 0; }
+  catch(e){ RAW = {}; try { localStorage.setItem(SKEY + "_broken_" + Date.now(), RAWSTR); } catch(_){} }
+  if (RAW.ver !== APPV){ try { localStorage.setItem(SKEY + "_bak", JSON.stringify({ at:new Date().toISOString().slice(0,10), from:RAW.ver || "3.6より前", data:RAWSTR })); } catch(_){} }
+}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch(e){} // ブラウザに「けさないで」と おねがい
 S = Object.assign(freshState(), RAW);
 // 大文字に なおした ことば（曜日・月・国など）の きろくを ひきつぐ
 const KEY_RENAME = {"english": "English", "saturday": "Saturday", "sunday": "Sunday", "friday": "Friday", "america": "America", "april": "April", "chinese": "Chinese", "australia": "Australia", "monday": "Monday", "french": "French", "wednesday": "Wednesday", "september": "September", "london": "London", "october": "October", "italy": "Italy", "march": "March", "thursday": "Thursday", "november": "November", "canadian": "Canadian", "july": "July", "canada": "Canada", "china": "China", "december": "December", "january": "January", "korean": "Korean", "japanese": "Japanese", "japan": "Japan", "february": "February", "france": "France", "tuesday": "Tuesday", "american": "American", "italian": "Italian", "spanish": "Spanish", "june": "June", "august": "August", "tokyo": "Tokyo", "korea": "Korea", "osaka": "Osaka", "kyoto": "Kyoto", "england": "England", "mr": "Mr.", "mrs": "Mrs."};
@@ -2297,7 +2374,11 @@ if (S.tk && !S.tk.v){ // 12/14 家族の決定：500円チケットは スタン
   S.tk.v = 2;
 }
 S.tk = Object.assign(freshTK(), S.tk || {});
-function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
+// v3.7：コイン・いろちがい・コインで えらぶ ヒーロー
+S.coins = S.coins || 0; S.coinsAll = S.coinsAll || 0; S.cpicks = S.cpicks || 0; S.cbuy = S.cbuy || 0;
+if (!S.skin || typeof S.skin !== "object") S.skin = {};
+S.ver = APPV;
+function save(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); STORE_OK = true; } catch(e){ STORE_OK = false; } }
 save();
 
 /* ---------- 日づけ ---------- */
@@ -2444,12 +2525,23 @@ function show(id){
 function friendCount(){ return Math.min(S.heroes || 0, NAKAMA.length); } // ヒーロー（なかま）の数
 function myHero(){ return S.hero >= 0 && S.hero < friendCount() ? NAKAMA[S.hero] : ["🧒","きみ"]; }
 // 🏆が たまると「ヒーローを 1人 えらべる」回数（S.picks）が ふえる。子どもが まだの ヒーローから 自分で えらぶ
-function unlockHeroes(){ S.picks = S.picks || 0; let got = 0; while (S.heroes + S.picks < NAKAMA.length && S.trophies >= heroAt(S.heroes + S.picks)){ S.picks++; got++; } return got; }
+function unlockHeroes(){ S.picks = S.picks || 0; let got = 0; while (S.heroes + S.picks + (S.cpicks || 0) < NAKAMA.length && S.trophies >= heroAt(earned() + S.picks)){ S.picks++; got++; } return got; }
+function picksLeft(){ return (S.picks || 0) + (S.cpicks || 0); } // 🏆で えらべる ＋ コインで えらべる
+function heroCost(){ return 60 + 20 * (S.cbuy || 0); } // コインで ヒーローを えらぶ ねだん（かうたびに 少し 上がる）
+function starterOpen(){ return !S.starterDone; } // さいしょに 1人 プレゼント（役わりつき ヒーローから）
+function pickStarter(pos){
+  const h = NAKAMA[pos]; if (!starterOpen() || pos < S.heroes || !h || !h[3]) return false;
+  const [x] = S.horder.splice(pos, 1); S.horder.splice(S.heroes, 0, x);
+  NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
+  S.heroes++; S.bonus = (S.bonus || 0) + 1; S.starterDone = true; S.hero = S.heroes - 1;
+  save(); return true;
+}
 function pickHero(pos){ // pos：NAKAMA の なんばんめ（まだの ヒーロー）。もっている ヒーローの すぐ うしろに うつして なかまにする
-  if (!S.picks || pos < S.heroes || pos >= NAKAMA.length) return false;
+  if (!picksLeft() || pos < S.heroes || pos >= NAKAMA.length) return false;
   const [h] = S.horder.splice(pos, 1); S.horder.splice(S.heroes, 0, h);
   NAKAMA = S.horder.map(i => ALL_HEROES[i]).filter(Boolean);
-  S.heroes++; S.picks--; S.hero = S.heroes - 1; // えらんだ ヒーローが あいぼうに なる
+  S.heroes++; S.hero = S.heroes - 1; // えらんだ ヒーローが あいぼうに なる
+  if (S.picks > 0) S.picks--; else { S.cpicks--; S.bonus = (S.bonus || 0) + 1; } // コインの ぶんは 🏆の 目安に 数えない
   save(); return true;
 }
 function seeded(n){ let x = n * 9301 + 49297; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
@@ -2475,14 +2567,19 @@ function renderHome(){
   $("ticketV").textContent = ta ? "🎫" : "✔️";
   $("ticketL").textContent = ta ? "おやすみチケット あり" : "今週はつかったよ";
   $("trophyV").textContent = S.trophies;
+  $("coinV").textContent = S.coins;
   unlockHeroes();
-  const fc = friendCount(), pk = S.picks || 0, k = fc + pk, allDone = k >= NAKAMA.length;
+  const fc = friendCount(), pk = picksLeft(), k = earned() + (S.picks || 0), allDone = fc + pk >= NAKAMA.length, st = starterOpen();
+  $("zukanN").textContent = `（${fc}/${NAKAMA.length}）`;
+  $("shopN").textContent = `（🪙${S.coins}）`;
+  $("addrWarn").style.display = !STORE_OK || (location.hostname !== "bluepanna777.github.io" && location.protocol !== "file:") ? "block" : "none";
   const prev = k === 0 ? 0 : heroAt(k - 1), next = heroAt(k);
-  $("heroNow").textContent = myHero()[0];
-  $("pickBtn").style.display = pk ? "block" : "none";
-  $("pickBtn").textContent = `🎁 ヒーローを ${pk > 1 ? pk + "人 " : ""}えらぶ！`;
-  $("partnerBtn").textContent = `⚔️ あいぼう：${myHero().join(" ")}（タップで かえる）`;
-  $("roadI").style.width = allDone ? "100%" : Math.min(100, (S.trophies - prev) / (next - prev) * 100) + "%";
+  const mh = myHero();
+  $("heroNow").innerHTML = heroIcon(mh);
+  $("pickBtn").style.display = pk || st ? "block" : "none";
+  $("pickBtn").textContent = st ? "🎁 プレゼント！ 新しい ヒーローを えらぶ" : `🎁 ヒーローを ${pk > 1 ? pk + "人 " : ""}えらぶ！`;
+  $("partnerBtn").innerHTML = `⚔️ あいぼう：<span style="font-size:24px">${heroIcon(mh)}</span> ${esc(mh[1])}（タップで かえる）`;
+  $("roadI").style.width = allDone ? "100%" : Math.max(0, Math.min(100, (S.trophies - prev) / (next - prev) * 100)) + "%";
   $("roadNext").textContent = allDone && !pk ? "👑" : "🎁";
   $("roadNext").classList.toggle("lock", false);
   $("roadTxt").textContent = (pk ? "🎁 ヒーローを えらべるよ！ 下の ボタンを おしてね" : allDone ? "ヒーローが ぜんいん そろったよ！すごい！" : `あと 🏆${next - S.trophies} で ヒーローを 1人 えらべるよ！`) + ((S.wins || {}).boss ? `　👑×${S.wins.boss}` : "");
@@ -2584,7 +2681,7 @@ function startRound(mode, cat){
   const LM = mode === "listen" || mode === "honban" || mode === "owari";
   if (LM && !("speechSynthesis" in window)){ toast("この きかいでは 音が 出せないみたい。おうちの人に きいてね"); return; }
   if (LM && !speechSynthesis.getVoices().length) toast("音が 出ないときは、おうちの人に 音りょうや せっていを 見てもらってね");
-  R = { mode, cat, queue, i:0, firstOk:0, retryOk:0, again:new Set(), answered:false, troph:0, chain:0 };
+  R = { mode, cat, queue, i:0, firstOk:0, retryOk:0, again:new Set(), answered:false, troph:0, chain:0, coin:0, fixed:0 };
   if (mode !== "card"){ // カードは「じゅんび」なので バトルなし
     const list = MONSTERS[mode], w = (S.wins || {})[mode] || 0;
     R.mon = list[w % list.length]; R.lv = Math.floor(w / list.length) + 1;
@@ -2612,6 +2709,11 @@ function giveStamps(win, first){
     S.sb.day = today; S.sb.log.push({ d:ymd(), k:"day", n:1, note:MODE_NAME[R.mode] + (win ? "" : "（さいごまで 2回）") });
     got.push("⭐ がんばりスタンプ +1（今日の ぶん）");
   } else if (effort && S.sb.day !== today) got.push("⭐ あと 1回 さいごまで やったら がんばりスタンプ！");
+  // なおしスタンプ：前に まちがえた 問題を（ヒントなし・1回目で）できたら 1こ。1日1こ（12/19 家族の決定）
+  if (R.fixed && S.sb.fixDay !== today){
+    S.sb.fixDay = today; S.sb.log.push({ d:ymd(), k:"fix", n:1, note:`前に まちがえた 問題が できた（${MODE_NAME[R.mode]}）` });
+    got.push("🌟 なおしスタンプ +1（前に まちがえた 問題が できた！）");
+  } else if (R.fixed) got.push("🌟 前に まちがえた 問題が できたね！（なおしスタンプは 1日1こ。また あした）");
   if (SCORE_MODES.includes(R.mode)){
     const sc = R.clean || 0, last = S.sb.last[R.mode];
     // わざと 0点を とってから ふつうに やる ズル よけ：前回が 半分より 下なら、半分 以上 とれた 一番 さいきんの 回と くらべる
@@ -2633,7 +2735,7 @@ function renderBattle(){
   if (!R.mon){ $("battle").innerHTML = ""; return; }
   const h = myHero(), g = R.chain % 3;
   $("battle").innerHTML = `<div class="battle${R.mode === "boss" ? " mini" : ""}" id="bt">
-    <div class="bside"><span class="bemo" id="bHero">${h[0]}</span><div class="bname">${esc(h[1])}</div></div>
+    <div class="bside"><span class="bemo" id="bHero">${heroIcon(h)}</span><div class="bname">${esc(h[1].replace(/（.*）/, ""))}</div></div>
     <div class="bmid"><div class="vs">VS</div><div class="hp"><i id="hpI" style="width:${R.hp / R.maxHp * 100}%"></i></div>
       <div class="gauge" title="ひっさつ ゲージ">${[0,1,2].map(k => `<span class="${k < g ? "" : "off"}">⚡</span>`).join("")}</div></div>
     <div class="bside"><span class="bemo" id="bMon">${R.hp > 0 ? R.mon[0] : "💫"}</span><div class="bname">${R.hp > 0 ? esc(R.mon[1]) + " Lv." + R.lv : "たおした！"}</div></div></div>`;
@@ -2643,9 +2745,17 @@ function battleHit(ok, retry, q){
   let note = "";
   const weak = retry || R.hinted; // やりなおし・ヒントを見た ときは 小ダメージ
   retry = weak;
+  const me = myHero(), role = me[3];
   if (ok){
-    const dmg = weak ? 1 : 2;
-    if (!weak){ R.chain++; if (R.chain % 3 === 0){ R.troph += 2; note = "⚡ ひっさつ！ 🏆+2 "; } } else R.chain = 0;
+    let dmg = weak ? 1 : 2, healed = false;
+    if (!weak) R.chain++; else if (!R.keepChain) R.chain = 0; // まもり役で ガードした ときは 答えなおしても ゲージが のこる
+    R.keepChain = false;
+    if (role === "heal" && R.justMissed){ R.chain++; healed = true; note += `💚 ${me[5]}！ ⚡ゲージ +1 `; } // かいふく役
+    R.justMissed = false;
+    if (R.chain > 0 && R.chain % 3 === 0 && (!weak || healed)){
+      R.troph += 2; note += "⚡ ひっさつ！ 🏆+2 ";
+      if (role === "atk"){ dmg += 2; note += `⚔️ ${me[5]}！ ダメージ アップ `; } // こうげき役
+    }
     R.troph += weak ? 1 : 2;
     if (!weak && q && (q.d.lv === "4" || q.d.lv === "idiom")){ R.troph += 1; note += "4きゅう ボーナス🏆+1 "; }
     const wasAlive = R.hp > 0, last = R.i >= R.queue.length - 1;
@@ -2662,11 +2772,16 @@ function battleHit(ok, retry, q){
     if (wasAlive && R.hp === 0 && SOCCER.includes(myHero()[0])) note += "⚽ ゴーーール！ ";
     note += !wasAlive ? `ボーナス 🏆+${retry ? 1 : 2}` : R.hp === 0 ? `${R.mon[1]}を たおした！ 🏆+${retry ? 1 : 2}` : `🏆+${retry ? 1 : 2}`;
   } else {
-    R.chain = 0; renderBattle();
+    note = battleMiss(); renderBattle();
     $("bMon").classList.add("angry");
-    note = `${R.mon[1]}に よけられた！ だいじょうぶ、つぎで あてよう`;
+    note += `${R.mon[1]}に よけられた！ だいじょうぶ、つぎで あてよう`;
   }
   return note;
+}
+function battleMiss(){ // まちがえた とき。まもり役は 1ラウンドに 1回 ⚡ゲージを まもる
+  const me = myHero(); R.justMissed = true;
+  if (me[3] === "def" && !R.guarded && R.chain > 0){ R.guarded = true; R.keepChain = true; return `🛡️ ${me[5]}！ ⚡ゲージは そのまま。`; }
+  R.chain = 0; return "";
 }
 function jaTokens(ja){ return ja.replace(/（[^）]*）|\([^)]*\)/g, "").split(/[、,・／\/]/).map(s => s.replace(/[〜~\s]/g, "")).filter(Boolean); }
 const TOK = new Map();
@@ -2910,8 +3025,9 @@ function bindChoices(correct, okFb, ngFb, exText){
       R.second = true; b.disabled = true; b.classList.add("ng");
       record(q, R.mode, false); missStep(false);
       sfx.ng();
-      if (R.mon){ R.chain = 0; renderBattle(); $("bMon").classList.add("angry"); }
-      $("fbarea").innerHTML = `<div class="fb ng"><div class="t">🌱 おしい！ もう1回 えらんでみよう</div>${R.mon ? `<div class="d" style="color:#5b3fa8">${esc(R.mon[1])}に よけられた！ つぎで あてよう</div>` : ""}</div>`;
+      let gn = "";
+      if (R.mon){ gn = battleMiss(); renderBattle(); $("bMon").classList.add("angry"); }
+      $("fbarea").innerHTML = `<div class="fb ng"><div class="t">🌱 おしい！ もう1回 えらんでみよう</div>${R.mon ? `<div class="d" style="color:#5b3fa8">${esc(gn)}${esc(R.mon[1])}に よけられた！ つぎで あてよう</div>` : ""}</div>`;
       return;
     }
     bs.forEach(x => x.disabled = true);
@@ -2931,7 +3047,12 @@ function answer(ok, title, desc, speak){
   if (R.answered) return;
   R.answered = true;
   const q = R.queue[R.i], second = !!R.second; // second：その場で 答えなおした
+  const pre = S.items[q.key]; // 前に まちがえて、まだ なおっていない 問題か（record の 前に 見る）
+  const fixable = !second && !q.retry && R.mode !== "card" && pre && pre.w > 0 && pre.box === 0;
   if (!second) record(q, R.mode, ok);
+  let cnote = "";
+  if (ok && R.mode !== "card"){ const c = (q.retry || second || R.hinted) ? 1 : 2; R.coin += c; cnote = `🪙+${c} `; } // カードは じこしんこく なので コインなし
+  if (ok && fixable && !R.hinted){ R.fixed++; cnote += "🌟 前に まちがえた 問題が できた！ "; }
   if (ok && second) title = "できた！";
   if (ok){ sfx.ok(); if (!R.mon) confetti(24); (q.retry || second) ? R.retryOk++ : R.firstOk++; (R.okKeys = R.okKeys || new Set()).add(q.key);
     if (!q.retry && !second && !R.hinted) R.clean = (R.clean || 0) + 1;
@@ -2944,7 +3065,7 @@ function answer(ok, title, desc, speak){
     }
   }
   if (speak) setTimeout(() => say(speak), 350);
-  const bnote = battleHit(ok, !!q.retry || second, q);
+  const bnote = cnote + battleHit(ok, !!q.retry || second, q);
   const cheers = ["やったね！","すごい！","かんぺき！","その ちょうし！","天才！"];
   $("fbarea").innerHTML = `<div class="fb ${ok?"ok":"ng"}"><div class="t">${ok?"⭕ "+title+" "+cheers[Math.floor(Math.random()*cheers.length)]:"🌱 "+title}</div>${bnote ? `<div class="d" style="color:#5b3fa8">${esc(bnote)}</div>` : ""}<div class="d">${desc||""}</div></div>
     <button class="big next" id="nextBtn">${R.i + 1 < R.queue.length ? "つぎへ ▶" : "けっかを見る 🎉"}</button>`;
@@ -2968,6 +3089,8 @@ function finishRound(){
   const goalNow = misNow.length > 0 && ms.done.length >= 3;
   if (goalNow) S.stamps++;
   S.trophies += gained;
+  const coinGot = card ? 0 : R.coin + (win ? 5 : 0); // にげられても コインは へらない
+  S.coins += coinGot; S.coinsAll += coinGot;
   const newPicks = unlockHeroes();
   const usedTicket = updateStreak();
   const stampNow = giveStamps(win, R.queue.filter(q => !q.retry).length);
@@ -2978,7 +3101,8 @@ function finishRound(){
   $("resStars").textContent = card ? "🃏" : !win ? "💪" : R.firstOk === first ? "⭐⭐⭐" : R.firstOk >= Math.ceil(first * .6) ? "⭐⭐☆" : "⭐☆☆";
   $("resSub").innerHTML = (card ? "" : `<div style="font-size:30px;font-weight:900;color:#1f7a46;margin:4px 0">✅ ${doneN}もん できた！</div>`)
     + `🔥 ${S.streak}日れんぞく` + (usedTicket ? "（おやすみチケットで つながったよ）" : "");
-  let fh = gained ? `<div style="font-size:30px;font-weight:900;color:#d06a00;margin:6px 0">🏆 +${gained}</div>` : "";
+  let fh = gained || coinGot ? `<div style="font-size:30px;font-weight:900;color:#d06a00;margin:6px 0">${gained ? `🏆 +${gained}` : ""}${gained && coinGot ? "　" : ""}${coinGot ? `🪙 +${coinGot}` : ""}</div>` : "";
+  if (coinGot && S.coins >= Math.min(SKIN_COST, heroCost())) fh += `<div class="qsub" style="color:#b07a00">🪙 コインショップで おかいもの できるよ！</div>`;
   if (!card && !win) fh += `<div class="qsub">${esc(R.mon[1])}は にげていった。1回目で せいかいすると 大ダメージ！ つぎは かてるよ（にげられた ときの 🏆は はんぶん）</div>`;
   const askOwari = !["listen", "honban", "owari"].includes(R.mode);
   if (askOwari) fh += `<button class="big wide m5" id="owariBtn" style="margin-top:10px">🎧 さいごに リスニング 3もん！${ms.done.includes("owari") ? "" : `<small style="font-size:12px">（ミッション）</small>`}</button>`;
@@ -3013,26 +3137,145 @@ function renderGMenu(){
 /* ---------- ずかん ---------- */
 function renderZukan(){
   unlockHeroes();
-  const n = friendCount(), pk = S.picks || 0, me = myHero(), k = n + pk;
-  $("zTxt").innerHTML = `<div class="qsub">⚔️ いま いっしょに たたかう ヒーロー</div><div class="pbig">${me[0]}</div><b>${esc(me[1])}</b>
-    <div class="qsub">「もっている ヒーロー」を タップすると あいぼうが かわるよ</div>`
+  const n = friendCount(), pk = picksLeft(), me = myHero(), k = earned() + (S.picks || 0), st = starterOpen(), left = NAKAMA.length - n;
+  $("zTxt").innerHTML = `<div class="qsub">⚔️ いま いっしょに たたかう ヒーロー</div><div class="pbig">${heroIcon(me)}</div><b>${esc(me[1])}</b><br>${roleBadge(me)}
+    ${me[3] ? `<div class="qsub">ひっさつわざ「${esc(me[5])}」：${ROLE[me[3]][2]}</div>` : ""}
+    <div class="qsub">「もっている ヒーロー」を タップすると あいぼうが かわるよ</div>
+    <div style="font-weight:900;color:#5b3fa8;margin-top:10px">🦸 あつめた ヒーロー ${n} / ${NAKAMA.length}</div><div class="zprog"><i style="width:${n / NAKAMA.length * 100}%"></i></div>
+    <b style="font-size:18px">${left ? `あと ${left}人で コンプリート！` : "👑 コンプリート！ すごい！"}</b>`
+    + (st ? `<div class="pickban">🎁 プレゼント！ 新しい ヒーローを 1人 えらべるよ<br><span style="font-weight:700;font-size:13px">⚔️ こうげき：${ROLE.atk[2]}<br>🛡️ まもり：${ROLE.def[2]}<br>💚 かいふく：${ROLE.heal[2]}</span></div>` : "")
     + (pk ? `<div class="pickban">🎁 ヒーローを ${pk}人 えらべるよ！<br>下の「まだの ヒーロー」から すきな ヒーローを タップしてね</div>`
-          : k < NAKAMA.length ? `<div class="qsub">あと 🏆${heroAt(k) - S.trophies} で、まだの ヒーローから 1人 えらべるよ</div>` : "")
+          : n + pk < NAKAMA.length ? `<div class="qsub">あと 🏆${heroAt(k) - S.trophies} で、まだの ヒーローから 1人 えらべるよ<br>🪙 コイン ${heroCost()}こでも えらべるよ（いま 🪙${S.coins}）</div>` : "")
     + ((S.wins || {}).boss ? `<div class="qsub">👑 ボスメダル ×${S.wins.boss}</div>` : "");
-  const owned = [["🧒","きみ", -1]].concat(NAKAMA.slice(0, n).map((f,i) => [f[0], f[1], i]));
-  const rest = NAKAMA.map((f,i) => [f[0], f[1], i]).slice(n);
-  const ownH = owned.map(([e,nm,i]) => `<div class="zc${S.hero === i || (i === -1 && me[0] === "🧒") ? " pick" : ""}"><button data-h="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}${S.hero === i || (i === -1 && me[0] === "🧒") ? "<br>⚔️ いっしょに" : ""}</div></button></div>`).join("");
-  const restH = rest.map(([e,nm,i]) => pk
-    ? `<div class="zc can"><button data-p="${i}"><div class="e">${e}</div><div class="n">${esc(nm)}<br>🎁 えらぶ</div></button></div>`
-    : `<div class="zc dim"><div class="e">${e}</div><div class="n">${esc(nm)}</div></div>`).join("");
-  $("zGrid").innerHTML = (pk && rest.length ? `<div class="zh">🎁 まだの ヒーロー（えらべるよ！）</div><div class="zg">${restH}</div>` : "")
+  const owned = [[["🧒","きみ"], -1]].concat(NAKAMA.slice(0, n).map((f,i) => [f, i]));
+  const rest = NAKAMA.map((f,i) => [f, i]).slice(n);
+  const isMe = i => S.hero === i || (i === -1 && me[1] === "きみ");
+  const ownH = owned.map(([f,i]) => `<div class="zc${isMe(i) ? " pick" : ""}"><button data-h="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}${f[3] ? "<br>" + roleBadge(f) : ""}${isMe(i) ? "<br>⚔️ いっしょに" : ""}</div></button></div>`).join("");
+  const restH = rest.map(([f,i]) => pk
+    ? `<div class="zc can"><button data-p="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}${f[3] ? "<br>" + roleBadge(f) : ""}<br>🎁 えらぶ</div></button></div>`
+    : `<div class="zc lock"><div class="e">${heroBase(f)}</div><div class="n">？？？${f[3] ? "<br>" + roleBadge(f) : ""}</div></div>`).join(""); // まだの ヒーローは シルエット
+  const starH = rest.filter(([f]) => f[3]).map(([f,i]) => `<div class="zc can"><button data-s="${i}"><div class="e">${heroIcon(f)}</div><div class="n">${esc(f[1])}<br>${roleBadge(f)}<br>🎁 えらぶ</div></button></div>`).join("");
+  $("zGrid").innerHTML = (st && starH ? `<div class="zh">🎁 プレゼント（1人 えらんでね）</div><div class="zg">${starH}</div>` : "")
+    + (pk && rest.length ? `<div class="zh">🎁 まだの ヒーロー（えらべるよ！）</div><div class="zg">${restH}</div>` : "")
     + `<div class="zh">🦸 もっている ヒーロー（${n} / ${NAKAMA.length}）</div><div class="zg">${ownH}</div>`
-    + (!pk && rest.length ? `<div class="zh">🔒 まだの ヒーロー</div><div class="zg">${restH}</div>` : "");
-  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); toast(`⚔️ ${myHero().join(" ")} と いっしょに たたかうよ`); });
+    + (!pk && rest.length ? `<div class="zh">🔒 まだの ヒーロー（あと ${left}人）</div><div class="zg">${restH}</div>` : "");
+  $("zGrid").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sfx.tap(); S.hero = +b.dataset.h; save(); renderZukan(); const h = myHero(); if (h[4]) say(h[4]); toast(`⚔️ ${h[1]} と いっしょに たたかうよ`); });
+  $("zGrid").querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    const f = NAKAMA[+b.dataset.s]; if (!f) return; say(f[4]);
+    if (!confirm(`${f[1]}（${ROLE[f[3]][1]}）を なかまに する？`)) return;
+    if (pickStarter(+b.dataset.s)){ sfx.fanfare(); confetti(50); renderZukan(); window.scrollTo(0, 0); toast(`🎉 ${f[1]} が なかまに なった！ いっしょに たたかうよ`); }
+  });
   $("zGrid").querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
-    const f = NAKAMA[+b.dataset.p]; if (!f || !confirm(`${f[1]} を なかまに する？`)) return;
+    const f = NAKAMA[+b.dataset.p]; if (!f) return; if (f[4]) say(f[4]);
+    if (!confirm(`${f[1]} を なかまに する？`)) return;
     if (pickHero(+b.dataset.p)){ sfx.fanfare(); confetti(50); renderZukan(); window.scrollTo(0, 0); toast(`🎉 ${f[1]} が なかまに なった！ いっしょに たたかうよ`); }
   });
+}
+
+/* ---------- コインショップ ---------- */
+// コインは 正解で たまる（1回目 2こ・やりなおし 1こ・かったら +5）。🏆とは べつ。お金とは かんけい なし
+function renderShop(){
+  const n = friendCount(), full = n + picksLeft() >= NAKAMA.length, hc = heroCost();
+  const owned = NAKAMA.slice(0, n);
+  const skinRows = owned.map(h => {
+    const i = ALL_HEROES.indexOf(h), s = S.skin[i] || { own:[], on:0 };
+    const btn = id => { const has = id === 0 || s.own.includes(id), on = (s.on || 0) === id;
+      return `<button class="${on ? "on" : ""}" data-sk="${i}:${id}"><span class="e2">${heroIcon(h, id)}</span>${id ? SKINS[id].n : "もと"}<br>${on ? "✅" : has ? "つける" : "🪙" + SKIN_COST}</button>`; };
+    return `<div class="shopi"><div class="e">${heroIcon(h)}</div><div class="skbtns">${[0,1,2,3].map(btn).join("")}</div></div>`;
+  }).join("") || `<div class="note">ヒーローが なかまに なったら、いろちがいが かえるよ</div>`;
+  $("shopBody").innerHTML = `
+    <div class="card" style="text-align:center"><div class="pt">🪙 コインショップ</div><div class="coinbig">🪙 ${S.coins}</div>
+      <div class="note">コインは 正かいすると たまるよ（1回目で 正かい 🪙2・やりなおしで 正かい 🪙1・かったら 🪙+5）</div></div>
+    <div class="card"><div class="pt">🎁 あたらしい ヒーロー</div>
+      ${full ? `<div class="note">${n >= NAKAMA.length ? "ヒーローは ぜんいん なかまに なったよ！" : "いま えらべる ヒーローが あるよ。ずかんで えらんでね"}</div>`
+        : `<div class="note">まだの ヒーローから 1人 自分で えらべるよ</div><button class="big m8" id="buyHero" style="width:100%" ${S.coins >= hc ? "" : "disabled"}>${S.coins >= hc ? `🎁 🪙${hc}で えらぶ` : `🪙${hc}（あと ${hc - S.coins}）`}</button>`}</div>
+    <div class="card"><div class="pt">🎨 いろちがい</div><div class="note">1つ 🪙${SKIN_COST}。かった 色は いつでも つけかえられるよ</div>${skinRows}</div>`;
+  if ($("buyHero")) $("buyHero").onclick = () => {
+    if (S.coins < hc || friendCount() + picksLeft() >= NAKAMA.length) return;
+    if (!confirm(`🪙${hc}で ヒーローを 1人 えらぶ？`)) return;
+    S.coins -= hc; S.cpicks++; S.cbuy++; save(); sfx.fanfare(); confetti(40);
+    renderZukan(); show("zukan"); window.scrollTo(0, 0); toast("🎁 すきな ヒーローを えらんでね！");
+  };
+  $("shopBody").querySelectorAll("[data-sk]").forEach(b => b.onclick = () => {
+    const [i, id] = b.dataset.sk.split(":").map(Number), s = S.skin[i] || (S.skin[i] = { own:[], on:0 });
+    if (id && !s.own.includes(id)){
+      if (S.coins < SKIN_COST){ toast(`🪙 あと ${SKIN_COST - S.coins}こ たまったら かえるよ`); return; }
+      if (!confirm(`🪙${SKIN_COST}で「${SKINS[id].n}」を かう？`)) return;
+      S.coins -= SKIN_COST; s.own.push(id); sfx.fanfare(); confetti(30);
+    } else sfx.tap();
+    s.on = id; save(); renderShop();
+  });
+}
+
+/* ---------- きろくの ひきつぎ（バックアップ）---------- */
+function exportCode(){ return "EIKEN4-" + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+function parseCode(txt){
+  txt = String(txt || "").trim(); let o = null;
+  try { o = txt.startsWith("{") ? JSON.parse(txt) : JSON.parse(decodeURIComponent(escape(atob(txt.replace(/^EIKEN4-/, "").replace(/\s+/g, ""))))); } catch(e){ return null; }
+  return o && typeof o === "object" && (o.items || o.trophies != null || o.sb) ? o : null;
+}
+function replaceData(o, what){ // いまの データを のこしてから おきかえる
+  o.ver = APPV; // 読みこみなおした ときに ③の バックアップを 上書きしない
+  try { localStorage.setItem(SKEY + "_bak", JSON.stringify({ at:ymd(), from:"おきかえる 前（" + what + "）", data:JSON.stringify(S) })); } catch(e){}
+  try { localStorage.setItem(SKEY, JSON.stringify(o)); } catch(e){ alert("ほぞん できませんでした（ブラウザの せってい を 見てください）"); return; }
+  alert("きろくを 入れました。アプリを 読みこみなおします。"); location.reload();
+}
+function dataToolsHTML(){
+  let bak = null; try { bak = JSON.parse(localStorage.getItem(SKEY + "_bak") || "null"); } catch(e){}
+  const here = location.origin + location.pathname, pub = location.hostname === "bluepanna777.github.io";
+  return `<div class="card"><div class="pt">💾 きろくの ひきつぎ・バックアップ</div>
+    <div class="note">きろく（スタンプ・ヒーロー・すすみぐあい）は、この きかいの ブラウザの中に、<b>ひらいた アドレスごとに べつべつに</b> のこります。
+    チャットに はられた プレビュー用の リンクは、こうしんの たびに アドレスが かわるので、きろくが べつに なります（アプリの こうしんで きえたのでは ありません）。<br>
+    これからは 公開ページ <b>bluepanna777.github.io/eiken4/</b> を ホーム画面に おいて、いつも そこから ひらいてください。同じ アドレスなら、こうしんしても きろくは のこります。</div>
+    <div class="pr"><span>いまの アドレス</span><b style="font-size:11px;word-break:break-all;text-align:right">${esc(here)}</b></div>
+    ${pub ? `<div class="note" style="color:#1f7a46">✅ 公開ページで ひらいています。</div>` : `<div class="note" style="color:#c0392b">⚠️ 公開ページでは ありません。ここの きろくを 公開ページへ うつすには、下の「ひきつぎコード」を つかってください。</div>`}
+    ${STORE_OK ? "" : `<div class="note" style="color:#c0392b">⚠️ この ブラウザでは ほぞん できていません（プライベートモード など）。</div>`}
+    <div class="zh">📤 ① ひきつぎコードを 作る（今の きろくを もち出す）</div>
+    <button class="big m2" id="expBtn" style="width:100%">コードを 作る</button>
+    <div id="expArea" style="display:none"><textarea class="pin code" id="expTxt" readonly></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="big m3" id="expCopy" style="flex:1;min-width:120px">コピー</button><button class="big m5" id="expFile" style="flex:1;min-width:120px">ファイルに ほぞん</button></div>
+      <div class="note">コピーした コードを、うつしたい 方の アドレスで ひらいた アプリの「② コードを 入れる」に はりつけて ください。メモ帳などに とっておくと バックアップに なります。</div></div>
+    <div class="zh">📥 ② ひきつぎコードを 入れる（きろくを もどす）</div>
+    <textarea class="pin code" id="impTxt" placeholder="ここに ひきつぎコードを はりつけ"></textarea>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="big m8" id="impBtn" style="flex:1;min-width:120px">コードを 入れる</button>
+      <label class="big m6" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;cursor:pointer">ファイルから<input type="file" id="impFile" accept=".txt,.json,text/plain,application/json" style="display:none"></label></div>
+    <div class="note">入れると、今の この アドレスの きろくは コードの きろくに おきかわります（おきかえる前の きろくは ③で もどせます）。</div>
+    <div class="zh">↩️ ③ 1つ前の きろくに もどす</div>
+    ${bak ? `<div class="note">${esc(bak.at || "")} に のこした きろく（${esc(bak.from || "")}）</div><button class="big" id="bakBtn" style="width:100%;background:#8a7fb0">1つ前の きろくに もどす</button>` : `<div class="note">まだ ありません。</div>`}
+    <div class="zh">📝 ④ 前の アプリの きろくを 手で 入れる</div>
+    <div class="note">前の プレビュー用リンクでは ひきつぎコードが 作れないので、前の 画面で 見えていた 数を 入れてください（今より 多い ときだけ ふえます）。ヒーローは 🏆に あわせて「えらべる」ように なるので、子どもが もう一度 えらべます。</div>
+    <label class="note" style="display:block">🏆 トロフィー <input class="pin" id="mvT" type="number" min="0" max="99999" style="width:110px"></label>
+    <label class="note" style="display:block">📒 つかえる スタンプ <input class="pin" id="mvS" type="number" min="0" max="999" style="width:110px"></label>
+    <label class="note" style="display:block">🎖️ メダル <input class="pin" id="mvM" type="number" min="0" max="999" style="width:110px"></label>
+    <button class="big m5" id="mvBtn" style="width:100%">入れる</button></div>`;
+}
+function bindDataTools(){
+  $("expBtn").onclick = () => { $("expTxt").value = exportCode(); $("expArea").style.display = "block"; $("expTxt").select(); };
+  $("expCopy").onclick = () => { const t = $("expTxt"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast("コピーしました"), () => { try { document.execCommand("copy"); toast("コピーしました"); } catch(e){ toast("コードを 長おしして コピーしてください"); } }); };
+  $("expFile").onclick = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([exportCode()], { type:"text/plain" }));
+    a.download = "eiken4-kiroku-" + ymd() + ".txt"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  };
+  const imp = txt => { const o = parseCode(txt); if (!o){ alert("コードが 読めませんでした。さいごまで コピー できているか 見てください。"); return; }
+    const st = (o.sb && o.sb.log ? o.sb.log.reduce((a,x) => a + x.n, 0) - ((o.tk && o.tk.spent) || 0) : 0);
+    if (confirm(`この きろくを 入れますか？\n🏆 ${o.trophies || 0}　🪙 ${o.coins || 0}　ヒーロー ${o.heroes || 0}人　つかえる スタンプ ${st}こ\n（今の きろくは ③で もどせます）`)) replaceData(o, "コード"); };
+  $("impBtn").onclick = () => imp($("impTxt").value);
+  $("impFile").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => imp(r.result); r.readAsText(f); };
+  if ($("bakBtn")) $("bakBtn").onclick = () => { let b = null; try { b = JSON.parse(localStorage.getItem(SKEY + "_bak")); } catch(e){}
+    const o = b && parseCode(b.data); if (!o){ alert("読めませんでした"); return; }
+    if (confirm("1つ前の きろくに もどしますか？（今の きろくと 入れかえます）")) replaceData(o, "③で もどす 前"); };
+  $("mvBtn").onclick = () => {
+    const T = Math.round(+$("mvT").value || 0), St = Math.round(+$("mvS").value || 0), M = Math.round(+$("mvM").value || 0);
+    const add = Math.max(0, St - stampLeft()), parts = [];
+    if (T > S.trophies) parts.push(`🏆 ${S.trophies} → ${T}`); if (add) parts.push(`スタンプ +${add}`); if (M > S.stamps) parts.push(`🎖️ ${S.stamps} → ${M}`);
+    if (!parts.length){ toast("今より 多い 数が ないので、そのままです"); return; }
+    if (!confirm("つぎのように します。よろしいですか？\n" + parts.join("\n"))) return;
+    if (T > S.trophies) S.trophies = Math.min(99999, T);
+    if (add) S.sb.log.push({ d:ymd(), k:"move", n:Math.min(999, add), note:"前の アプリから ひきつぎ" });
+    if (M > S.stamps) S.stamps = Math.min(999, M);
+    unlockHeroes(); save(); renderParent(); toast("入れました");
+  };
 }
 
 /* ---------- スタンプ帳 ---------- */
@@ -3050,6 +3293,7 @@ function parentCheck(what, ok){ // おうちの人だけが 答えられる 計�
     else { o.querySelector("#pcIn").value = ""; o.querySelector("#pcIn").placeholder = "ちがいます"; }
   };
 }
+function stIcon(x){ return x.k === "score" ? "🎧" : x.k === "fix" ? "🌟" : x.k === "move" ? "📦" : "⭐"; }
 function sumiMark(x){ return x.bought ? `<div class="sumi"><ruby>済<rt>すみ</rt></ruby><small>${md(x.bought)}</small></div>` : ""; }
 function renderSBook(newN = 0){
   const total = stampTotal(), left = stampLeft();
@@ -3062,7 +3306,7 @@ function renderSBook(newN = 0){
   let g = "";
   for (let i=0;i<slots;i++){
     const x = mine[i];
-    g += x ? `<div class="st${x.k === "score" ? " score" : ""}${i >= left - newN ? " new" : ""}" style="--r:${rnd(i)}deg">${x.k === "score" ? "🎧" : "⭐"}<small>${md(x.d)}</small></div>`
+    g += x ? `<div class="st${x.k === "score" ? " score" : x.k === "fix" ? " fix" : ""}${i >= left - newN ? " new" : ""}" style="--r:${rnd(i)}deg">${stIcon(x)}<small>${md(x.d)}</small></div>`
            : `<div class="st empty">${i + 1}</div>`;
   }
   const shop = S.tk.defs.map(d => d.kind === "stamp"
@@ -3076,7 +3320,7 @@ function renderSBook(newN = 0){
   const doneH = done.length ? done.map(x => `<div class="tkt used"><div class="tn">✅ ${esc(x.name)}</div><div class="tm">もらった日：${md(x.got)}　つかった日：${md(x.used)}</div>${sumiMark(x)}</div>`).join("") : `<div class="note">まだ ないよ。</div>`;
   $("sbBody").innerHTML = `
     <div class="card sbhead"><div class="pt">📒 スタンプ帳</div><div class="sbnum">${left}</div><div class="qsub">つかえる スタンプ（これまで ぜんぶで ${total}こ）</div>
-      <div class="note" style="text-align:left">⭐ がんばりスタンプ：その日に バトルで 1回 かったら 1こ（1日1こ）<br>🎧 点数スタンプ：本番リスニングで 前回の 自分の点を こえたら 2こ（1日1回）</div>
+      <div class="note" style="text-align:left">⭐ がんばりスタンプ：その日に バトルで 1回 かったら 1こ（1日1こ）<br>🎧 点数スタンプ：本番リスニングで 前回の 自分の点を こえたら 2こ（1日1回）<br>🌟 なおしスタンプ：前に まちがえた 問題が できたら 1こ（1日1こ）</div>
       <div class="sgrid">${g}</div></div>
     <div class="card"><div class="pt">🎟️ ごほうびチケット</div>${shop}</div>
     <div class="card"><div class="pt">🎫 もっている チケット</div>${haveH}</div>
@@ -3126,7 +3370,7 @@ function parentTicketsHTML(){
       ${x.bought ? "" : `<button class="big m8" data-own="${x.id}" data-act="buy" style="flex:1;min-width:110px">買った（済）にする</button>`}</div></div>`).join("") || `<div class="note">まだ ありません。</div>`;
   const sumi = S.tk.owned.filter(x => x.bought);
   const sumiH = sumi.length ? sumi.map(x => `<div class="pr"><span>${esc(x.name)}</span><b>済 ${x.bought}</b></div>`).join("") : `<div class="note">まだ ありません。</div>`;
-  const logH = S.sb.log.slice(-15).reverse().map(x => `<div class="pr"><span>${x.k === "score" ? "🎧" : "⭐"} ${esc(x.note || "")}</span><b>${md(x.d)} +${x.n}</b></div>`).join("") || `<div class="note">まだ ありません。</div>`;
+  const logH = S.sb.log.slice(-15).reverse().map(x => `<div class="pr"><span>${stIcon(x)} ${esc(x.note || "")}</span><b>${md(x.d)} +${x.n}</b></div>`).join("") || `<div class="note">まだ ありません。</div>`;
   const histH = S.sb.hist.slice(-10).reverse().map(h => `<div class="pr"><span>${esc(MODE_NAME[h.m] || h.m)}</span><b>${md(h.d)}　${h.sc}/${h.max}</b></div>`).join("") || `<div class="note">まだ ありません。</div>`;
   return `<div class="card"><div class="pt">🎟️ ごほうびチケットの せってい</div>
       <div class="note">名前・メモ・ひつような スタンプの数は 自由に かえられます。アプリの中で お金の やりとりや 買いものは しません（きろくだけです）。データは この きかいの中だけに 保存されます。</div>
@@ -3168,10 +3412,12 @@ function renderParent(){
     : `<div class="note">まだ まちがえた問題は ありません。</div>`;
   const seenW = VOCAB.filter(v => S.items[keyOf(v)]).length, doneW = VOCAB.filter(v => { const s = S.items[keyOf(v)]; return s && s.box >= 3; }).length;
   $("pbody").innerHTML = `
+    ${dataToolsHTML()}
     <div class="card"><div class="pt">📊 学習のようす</div>
       <div class="pr"><span>学習した日数</span><b>${S.dates.length} 日</b></div>
       <div class="pr"><span>いまの れんぞく日数</span><b>${shownStreak()} 日</b></div>
       <div class="pr"><span>トロフィー</span><b>🏆 ${S.trophies}</b></div>
+      <div class="pr"><span>コイン（いま／これまで）</span><b>🪙 ${S.coins}／${S.coinsAll}</b></div>
       <div class="pr"><span>ミッション全部たっせい 🎖️メダル</span><b>${S.stamps} こ</b></div>
       <div class="pr"><span>ボスせん（長文）の 勝ち</span><b>${(S.wins || {}).boss || 0} 回</b></div>
       <div class="pr"><span>答えた問題の数</span><b>${S.total} 問</b></div>
@@ -3187,8 +3433,9 @@ function renderParent(){
       <div class="note">この きかいの ブラウザに 保存しています。リセットすると もとに もどせません。</div>
       <button class="big reset" id="resetBtn">学習データを リセット</button></div>`;
   bindParentTickets();
+  bindDataTools();
   $("resetBtn").onclick = () => {
-    if (confirm("学習データを すべて消します。よろしいですか？") && confirm("ほんとうに 消しますか？ もとに もどせません。")){ S = freshState(); save(); renderParent(); }
+    if (confirm("学習データを すべて消します。よろしいですか？") && confirm("ほんとうに 消しますか？ もとに もどせません。")){ try { localStorage.setItem(SKEY + "_bak", JSON.stringify({ at:ymd(), from:"リセット 前", data:JSON.stringify(S) })); } catch(e){} S = Object.assign(freshState(), { horder:S.horder, coins:0, coinsAll:0, cpicks:0, cbuy:0, skin:{}, ver:APPV }); save(); renderParent(); }
   };
 }
 
@@ -3213,6 +3460,7 @@ $("backBtn").onclick = () => {
 };
 $("zukanBtn").onclick = () => { renderZukan(); show("zukan"); };
 $("sbookBtn").onclick = () => { renderSBook(); show("sbook"); };
+$("shopBtn").onclick = () => { renderShop(); show("shop"); };
 $("pickBtn").onclick = $("partnerBtn").onclick = () => { renderZukan(); show("zukan"); };
 $("gearBtn").onclick = openParent;
 $("gateBtn").onclick = () => {
